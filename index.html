@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mô hình ảo nhà máy thủy điện tích năng</title>
+<title>HydroTwin – mô hình ảo nhà máy thủy điện tích năng</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
 <style>
 :root{--bg:#07131c;--pn:#0f2536;--pn2:#173348;--tx:#e8f2f7;--mu:#8fa9b8;--ln:#26455b;--ac:#ffb62e;--ok:#35d0a0;--bl:#4cb3ff}
@@ -57,7 +57,41 @@ input[type=range]{width:100%;accent-color:var(--bl)}
 .stage{align-self:stretch}canvas#cv{max-width:100%}.units{grid-template-columns:repeat(2,1fr);margin-bottom:4px}.ug{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ut{border:1px solid var(--ln);border-radius:10px;padding:10px 12px;background:var(--pn2)}.ut.on{border-color:var(--ok)}.ut h3{font-size:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.ut .chip{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:12px;background:var(--ln);color:var(--tx)}.ut.on .chip{background:var(--ok);color:#04131d}.ut table{width:100%;border-collapse:collapse;font-size:13px}.ut td{padding:3px 0;border-top:1px solid var(--ln)}.ut td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 @media(max-width:700px){.ug{grid-template-columns:1fr}}
 .dctl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 0}.dctl span{font-size:13.5px}#dcs{display:flex;gap:6px;margin:0}.dsl{display:grid;grid-template-columns:5.27% 1fr 5.27%;align-items:center;margin-top:4px}.dsl .btn{padding:4px 0;font-size:18px;line-height:1;width:34px;justify-self:center}.dsl input{width:calc(100% + 16px);margin-left:-8px;display:block}#dc{cursor:crosshair}#dc{width:100%;height:auto;display:block}#dro{margin-top:6px;font-variant-numeric:tabular-nums}
+#drv{margin:12px 0 4px;padding-top:10px;border-top:1px solid var(--ln)}#drv h3{font-size:15px;margin:0 0 4px}#drv h4{font-size:12.5px;margin:10px 0 4px;color:var(--mu);font-weight:600}
+#dpp{display:flex;gap:6px;margin:0}.dctl label{font-size:13px;display:inline-flex;align-items:center;gap:6px}.dctl label input[type=number]{width:84px;background:var(--pn2);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:6px 8px;font:inherit}
+#dpwrow input[type=range]{flex:1 1 180px;max-width:320px;accent-color:#4cb3ff}#dpwrow b{font-variant-numeric:tabular-nums}#dpwrow small,#ddrow small{color:var(--mu);font-size:12px}
+#dday{background:var(--pn2);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:6px 8px;font:inherit}
+#dds{font-size:12.5px;color:var(--mu)}
+.rvs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}.rvs div{background:var(--pn2);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;display:flex;flex-direction:column;gap:2px}.rvs span{font-size:12px;color:var(--mu)}.rvs b{font-size:21px;font-variant-numeric:tabular-nums}.rvs small{font-size:11.5px;color:var(--mu)}
+.rvs .gn{border-left:4px solid #8e5ff0}.rvs .pm{border-left:4px solid #3a8fd8}.rvs .nt{border-width:2px}.rv-p{color:var(--ok)}.rv-n{color:#ff7a7a}[data-theme=light] .rv-n{color:#c62828}
+.rvc{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rvc canvas{width:100%;height:180px;display:block}
+.rvtab{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 6px}
+.rvw{overflow-x:auto}.rvw .rvt{min-width:680px}.rvw .rv2{min-width:420px}
+.rvt{width:100%;border-collapse:collapse;font-size:12.5px;margin:4px 0}.rvt th,.rvt td{border-bottom:1px solid var(--ln);padding:5px 8px;text-align:right;font-variant-numeric:tabular-nums}.rvt th:first-child,.rvt td:first-child,.rvt th.l,.rvt td.l{text-align:left}.rvt td.l{color:var(--mu);font-size:11.5px;font-variant-numeric:normal}.rvt th{color:var(--mu);font-weight:600}
+.rvt tr.on td,.rvt tr.sum td{background:rgba(76,179,255,.13);font-weight:600}.rvt tr.r-g td:first-child{box-shadow:inset 3px 0 0 #8e5ff0}.rvt tr.r-b td:first-child{box-shadow:inset 3px 0 0 #3a8fd8}
+.rvl{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin:2px 0 6px}.rvl i{display:inline-block;width:14px;height:10px;margin-right:5px;vertical-align:middle;border-radius:2px}
+#rvv{font-size:13.5px;line-height:1.55}
+.btn.bp{background:#1f6fb2;color:#fff;border-color:#1f6fb2}
+@media(max-width:1000px){.rvs{grid-template-columns:repeat(2,1fr)}.rvc{grid-template-columns:1fr}}
+
 @media(max-width:1000px){main{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+
+#trp{position:fixed;left:14px;bottom:14px;width:min(540px,calc(100vw - 28px));max-height:72vh;display:none;flex-direction:column;background:var(--pn);color:var(--tx);border:1px solid var(--bl);border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.45);z-index:60;font-size:13px}
+#trp.on{display:flex}#trp.min .trb,#trp.min .trn{display:none}
+.trh{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--ln)}.trh b{flex:1;font-size:14px}
+.trn{display:flex;gap:4px;padding:8px 10px 0;flex-wrap:wrap}.trn button{border:1px solid var(--ln);background:var(--pn2);color:var(--tx);padding:6px 10px;border-radius:8px 8px 0 0;font:inherit;font-size:12px;cursor:pointer}.trn button.on{background:var(--bl);border-color:var(--bl);color:#04131d;font-weight:600}
+.trb{padding:12px 14px;overflow:auto;line-height:1.5}.trb h3{font-size:14px;margin:10px 0 6px}.trb p{margin:6px 0;color:var(--mu)}.trb p.k{color:var(--tx)}
+.trb table{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}.trb th,.trb td{border-bottom:1px solid var(--ln);padding:4px 6px;text-align:left;vertical-align:top}.trb th{color:var(--mu);font-weight:600}
+.trb input[type=text],.trb input[type=number]{background:var(--pn2);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:6px 8px;font:inherit;width:100%}
+.trb .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.trb .btn{padding:7px 12px}.trb .btn.pri{background:var(--bl);border-color:var(--bl);color:#04131d;font-weight:600}
+.ok{color:var(--ok)}.no{color:#ff7a7a}.chip2{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;border:1px solid var(--ln);color:var(--mu)}.chip2.ok{border-color:var(--ok)}
+.q{margin:10px 0;padding:8px 10px;background:var(--pn2);border-radius:8px}.q label{display:block;margin:3px 0;cursor:pointer;color:var(--tx)}
+.warn{background:rgba(255,182,46,.12);border:1px solid var(--ac);border-radius:8px;padding:8px 10px;color:var(--tx)}
+
+.trb .tw{overflow-x:auto}.trb .tw table{min-width:380px}
+.trb textarea,.trb select{background:var(--pn2);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:6px 8px;font:inherit;width:100%}.trb textarea{min-height:56px;resize:vertical}
+.trb .xg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}.trb label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mu);margin:6px 0}
+.trb .lg{font-size:12px}.trb .lg span{display:inline-flex;gap:6px;align-items:center;margin:0 12px 4px 0}.trb .sw{display:inline-block;width:22px;height:0;border-top:3px solid}
 </style>
 </head>
 <body>
@@ -92,12 +126,35 @@ input[type=range]{width:100%;accent-color:var(--bl)}
     <p class="note" id="phn">Mô phỏng chạy chậm (tần số thật 50 Hz), sóng chạy từ phải sang trái như màn hình dao động ký. Ba pha A (vàng), B (xanh lá), C (đỏ) lệch nhau 120°. Nét liền là điện áp, nét đứt là dòng điện chậm pha φ = 25,8° so với điện áp (cosφ = 0,9). Khi bơm, dòng điện đảo chiều (lệch thêm 180°). Khi dừng máy, máy phát không có điện áp còn đường dây vẫn có điện áp lưới.</p>
   </div>
   <div class="card" id="dcard">
-    <div class="phh"><h2>Phân bố nguồn điện trong ngày của hệ thống điện (minh họa)</h2><div class="modes" id="dsc"><button class="btn" data-s="m">Nhà máy của mô hình</button><button class="btn" data-s="2400">2.400 MW</button><button class="btn on" data-s="6000">6.000 MW</button><button class="btn" data-s="21000">21.000 MW (mốc 2050)</button></div></div>
-    <div class="dctl"><button class="btn" id="dplay">▶ Chạy theo lịch ngày</button><span>Giờ trong ngày: <b id="dht">12:00</b></span><div class="modes" id="dcs"><button class="btn on" data-c="a">Ngày nắng nóng</button><button class="btn" data-c="b">Ngày mát hoặc cuối tuần (thừa điện mặt trời, gió)</button></div></div>
+    <div class="phh"><h2>Phân bố nguồn điện trong ngày của hệ thống điện (minh họa)</h2><div class="modes" id="dsc"><button class="btn" data-s="m">Nhà máy của mô hình</button><button class="btn" data-s="2400">2.400 MW</button><button class="btn on" data-s="6000">6.000 MW</button><button class="btn" data-s="21000">21.000 MW (mốc 2050)</button><button class="btn" data-s="cus">Tùy chỉnh</button></div></div>
+    <div class="dctl"><button class="btn" id="dplay">▶ Chạy theo lịch ngày</button><span>Giờ trong ngày: <b id="dht">12:00</b></span><div class="modes" id="dcs"><button class="btn on" data-c="a">Ngày nắng nóng</button><button class="btn" data-c="b">Ngày mát hoặc cuối tuần (thừa điện mặt trời, gió)</button><button class="btn" data-c="d">Theo ngày cụ thể</button></div></div>
     <div class="dsl"><button class="btn" id="dminus" aria-label="Lùi 1 giờ">−</button><input type="range" id="dh" min="0" max="24" step="0.25" value="21"><button class="btn" id="dplus" aria-label="Tiến 1 giờ">+</button></div>
+    <div class="dctl" id="dpwrow"><span>Công suất nhà máy:</span><input type="range" id="dpwr" min="2400" max="6000" step="50" value="6000"><b id="dpwt">6.000 MW</b><small>khi phát · khi bơm <b id="dpwb">7.246 MW</b></small></div>
+    <div id="ddrow" style="display:none"><div class="dctl"><span>Ngày vận hành:</span><input type="date" id="dday"><div class="modes" id="dwx"><button class="btn on" data-wx="clear">Nắng ráo</button><button class="btn" data-wx="cloud">Nhiều mây</button><button class="btn" data-wx="rain">Ngày mưa</button></div></div><p class="k" id="dds" style="margin:2px 0 6px"></p></div>
     <canvas id="dc" width="1100" height="500"></canvas>
+        <div id="drv">
+      <h3>Kinh tế vận hành trong ngày</h3>
+      <div class="dctl"><span>Ngày giá điện:</span><div class="modes" id="dpp"><button class="btn on" data-p="big">Dao động lớn</button><button class="btn" data-p="mid">Dao động vừa</button><button class="btn" data-p="small">Ít dao động</button></div><label>Giá thấp điểm <input type="number" id="dlo" value="700" min="0" step="50"> đ/kWh</label><label>Giá cao điểm <input type="number" id="dhi" value="3500" min="0" step="50"> đ/kWh</label><label>Cột nước <input type="number" id="dhd" value="0" min="0" step="10"> m</label><label><input type="checkbox" id="donly"> Chỉ chạy khi có lời</label></div>
+      <div class="rvs">
+        <div class="gn"><span>Điện phát lên lưới</span><b id="rv1">0</b><small>MWh</small></div>
+        <div class="pm"><span>Điện tiêu thụ để bơm</span><b id="rv2">0</b><small>MWh</small></div>
+        <div><span>Tiền bán điện</span><b id="rv3">0</b><small>tỷ đồng</small></div>
+        <div><span>Tiền mua điện bơm</span><b id="rv4">0</b><small>tỷ đồng</small></div>
+        <div class="nt"><span>Chênh lệch trong ngày</span><b id="rv5">0</b><small id="rv5u">tỷ đồng</small></div>
+        <div class="gn"><span>Nước xả qua tua bin</span><b id="rv6">0</b><small id="rv6u">triệu m³</small></div>
+        <div class="pm"><span>Nước bơm lên hồ trên</span><b id="rv7">0</b><small id="rv7u">triệu m³</small></div>
+      </div>
+      <p class="k" id="rvv" style="margin:6px 0"></p>
+      <div class="rvc"><div><h4>Giá điện (đ/kWh) theo giờ</h4><canvas id="dpc" role="img" aria-label="Giá điện theo giờ và các giờ bơm, phát"></canvas></div><div><h4>Dòng tiền lũy kế trong ngày (tỷ đồng)</h4><canvas id="drc" role="img" aria-label="Tiền lãi hoặc lỗ lũy kế trong ngày"></canvas></div></div>
+      <div class="rvl"><span><i style="background:rgba(58,143,216,.5)"></i>Giờ bơm (mua điện)</span><span><i style="background:rgba(142,95,240,.5)"></i>Giờ phát (bán điện)</span><span><i style="background:rgba(53,208,160,.5)"></i>Lãi lũy kế</span><span><i style="background:rgba(255,100,100,.5)"></i>Lỗ lũy kế</span></div>
+      <div class="modes rvtab" id="dtbs"><button class="btn on" data-t="gio">Bảng theo giờ</button><button class="btn" data-t="bien">Biên độ lợi nhuận</button><button class="btn" data-t="nuoc">Lượng nước</button><button class="btn" data-t="so">So sánh ngày giá</button></div>
+      <div id="dtb"></div>
+      <div class="row" style="display:flex;gap:8px;margin:10px 0;flex-wrap:wrap"><button class="btn bp" id="drep">Xuất báo cáo chi tiết (HTML, in được PDF)</button><button class="btn" id="dcsv">Xuất bảng theo giờ (CSV)</button></div>
+      <p class="note">Giá trong khung này là giả định minh họa để so sánh các ngày, không phải biểu giá điện thật. Mỗi giờ được gán giá theo chỉ số giá ở dải màu bên trên: chỉ số 0 là giá thấp điểm, chỉ số 100 là giá cao điểm. Theo tài liệu tham khảo kèm theo (Thông tư 58/2025/TT-BCT), giá dịch vụ phát điện của thủy điện tích năng gồm giá công suất và giá điện năng; khung này chỉ tính tiền điện năng. Chưa tính giá công suất, dịch vụ hệ thống, chi phí vốn, vận hành, tổn thất lưới. Thực tế nhà máy chạy theo lệnh điều độ, không tự chọn giờ chỉ vì chênh lệch giá. Không dùng các con số này để lập phương án tài chính.</p>
+    </div>
+
     <p class="note" id="dro"></p>
-    <p class="note">Đây là đường cong minh họa, không phải số đo theo giờ. Dựng từ các mốc NSMO năm 2026 (cơ cấu cả ngày 23/5; đỉnh chiều khoảng 55,6 GW lúc 13h40 ngày 23/6; cao điểm tối dự báo 24/6 với thủy điện khoảng 15,9 GW, khí khoảng 5,3 GW) và khung giờ theo Quyết định 963/QĐ-BCT. Hình dạng điện mặt trời, gió, đường tải ban đêm và ngày mát là giả định. Nhiệt điện than được giả định không giảm dưới 20 GW, nên khi điện mặt trời và gió dư thì phần thừa phải cắt giảm (vạch đỏ). Chỉ số giá điện là chỉ số tương đối tính từ phụ tải và phụ tải ròng (phụ tải trừ điện mặt trời và gió). Lịch tích năng tự động: bơm vào 6 giờ có chỉ số giá thấp nhất, phát vào 6 giờ cao nhất; cùng lưu lượng nên cùng số giờ, điện phát ra bằng khoảng 82,8% điện bơm vào. Nút "Chạy theo lịch ngày" cho đồng hồ chạy theo tốc độ mô phỏng và tự đổi chế độ của nhà máy; bấm chế độ thủ công thì dừng lịch.</p>
+    <p class="note">Đây là đường cong minh họa, không phải số đo theo giờ. Dựng từ các mốc NSMO năm 2026 (cơ cấu cả ngày 23/5; đỉnh chiều khoảng 55,6 GW lúc 13h40 ngày 23/6; cao điểm tối dự báo 24/6 với thủy điện khoảng 15,9 GW, khí khoảng 5,3 GW) và khung giờ theo Quyết định 963/QĐ-BCT. Hình dạng điện mặt trời, gió, đường tải ban đêm và ngày mát là giả định. Nhiệt điện than được giả định không giảm dưới 20 GW, nên khi điện mặt trời và gió dư thì phần thừa phải cắt giảm (vạch đỏ). Chỉ số giá điện là chỉ số tương đối tính từ phụ tải và phụ tải ròng (phụ tải trừ điện mặt trời và gió). Lịch tích năng tự động: bơm vào 6 giờ có chỉ số giá thấp nhất, phát vào 6 giờ cao nhất; cùng lưu lượng nên cùng số giờ, điện phát ra bằng 82,8% điện bơm vào. Công suất từng giờ được giữ cân bằng nước: nếu phần san phẳng đòi bơm nhiều hơn mức phát lại được thì công suất bơm được giảm tương ứng. Nút "Chạy theo lịch ngày" cho đồng hồ chạy theo tốc độ mô phỏng và tự đổi chế độ của nhà máy; bấm chế độ thủ công thì dừng lịch.</p>
   </div></div>
   <aside>
     <div class="card">
@@ -843,7 +900,7 @@ function unitUI(){const run=S.mode!='idle',n=Math.max(1,nUn()),{p}=calc(),gen=S.
 document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{S['u'+b.dataset.u]=!S['u'+b.dataset.u];sync()});
 function setMode(m){if(S.conv&&m=='pump')m='gen';S.mode=m;document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m==m))}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{setMode(b.dataset.m);if(DY.run){DY.run=false;dUpd()}});
-const QU=150,nUn=()=>(S.u1?1:0)+(S.u2?1:0),DY={h:21,run:false,sc:'6000',cs:'a',pl:{},hov:null};
+const QU=150,nUn=()=>(S.u1?1:0)+(S.u2?1:0),DY={h:21,run:false,sc:'6000',cs:'a',pl:{},hov:null,pp:'big',lo:700,hi:3500,only:false,bal:{},pw:6000,dt:'',wx:'clear',hd:0,tab:'gio'};
 function sync(){S.H0=+$('H').value;S.Qset=+$('Q').value;S.Q=Math.min(S.Qset,QU*nUn());S.ts=300*$('S').value;$('oH').textContent=S.H0+' m';$('oQ').textContent=S.Qset+' m³/s';$('oS').textContent='×'+S.ts;S.Vmax=+$('V').value*1e6;S.Qin=+$('QI').value;S.Qman=+$('QM').value;$('oV').textContent=$('V').value+' triệu m³';$('oQI').textContent=S.Qin+' m³/s';$('oQM').textContent=S.Qman+' m³/s';$('oVOL').textContent=$('VOL').value+' %'}
 ['H','Q','S','V','QI','QM','VOL'].forEach(i=>$(i).oninput=sync);$('L').oninput=()=>{S.f=$('L').value/100};sync();
 document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{S.wx=+b.dataset.w;document.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b));$('wxn').textContent=WN[S.wx]});$('wxn').textContent=WN[0];
@@ -1002,26 +1059,238 @@ const DC=['#5d6670','#f08a3c','#a8795a','#7fd3d9','#ffe27a','#ffc533','#3f8fe0',
  dMN={gen:'Phát điện',pump:'Bơm tích năng',idle:'Dừng'};
 const dI=(a,h)=>{const x=h-.5,i=Math.floor(x),f=x-i;return a[((i%24)+24)%24]*(1-f)+a[(((i+1)%24)+24)%24]*f},
  dSol=h=>h<6||h>18?0:Math.pow(Math.sin(Math.PI*(h-6)/12),1.2);
-function dBase(h,k){const s=SCN[k];return{L:dI(s.L,h),sr:7*s.k*dSol(h),sf:8.3*s.k*dSol(h),wd:dI(s.W,h),hy:dI(HYD,h),gs:dI(GAS,h),ot:dI(OIL,h)+.9}}
-function dPlan(k){if(DY.pl[k])return DY.pl[k];const N=96,b=[];
+function dBase(h,k){const s=SCN[k];return{L:dI(s.L,h),sr:7*s.k*dSol(h),sf:8.3*s.k*dSol(h),wd:dI(s.W,h),hy:dI(HYD,h)*(s.hy||1),gs:dI(GAS,h),ot:dI(OIL,h)+.9}}
+function dPlan(k){const key=k+dSig()+(DY.only?'|'+DY.lo+'|'+DY.hi:'');if(DY.pl[key])return DY.pl[key];if(Object.keys(DY.pl).length>24)DY.pl={};const N=96,b=[];
  for(let i=0;i<N;i++){const h=(i+.5)*24/N,q=dBase(h,k),oth=q.sr+q.sf+q.wd+q.hy+q.gs+q.ot;b.push({L:q.L,net:q.L-q.sr-q.sf-q.wd,cur:Math.max(0,CMIN+oth-q.L)})}
  const Ls=b.map(z=>z.L),Ns=b.map(z=>z.net),l0=Math.min(...Ls),l1=Math.max(...Ls),n0=Math.min(...Ns),n1=Math.max(...Ns);
  const pr=b.map(z=>{let p=.65*(z.L-l0)/(l1-l0)+.35*(z.net-n0)/(n1-n0);if(z.cur>.2)p*=.3;return p}),mx=Math.max(...pr),mn=Math.min(...pr),idx=pr.map((p,i)=>i).sort((a,c)=>pr[a]-pr[c]),pl=new Array(N).fill('idle');
- idx.slice(0,24).forEach(i=>pl[i]='pump');idx.slice(-24).forEach(i=>pl[i]='gen');return DY.pl[k]={pl,pr:pr.map(p=>(p-mn)/(mx-mn)),T:Ls.reduce((a,c)=>a+c,0)/Ls.length}}
-function dPS(){if(DY.sc=='m'){const base=9.81*(S.Q||S.Qset)*calc().H/1000;return[base*.92,base/.9]}const g=+DY.sc;return[g,g/(.92*.9)]}
-function dStack(h,mode,pg,k,man){const q=dBase(h,k),T=dPlan(k).T,ren=q.sr+q.sf+q.wd,oth=q.hy+q.gs+q.ot,c0=Math.max(0,CMIN+ren+oth-q.L),G=!S.conv&&mode=='gen'?(man?pg[0]/1000:Math.min(pg[0]/1000,Math.max(0,q.L-T))):0,B=!S.conv&&mode=='pump'?(man?pg[1]/1000:Math.min(pg[1]/1000,Math.max(c0,T-q.L,0))):0,co=Math.max(CMIN,q.L+B-G-ren-oth),cur=Math.max(0,co+ren+oth+G-(q.L+B)),f=ren>0?Math.max(0,1-cur/ren):0;
+ const pn=pr.map(p=>(p-mn)/(mx-mn));let K=24;if(DY.only){K=0;while(K<24&&(DY.lo+(DY.hi-DY.lo)*pn[idx[N-1-K]])*et*eb>DY.lo+(DY.hi-DY.lo)*pn[idx[K]])K++}
+ idx.slice(0,K).forEach(i=>pl[i]='pump');if(K)idx.slice(-K).forEach(i=>pl[i]='gen');return DY.pl[key]={pl,pr:pn,T:Ls.reduce((a,c)=>a+c,0)/Ls.length}}
+function dPS(){if(DY.sc=='m'){const base=9.81*(S.Q||S.Qset)*calc().H/1000;return[base*.92,base/.9]}const g=DY.sc=='cus'?DY.pw:+DY.sc;return[g,g/(.92*.9)]}
+function dStack(h,mode,pg,k,man,raw){const q=dBase(h,k),T=dPlan(k).T,ren=q.sr+q.sf+q.wd,oth=q.hy+q.gs+q.ot,c0=Math.max(0,CMIN+ren+oth-q.L),bl=!man&&!raw&&!S.conv&&(mode=='gen'||mode=='pump')?dBal(k,pg):null,G=(!S.conv&&mode=='gen'?(man?pg[0]/1000:Math.min(pg[0]/1000,Math.max(0,q.L-T))):0)*(bl?bl.kg:1),B=(!S.conv&&mode=='pump'?(man?pg[1]/1000:Math.min(pg[1]/1000,Math.max(c0,T-q.L,0))):0)*(bl?bl.kb:1),co=Math.max(CMIN,q.L+B-G-ren-oth),cur=Math.max(0,co+ren+oth+G-(q.L+B)),f=ren>0?Math.max(0,1-cur/ren):0;
  return{L:q.L,B,G,cur,net:q.L+B-G,v:[co,q.gs,q.ot,q.wd*f,q.sr*f,q.sf*f,q.hy,G]}}
+/* ---------- ngày vận hành theo lịch, cân bằng nước, kinh tế trong ngày ---------- */
+const RWX={clear:{n:'Nắng ráo',pv:1,wd:.95,hy:1},cloud:{n:'Nhiều mây',pv:.62,wd:1.1,hy:1.05},rain:{n:'Ngày mưa',pv:.3,wd:1.2,hy:1.3}},
+ MHT=[.35,.42,.62,.88,1,.96,.88,.82,.7,.55,.45,.35],WDN=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'],
+ BANDN=['Thấp điểm','Bình thường','Cao điểm'],p2=v=>String(v).padStart(2,'0');
+let dsKey='',rvKey='';
+function dDate(){const d=new Date((DY.dt||'2026-11-24')+'T00:00:00');return isNaN(d.getTime())?new Date(2026,10,24):d}
+function dSig(){return DY.cs=='d'?'|'+DY.dt+'|'+DY.wx:''}
+function dMake(){const d=dDate(),m=d.getMonth(),dw=d.getDay(),we=dw==0||dw==6,yr=Math.min(2045,Math.max(2026,d.getFullYear())),gl=Math.pow(1.08,yr-2026),gr=Math.pow(1.12,yr-2026),w=RWX[DY.wx]||RWX.clear,
+ ht=Math.max(0,Math.min(1,MHT[m]*(we?.55:1)*(DY.wx=='rain'?.8:DY.wx=='cloud'?.92:1))),A=SCN.a,B=SCN.b;
+ SCN.d={L:A.L.map((v,i)=>(B.L[i]+(v-B.L[i])*ht)*(we?.94:1)*gl),W:A.W.map((v,i)=>(B.W[i]+(v-B.W[i])*ht)*w.wd*gr),k:(B.k+(A.k-B.k)*ht)*w.pv*gr,hy:w.hy,ht,we,m,yr,gl};
+ DY.pl={};DY.bal={};rvKey='';dsKey=''}
+function dDName(){const d=dDate();return WDN[d.getDay()]+', '+p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()}
+function dDesc(){const s=SCN.d||{};return dDName()+' · '+(s.m>=8&&s.m<=11?'mùa mưa':'mùa khô')+' · '+(s.we?'cuối tuần':'ngày làm việc')+' · '+(RWX[DY.wx]||RWX.clear).n+' · hệ số nắng nóng '+fm(s.ht||0,2)+(s.yr>2026?' · phụ tải +'+fm((s.gl-1)*100,0)+'% so với 2026':'')}
+function dKName(k){return k=='a'?'Ngày nắng nóng':k=='b'?'Ngày mát hoặc cuối tuần':dDesc()}
+function dPName(){return DY.pp=='custom'?'Tự nhập':DPRICE[DY.pp].n}
+function dSName(){return DY.sc=='m'?'Nhà máy của mô hình':DY.sc=='cus'?fm(DY.pw)+' MW (tùy chỉnh)':fm(+DY.sc)+' MW'}
+/* ---------- cân bằng nước và doanh thu điện năng trong ngày ---------- */
+function dBal(k,pg){const key=k+dSig()+'|'+DY.sc+'|'+pg[0].toFixed(1)+'|'+pg[1].toFixed(1)+'|'+(DY.only?DY.lo+'-'+DY.hi:'');let c=DY.bal;if(c[key])return c[key];if(Object.keys(c).length>40)DY.bal=c={};
+ const PL=dPlan(k);let SB=0,SG=0;for(let i=0;i<96;i++){const s=dStack((i+.5)*.25,PL.pl[i],pg,k,false,true);SB+=s.B;SG+=s.G}
+ const E=et*eb;let kb=1,kg=1;if(SB<=0)kg=0;else if(SG<=E*SB)kb=SG/(E*SB);else kg=E*SB/SG;return c[key]={kb,kg}}
+const DPRICE={big:{n:'Dao động lớn',lo:700,hi:3500},mid:{n:'Dao động vừa',lo:1000,hi:2500},small:{n:'Ít dao động',lo:1600,hi:1900}};
+function dRev(k,pg,lo,hi){const PL=dPlan(k),o={rows:[],Eg:0,Eb:0,R:0,C:0,pS:0,pB:0};let cum=0;
+ for(let i=0;i<96;i++){const s=dStack((i+.5)*.25,PL.pl[i],pg,k,false),p=lo+(hi-lo)*PL.pr[i],g=s.G*.25,b=s.B*.25,r=g*p/1000,c=b*p/1000;cum+=r-c;o.Eg+=g;o.Eb+=b;o.R+=r;o.C+=c;o.pS+=g*p;o.pB+=b*p;o.rows.push({i,m:b>1e-9?'pump':g>1e-9?'gen':'idle',p,g,b,r,c,cum,pn:PL.pr[i]})}
+ o.net=o.R-o.C;o.avgS=o.Eg>0?o.pS/o.Eg:0;o.avgB=o.Eb>0?o.pB/o.Eb:0;return o}
+function dRevFor(k,pg,lo,hi){const sl=DY.lo,sh=DY.hi;DY.lo=lo;DY.hi=hi;try{return dRev(k,pg,lo,hi)}finally{DY.lo=sl;DY.hi=sh}}
+/* nước: E(MWh) = 9,81·H·η·V/3,6e6 */
+function dHead(){return Math.max(20,DY.hd||Math.round(calc().H))}
+function dWat(R,H,pg){const a=3.6e6/(9.81*H),o={H,Vg:0,Vp:0,hg:0,hp:0,rows:[]};let c=0,mn=0,mx=0;
+ R.rows.forEach(q=>{const vg=q.g*1000*a/et,vp=q.b*1000*a*eb;o.Vg+=vg;o.Vp+=vp;if(vg>1e-9)o.hg+=.25;if(vp>1e-9)o.hp+=.25;c+=vp-vg;if(c<mn)mn=c;if(c>mx)mx=c;o.rows.push({i:q.i,vg,vp,c})});
+ o.sw=mx-mn;o.qg=o.hg>0?o.Vg/(o.hg*3600):0;o.qp=o.hp>0?o.Vp/(o.hp*3600):0;o.hi=24-o.hg-o.hp;
+ o.ePerM=9.81*H*et*1e6/3.6e6;o.err=o.Vp>0?(o.Vg-o.Vp)/o.Vp*100:0;if(Math.abs(o.err)<5e-3)o.err=0;
+ o.Qr=pg?pg[0]*1000/(9.81*H*et):0;o.Qb=pg?pg[1]*1000*eb/(9.81*H):0;o.full=o.Qr>0?o.sw/(o.Qr*3600):0;return o}
+function dBands(R){const B=[0,1,2].map(j=>({j,h:0,g:0,b:0,r:0,c:0,ps:0}));
+ R.rows.forEach(q=>{const z=B[q.pn<.34?0:q.pn<.67?1:2];z.h+=.25;z.g+=q.g;z.b+=q.b;z.r+=q.r;z.c+=q.c;z.ps+=q.p*.25});
+ B.forEach(z=>z.p=z.h>0?z.ps/z.h:0);return B}
+function dHrs(R,W){const H=[];for(let h=0;h<24;h++){const s={h,p:0,g:0,b:0,r:0,c:0,vg:0,vp:0,cum:0,hg:0,hp:0};
+ for(let j=0;j<4;j++){const q=R.rows[h*4+j],w=W.rows[h*4+j];s.p+=q.p/4;s.g+=q.g;s.b+=q.b;s.r+=q.r;s.c+=q.c;s.vg+=w.vg;s.vp+=w.vp;if(q.m=='gen')s.hg+=.25;if(q.m=='pump')s.hp+=.25;s.cum=q.cum}
+ s.m=s.hp>0&&s.hg>0?'Bơm + phát':s.hp>0?'Bơm':s.hg>0?'Phát':'Dừng';H.push(s)}return H}
+const fT1=v=>v.toLocaleString('vi-VN',Math.abs(v)<10?{minimumFractionDigits:2,maximumFractionDigits:2}:{minimumFractionDigits:1,maximumFractionDigits:1}),sg=v=>(v>=0?'+':'−')+fT1(Math.abs(v)),
+ sg0=v=>(v>=0?'+':'−')+fm(Math.abs(v),0),cl=v=>v>=0?'rv-p':'rv-n';
+function fitC(cv,hh){const dpr=Math.min(devicePixelRatio||1,2),w=cv.clientWidth||400;if(cv._w!==w||cv._d!==dpr||cv._h!==hh){cv.width=Math.round(w*dpr);cv.height=Math.round(hh*dpr);cv._w=w;cv._d=dpr;cv._h=hh}const x=cv.getContext('2d');x.setTransform(cv.width/w,0,0,cv.height/hh,0,0);x.clearRect(0,0,w,hh);return[x,w]}
+function rvUpd(){document.querySelectorAll('#dpp [data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p==DY.pp));
+ document.querySelectorAll('#dwx [data-wx]').forEach(b=>b.classList.toggle('on',b.dataset.wx==DY.wx));
+ document.querySelectorAll('#dtbs [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==DY.tab));
+ $('dpwt').textContent=fm(DY.sc=='cus'?DY.pw:DY.sc=='m'?Math.round(dPS()[0]):+DY.sc)+' MW';$('dpwb').textContent=fm(Math.round(dPS()[1]))+' MW';
+ dsKey=''}
+/* ---------- bảng ---------- */
+function dTab(R,W,k,pg){const t=DY.tab,E=et*eb;
+ if(t=='gio'){const H=dHrs(R,W);
+  return '<div class="rvw"><table class="rvt"><tr><th>Giờ</th><th>Chế độ</th><th>Giá điện (đ/kWh)</th><th>Điện phát (MWh)</th><th>Điện bơm (MWh)</th><th>Tiền bán (tr.đ)</th><th>Tiền mua (tr.đ)</th><th>Lãi/lỗ giờ (tr.đ)</th><th>Lũy kế (tỷ)</th><th>Nước qua tua bin (1000 m³)</th><th>Nước bơm lên (1000 m³)</th></tr>'
+   +H.map(s=>'<tr class="'+(s.hg>0?'r-g':s.hp>0?'r-b':'')+'"><td>'+p2(s.h)+':00</td><td>'+s.m+'</td><td>'+fm(s.p,0)+'</td><td>'+fm(s.g*1000,0)+'</td><td>'+fm(s.b*1000,0)+'</td><td>'+fm(s.r*1000,0)+'</td><td>'+fm(s.c*1000,0)+'</td><td class="'+cl(s.r-s.c)+'">'+sg0((s.r-s.c)*1000)+'</td><td class="'+cl(s.cum)+'">'+sg(s.cum)+'</td><td>'+fm(s.vg/1000,0)+'</td><td>'+fm(s.vp/1000,0)+'</td></tr>').join('')
+   +'<tr class="sum"><td>Cả ngày</td><td>'+fm(W.hg,2)+' h phát, '+fm(W.hp,2)+' h bơm</td><td>'+fm(R.Eg>0?R.avgS:0,0)+' / '+fm(R.avgB,0)+'</td><td>'+fm(R.Eg*1000,0)+'</td><td>'+fm(R.Eb*1000,0)+'</td><td>'+fm(R.R*1000,0)+'</td><td>'+fm(R.C*1000,0)+'</td><td class="'+cl(R.net)+'">'+sg0(R.net*1000)+'</td><td class="'+cl(R.net)+'">'+sg(R.net)+'</td><td>'+fm(W.Vg/1000,0)+'</td><td>'+fm(W.Vp/1000,0)+'</td></tr></table></div>'
+   +'<p class="note">Cột “Giá điện” là giá bình quân của 4 khung 15 phút trong giờ đó. Giờ bơm là giờ mua điện (tiền mua), giờ phát là giờ bán điện (tiền bán). Dòng cuối ghi giá bán bình quân / giá mua bình quân.</p>'}
+ if(t=='bien'){const B=dBands(R),be=R.avgB/E,gross=R.avgS-be,mar=R.R>0?R.net/R.R*100:0,q=R.avgB>0?R.avgS/R.avgB:0,
+  rw=(a,b,c)=>'<tr><td>'+a+'</td><td>'+b+'</td><td class="l">'+(c||'')+'</td></tr>';
+  return '<h4>Biên độ lợi nhuận của ngày</h4><div class="rvw"><table class="rvt rv2"><tr><th>Chỉ tiêu</th><th>Giá trị</th><th class="l">Cách tính</th></tr>'
+   +rw('Giá mua điện bơm bình quân',fm(R.avgB,0)+' đ/kWh','Tiền mua ÷ điện bơm')
+   +rw('Giá thành điện năng phát ra',fm(be,0)+' đ/kWh','Giá mua ÷ '+fm(E,3)+' (tổn thất chu trình)')
+   +rw('Giá bán điện bình quân',fm(R.avgS,0)+' đ/kWh','Tiền bán ÷ điện phát')
+   +rw('Lãi gộp mỗi kWh phát','<span class="'+cl(gross)+'">'+sg0(gross)+' đ/kWh</span>','Giá bán − giá thành')
+   +rw('Biên lợi nhuận trên doanh thu','<span class="'+cl(mar)+'">'+fm(mar,1)+'%</span>','Chênh lệch ÷ tiền bán')
+   +rw('Tỷ số giá bán ÷ giá mua',fm(q,2)+' lần','Hòa vốn khi đạt '+fm(1/E,2)+' lần')
+   +rw('Giá bán tối thiểu để hòa vốn',fm(be,0)+' đ/kWh','Với giá mua hiện tại')
+   +rw('Số giờ phát điện',fm(W.hg,2)+' h','')+rw('Số giờ bơm tích năng',fm(W.hp,2)+' h','')+rw('Số giờ dừng máy',fm(W.hi,2)+' h','')
+   +rw('<b>Chênh lệch tiền điện năng cả ngày</b>','<b class="'+cl(R.net)+'">'+sg(R.net)+' tỷ đồng</b>','Tiền bán '+fT1(R.R)+' − tiền mua '+fT1(R.C))
+   +'</table></div><h4>Theo khung giờ giá</h4><div class="rvw"><table class="rvt"><tr><th>Khung giờ</th><th>Số giờ</th><th>Giá bình quân (đ/kWh)</th><th>Điện phát (MWh)</th><th>Điện bơm (MWh)</th><th>Tiền bán (tỷ)</th><th>Tiền mua (tỷ)</th><th>Chênh lệch (tỷ)</th></tr>'
+   +B.map(z=>'<tr><td>'+BANDN[z.j]+'</td><td>'+fm(z.h,2)+'</td><td>'+fm(z.p,0)+'</td><td>'+fm(z.g*1000,0)+'</td><td>'+fm(z.b*1000,0)+'</td><td>'+fT1(z.r)+'</td><td>'+fT1(z.c)+'</td><td class="'+(z.r||z.c?cl(z.r-z.c):'')+'">'+(z.r||z.c?sg(z.r-z.c):'0')+'</td></tr>').join('')
+   +'</table></div><p class="note">Khung giờ chia theo chỉ số giá của biểu đồ phụ tải: dưới 34 là thấp điểm, 34–67 là bình thường, trên 67 là cao điểm.</p>'}
+ if(t=='nuoc'){
+  return '<h4>Lượng nước và thời gian chảy</h4><div class="rvw"><table class="rvt rv2"><tr><th>Chỉ tiêu</th><th>Giá trị</th><th class="l">Cách tính</th></tr>'
+   +'<tr><td>Cột nước tính toán H</td><td>'+fm(W.H,0)+' m</td><td class="l">Lấy từ mô hình, có thể sửa ở ô “Cột nước”</td></tr>'
+   +'<tr><td>Lưu lượng khi phát đủ công suất</td><td>'+fm(W.Qr,0)+' m³/s</td><td class="l">Q = P ÷ (ρ·g·H·η<sub>t</sub>), P = '+fm(Math.round(pg[0]))+' MW</td></tr>'
+   +'<tr><td>Lưu lượng khi bơm đủ công suất</td><td>'+fm(W.Qb,0)+' m³/s</td><td class="l">Q = P·η<sub>b</sub> ÷ (ρ·g·H), P = '+fm(Math.round(pg[1]))+' MW</td></tr>'
+   +'<tr><td>Lưu lượng bình quân khi phát</td><td>'+fm(W.qg,0)+' m³/s</td><td class="l">Nước xả ÷ thời gian phát (máy không luôn chạy đủ tải)</td></tr>'
+   +'<tr><td>Lưu lượng bình quân khi bơm</td><td>'+fm(W.qp,0)+' m³/s</td><td class="l">Nước bơm ÷ thời gian bơm</td></tr>'
+   +'<tr><td>Thời gian phát</td><td>'+fm(W.hg,2)+' giờ</td><td class="l">Tổng các khung 15 phút có phát</td></tr>'
+   +'<tr><td>Thời gian bơm</td><td>'+fm(W.hp,2)+' giờ</td><td class="l">Tổng các khung 15 phút có bơm</td></tr>'
+   +'<tr><td>Nước xả qua tua bin cả ngày</td><td>'+fm(W.Vg/1e6,2)+' triệu m³</td><td class="l">Q phát × thời gian phát</td></tr>'
+   +'<tr><td>Nước bơm lên hồ trên cả ngày</td><td>'+fm(W.Vp/1e6,2)+' triệu m³</td><td class="l">Q bơm × thời gian bơm</td></tr>'
+   +'<tr><td>Chênh lệch nước lên và xuống</td><td>'+fm(W.err,2)+'%</td><td class="l">Chu trình kín: nước bơm lên bằng nước xả xuống</td></tr>'
+   +'<tr><td>Dung tích điều tiết hồ trên cần có</td><td>'+fm(W.sw/1e6,2)+' triệu m³</td><td class="l">Mức nước cao nhất trừ thấp nhất trong ngày</td></tr>'
+   +'<tr><td>Tương đương thời gian phát đủ công suất</td><td>'+fm(W.full,2)+' giờ</td><td class="l">Dung tích ÷ lưu lượng ở công suất định mức</td></tr>'
+   +'<tr><td>1 triệu m³ nước ở cột nước này phát ra</td><td>'+fm(W.ePerM,0)+' MWh</td><td class="l">E = ρ·g·V·H·η<sub>t</sub></td></tr>'
+   +'<tr class="sum"><td>Điện phát ra cả ngày</td><td>'+fm(R.Eg*1000,0)+' MWh</td><td class="l">Nước xả × '+fm(W.ePerM,0)+' MWh mỗi triệu m³</td></tr>'
+   +'</table></div><p class="note">Bơm và phát dùng chung một khối nước chạy vòng giữa hồ trên và hồ dưới, nên tổng nước bơm lên bằng tổng nước xả xuống. Điện phát ra ít hơn điện bơm vào vì tổn thất máy (η<sub>t</sub>·η<sub>b</sub> = '+fm(E,3)+'), không phải vì mất nước.</p>'}
+ const rows=Object.entries(DPRICE).map(([id,p])=>{const r=dRevFor(k,pg,p.lo,p.hi),a=r.Eg>0||r.Eb>0;return'<tr class="'+(DY.pp==id?'on':'')+'"><td>'+p.n+'</td><td>'+fm(p.lo)+' – '+fm(p.hi)+'</td><td>'+fm(p.hi/p.lo,2)+'</td><td>'+fm(r.Eg*1000)+'</td><td>'+fm(r.Eb*1000)+'</td><td>'+fT1(r.R)+'</td><td>'+fT1(r.C)+'</td><td>'+fm(a?r.avgS-r.avgB/E:0,0)+'</td><td class="'+(a?cl(r.net):'')+'">'+(a?sg(r.net):'0')+'</td></tr>'}).join('');
+ return '<div class="rvw"><table class="rvt"><tr><th>Ngày giá</th><th>Giá thấp – cao (đ/kWh)</th><th>Cao ÷ thấp</th><th>Điện phát (MWh)</th><th>Điện bơm (MWh)</th><th>Tiền bán (tỷ)</th><th>Tiền mua (tỷ)</th><th>Lãi gộp (đ/kWh)</th><th>Chênh lệch (tỷ)</th></tr>'+rows+'</table></div>'
+  +'<p class="note">Ba ngày giá được tính trên cùng loại ngày, cùng quy mô công suất và cùng cách chạy, chỉ khác biên độ giá. Chênh lệch giá cao điểm và thấp điểm phải lớn hơn '+fm(1/E,2)+' lần thì tiền điện năng mới đủ bù tổn thất chu trình.</p>'}
+/* ---------- vẽ ---------- */
+function drawRev(pg,PL,k){const box=$('drv');box.style.display=S.conv?'none':'';if(S.conv)return;
+ const R=dRev(k,pg,DY.lo,DY.hi),W=dWat(R,dHead(),pg),set=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t},E=et*eb;
+ set('rv1',fm(R.Eg*1000,0));set('rv2',fm(R.Eb*1000,0));set('rv3',fT1(R.R));set('rv4',fT1(R.C));set('rv5',R.Eg>0||R.Eb>0?sg(R.net):'0');
+ const pos=R.net>=0,rv5=$('rv5');rv5.className=R.Eg>0||R.Eb>0?(pos?'rv-p':'rv-n'):'';set('rv5u',R.Eg>0||R.Eb>0?(pos?'tỷ đồng, có lãi':'tỷ đồng, bị lỗ'):'tỷ đồng');
+ set('rv6',fm(W.Vg/1e6,2));set('rv6u','triệu m³ · '+fm(W.hg,2)+' h phát');set('rv7',fm(W.Vp/1e6,2));set('rv7u','triệu m³ · '+fm(W.hp,2)+' h bơm');
+ if(DY.cs=='d')set('dds',dDesc());
+ let v;if(R.Eg<=0&&R.Eb<=0)v=DY.only?'Với giá này, giá phát nhân 0,828 không vượt giá bơm ở cặp giờ tốt nhất, nên nhà máy không bơm và không phát: chênh lệch giá không bù được tổn thất chu trình.':'Lịch hôm nay không có bơm và phát.';
+ else{const q=R.avgS/R.avgB;v='Giá bơm bình quân '+fm(R.avgB,0)+' đ/kWh, mỗi kWh phát ra tốn khoảng '+fm(R.avgB/E,0)+' đ tiền điện bơm (giá bơm ÷ '+fm(E,3)+'). Giá bán bình quân '+fm(R.avgS,0)+' đ/kWh, gấp '+fm(q,2)+' lần giá bơm; cần hơn '+fm(1/E,2)+' lần để bù tổn thất chu trình. '+(pos?'Chênh lệch giá bù được tổn thất nên tiền điện năng có lãi.':'Chênh lệch giá chưa bù được tổn thất nên tiền điện năng bị lỗ; thực tế phải nhờ thêm giá công suất.')}
+ set('rvv',v);
+ const key=[DY.tab,DY.cs,dSig(),DY.only,pg[0].toFixed(1),pg[1].toFixed(1),DY.pp,DY.lo,DY.hi,W.H].join();
+ if(key!==dsKey){dsKey=key;$('dtb').innerHTML=dTab(R,W,k,pg)}
+ // đồ thị giá và dòng tiền
+ const tx=getComputedStyle(document.body).color||'#ddd',FN='"Be Vietnam Pro","Segoe UI",sans-serif',l=46,r=10,t=26,b=22,cx=DY.h;
+ {const hh=180,[x,w]=fitC($('dpc'),hh),px=h=>l+(w-l-r)*h/24,top=Math.max(1000,Math.ceil(DY.hi*1.05/500)*500),py=v=>hh-b-v/top*(hh-b-t);x.font='11px '+FN;
+  R.rows.forEach(q=>{if(q.m=='idle')return;x.fillStyle=q.m=='pump'?'rgba(58,143,216,.30)':'rgba(142,95,240,.30)';x.fillRect(px(q.i*.25),t,px(.25)-px(0)+.6,hh-b-t)});
+  x.fillStyle=tx;x.globalAlpha=.7;x.textAlign='right';for(const v of[0,top/2,top]){x.fillText(fm(v),l-6,py(v)+4);x.globalAlpha=.13;x.fillRect(l,py(v),w-l-r,1);x.globalAlpha=.7}x.textAlign='center';for(let q=0;q<=24;q+=3)x.fillText(q+'h',px(q),hh-6);x.textAlign='left';x.fillText('đ/kWh',4,12);x.globalAlpha=1;
+  x.beginPath();R.rows.forEach((q,i)=>{const X=px(q.i*.25),Y=py(q.p);if(!i)x.moveTo(X,Y);else x.lineTo(X,Y);x.lineTo(px((q.i+1)*.25),Y)});x.strokeStyle=tx;x.lineWidth=2;x.stroke();
+  x.strokeStyle='#ff4d6d';x.lineWidth=1.6;x.setLineDash([5,4]);x.beginPath();x.moveTo(px(cx),t);x.lineTo(px(cx),hh-b);x.stroke();x.setLineDash([])}
+ {const hh=180,[x,w]=fitC($('drc'),hh),px=h=>l+(w-l-r)*h/24,vals=[0].concat(R.rows.map(q=>q.cum)),mn=Math.min(0,...vals),mx=Math.max(0,...vals),pad=(mx-mn||1)*.12,lo=mn-pad,hi=mx+pad,py=v=>hh-b-(v-lo)/(hi-lo)*(hh-b-t),y0=py(0);x.font='11px '+FN;
+  const path=()=>{x.beginPath();x.moveTo(px(0),y0);vals.forEach((v,i)=>x.lineTo(px(i*.25),py(v)));x.lineTo(px(24),y0);x.closePath()};
+  x.save();x.beginPath();x.rect(l,t,w-l-r,y0-t);x.clip();path();x.fillStyle='rgba(53,208,160,.32)';x.fill();x.restore();x.save();x.beginPath();x.rect(l,y0,w-l-r,hh-b-y0);x.clip();path();x.fillStyle='rgba(255,100,100,.34)';x.fill();x.restore();
+  x.fillStyle=tx;x.globalAlpha=.7;x.textAlign='right';[mn,0,mx].filter((v,i,a)=>a.indexOf(v)==i).forEach(v=>{x.fillText(fT1(v),l-6,py(v)+4)});x.textAlign='center';for(let q=0;q<=24;q+=3)x.fillText(q+'h',px(q),hh-6);x.globalAlpha=1;
+  x.fillStyle=tx;x.globalAlpha=.5;x.fillRect(l,y0,w-l-r,1);x.globalAlpha=1;
+  x.beginPath();vals.forEach((v,i)=>{const X=px(i*.25),Y=py(v);i?x.lineTo(X,Y):x.moveTo(X,Y)});x.strokeStyle=tx;x.lineWidth=2.2;x.stroke();
+  const fi=Math.min(95,Math.floor(cx*4)),fr=cx*4-fi,cv=vals[fi]+(vals[fi+1]-vals[fi])*fr;
+  x.strokeStyle='#ff4d6d';x.lineWidth=1.6;x.setLineDash([5,4]);x.beginPath();x.moveTo(px(cx),t);x.lineTo(px(cx),hh-b);x.stroke();x.setLineDash([]);x.fillStyle='#ff4d6d';x.beginPath();x.arc(px(cx),py(cv),4.5,0,7);x.fill();
+  const lab='Đến '+p2(Math.floor(cx))+':'+p2(Math.round((cx%1)*60)%60)+': '+sg(cv)+' tỷ';x.font='600 11.5px '+FN;x.textAlign=px(cx)>w-150?'right':'left';x.fillText(lab,px(cx)+(px(cx)>w-150?-8:8),Math.max(t+10,Math.min(hh-b-6,py(cv)-8)));
+  const end='cả ngày: '+(R.Eg>0||R.Eb>0?sg(R.net):'0')+' tỷ';x.textAlign='left';x.fillStyle=tx;x.fillText('tỷ đồng · '+end,4,12)}
+}
+function dlCsv(rows,name){const t='﻿'+rows.map(r=>r.map(x=>{x=String(x==null?'':x);return/[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(',')).join('\n');dlFile(new Blob([t],{type:'text/csv'}),name)}
+function dlFile(bl,name){const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+/* ---------- báo cáo chi tiết ---------- */
+function dRep(){const t0=document.documentElement.dataset.theme;try{if(t0!='light'){document.documentElement.dataset.theme='light';drawDay()}return dRepHtml()}finally{if(t0!='light'){document.documentElement.dataset.theme=t0;drawDay()}}}
+function dRepHtml(){const k=DY.cs,pg=dPS(),R=dRev(k,pg,DY.lo,DY.hi),W=dWat(R,dHead(),pg),H=dHrs(R,W),B=dBands(R),E=et*eb,
+ be=R.avgB/E,gross=R.avgS-be,mar=R.R>0?R.net/R.R*100:0,q=R.avgB>0?R.avgS/R.avgB:0,full=W.full,
+ img=id=>{try{return $(id).toDataURL('image/png')}catch(e){return''}},
+ nowD=new Date(),now=p2(nowD.getDate())+'/'+p2(nowD.getMonth()+1)+'/'+nowD.getFullYear()+' '+p2(nowD.getHours())+':'+p2(nowD.getMinutes()),
+ esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),
+ tr=(a,b,c)=>'<tr><td>'+a+'</td><td class="n">'+b+'</td><td class="s">'+(c||'')+'</td></tr>',
+ cmp=Object.entries(DPRICE).map(([id,p])=>{const r=dRevFor(k,pg,p.lo,p.hi),a=r.Eg>0||r.Eb>0;return'<tr'+(DY.pp==id?' class="on"':'')+'><td>'+p.n+'</td><td class="n">'+fm(p.lo)+' – '+fm(p.hi)+'</td><td class="n">'+fm(p.hi/p.lo,2)+'</td><td class="n">'+fm(r.Eg*1000)+'</td><td class="n">'+fm(r.Eb*1000)+'</td><td class="n">'+fT1(r.R)+'</td><td class="n">'+fT1(r.C)+'</td><td class="n '+(a?cl(r.net):'')+'">'+(a?sg(r.net):'0')+'</td></tr>'}).join('');
+ return '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Báo cáo vận hành ngày – HydroTwin</title><style>'
+ +'*{box-sizing:border-box}body{font:14px/1.6 "Segoe UI",system-ui,sans-serif;color:#15202b;background:#eef1f5;margin:0;padding:24px}'
+ +'.pg{max-width:1040px;margin:0 auto;background:#fff;padding:36px 40px;box-shadow:0 1px 10px rgba(0,0,0,.12)}'
+ +'h1{font-size:23px;margin:0 0 4px}h2{font-size:16px;margin:26px 0 8px;padding-bottom:5px;border-bottom:2px solid #1f6fb2;color:#1f6fb2}h3{font-size:14px;margin:16px 0 6px}'
+ +'.sub{color:#5a6a7a;margin:0 0 14px;font-size:13px}'
+ +'table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 4px}th,td{border:1px solid #d3dae2;padding:5px 8px;text-align:left}th{background:#f1f5f9;font-weight:600}'
+ +'td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td.s{color:#5a6a7a;font-size:11.5px}tr.sum td{background:#f1f5f9;font-weight:600}tr.on td{background:#e3f0fb;font-weight:600}'
+ +'.p{color:#0f7a52}.n2{color:#b3261e}.rv-p{color:#0f7a52}.rv-n{color:#b3261e}'
+ +'.kpi{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.kpi div{flex:1 1 150px;border:1px solid #d3dae2;border-radius:8px;padding:9px 12px}.kpi span{display:block;font-size:11.5px;color:#5a6a7a}.kpi b{font-size:19px}'
+ +'img{width:100%;border:1px solid #d3dae2;border-radius:6px;margin:6px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}'
+ +'.note{font-size:11.5px;color:#5a6a7a;line-height:1.55}.btn{display:inline-block;background:#1f6fb2;color:#fff;border:0;border-radius:6px;padding:8px 14px;font:inherit;cursor:pointer;margin-bottom:14px}'
+ +'@media print{body{background:#fff;padding:0}.pg{box-shadow:none;max-width:none;padding:0}.btn{display:none}h2{break-after:avoid}table{break-inside:auto}tr{break-inside:avoid}}'
+ +'</style></head><body><div class="pg"><button class="btn" onclick="print()">In hoặc lưu PDF</button>'
+ +'<h1>Báo cáo mô phỏng vận hành và kinh tế một ngày</h1><p class="sub">Nhà máy thủy điện tích năng · mô hình HydroTwin · lập lúc '+now+'</p>'
+ +'<h2>1. Thông số đầu vào</h2><table><tr><th>Thông số</th><th class="n">Giá trị</th><th>Ghi chú</th></tr>'
+ +tr('Loại ngày vận hành',esc(dKName(k)),k=='d'?'Lịch theo ngày tháng năm và thời tiết đã chọn':'Kịch bản phụ tải mẫu của mô hình')
+ +tr('Quy mô công suất phát',esc(dSName()),'Công suất bơm '+fm(Math.round(pg[1]))+' MW')
+ +tr('Cột nước tính toán H',fm(W.H,0)+' m','Lấy từ mô hình 3D, có thể sửa trong ứng dụng')
+ +tr('Hiệu suất tua bin η<sub>t</sub>',fm(et,2),'Hiệu suất bơm η<sub>b</sub> '+fm(eb,2)+', chu trình '+fm(E,3))
+ +tr('Ngày giá điện',esc(dPName()),'Giá thấp điểm '+fm(DY.lo)+' đ/kWh, giá cao điểm '+fm(DY.hi)+' đ/kWh')
+ +tr('Chế độ chạy',DY.only?'Chỉ chạy khi có lời':'Chạy theo lịch san phụ tải','Lịch bơm và phát do mô hình tự lập theo đường phụ tải')
+ +'</table>'
+ +'<h2>2. Tóm tắt kết quả</h2><div class="kpi"><div><span>Điện phát lên lưới</span><b>'+fm(R.Eg*1000,0)+'</b> MWh</div><div><span>Điện tiêu thụ để bơm</span><b>'+fm(R.Eb*1000,0)+'</b> MWh</div><div><span>Tiền bán điện</span><b>'+fT1(R.R)+'</b> tỷ đồng</div><div><span>Tiền mua điện bơm</span><b>'+fT1(R.C)+'</b> tỷ đồng</div><div><span>Chênh lệch trong ngày</span><b class="'+cl(R.net)+'">'+sg(R.net)+'</b> tỷ đồng</div></div>'
+ +'<p>'+esc($('rvv').textContent)+'</p>'
+ +'<h2>3. Biên độ lợi nhuận</h2><table><tr><th>Chỉ tiêu</th><th class="n">Giá trị</th><th>Cách tính</th></tr>'
+ +tr('Giá mua điện bơm bình quân',fm(R.avgB,0)+' đ/kWh','Tiền mua ÷ điện bơm')
+ +tr('Giá thành điện năng phát ra',fm(be,0)+' đ/kWh','Giá mua ÷ '+fm(E,3))
+ +tr('Giá bán điện bình quân',fm(R.avgS,0)+' đ/kWh','Tiền bán ÷ điện phát')
+ +tr('Lãi gộp mỗi kWh phát','<span class="'+cl(gross)+'">'+sg0(gross)+'</span> đ/kWh','Giá bán − giá thành')
+ +tr('Biên lợi nhuận trên doanh thu','<span class="'+cl(mar)+'">'+fm(mar,1)+'%</span>','Chênh lệch ÷ tiền bán')
+ +tr('Tỷ số giá bán ÷ giá mua',fm(q,2)+' lần','Hòa vốn khi đạt '+fm(1/E,2)+' lần')
+ +tr('Số giờ phát / bơm / dừng',fm(W.hg,2)+' / '+fm(W.hp,2)+' / '+fm(W.hi,2)+' h','Tổng 24 giờ')
+ +'</table><h3>Theo khung giờ giá</h3><table><tr><th>Khung giờ</th><th class="n">Số giờ</th><th class="n">Giá bình quân (đ/kWh)</th><th class="n">Điện phát (MWh)</th><th class="n">Điện bơm (MWh)</th><th class="n">Tiền bán (tỷ)</th><th class="n">Tiền mua (tỷ)</th><th class="n">Chênh lệch (tỷ)</th></tr>'
+ +B.map(z=>'<tr><td>'+BANDN[z.j]+'</td><td class="n">'+fm(z.h,2)+'</td><td class="n">'+fm(z.p,0)+'</td><td class="n">'+fm(z.g*1000,0)+'</td><td class="n">'+fm(z.b*1000,0)+'</td><td class="n">'+fT1(z.r)+'</td><td class="n">'+fT1(z.c)+'</td><td class="n '+(z.r||z.c?cl(z.r-z.c):'')+'">'+(z.r||z.c?sg(z.r-z.c):'0')+'</td></tr>').join('')+'</table>'
+ +'<h2>4. Cân bằng nước</h2><table><tr><th>Chỉ tiêu</th><th class="n">Giá trị</th><th>Cách tính</th></tr>'
+ +tr('Lưu lượng khi phát đủ công suất',fm(W.Qr,0)+' m³/s','Q = P ÷ (ρ·g·H·η<sub>t</sub>)')
+ +tr('Lưu lượng khi bơm đủ công suất',fm(W.Qb,0)+' m³/s','Q = P·η<sub>b</sub> ÷ (ρ·g·H)')
+ +tr('Lưu lượng bình quân khi phát / bơm',fm(W.qg,0)+' / '+fm(W.qp,0)+' m³/s','Nước ÷ thời gian, máy không luôn chạy đủ tải')
+ +tr('Thời gian phát / bơm',fm(W.hg,2)+' / '+fm(W.hp,2)+' giờ','Tổng các khung 15 phút')
+ +tr('Nước xả qua tua bin',fm(W.Vg/1e6,2)+' triệu m³','Lưu lượng × thời gian')
+ +tr('Nước bơm lên hồ trên',fm(W.Vp/1e6,2)+' triệu m³','Lưu lượng × thời gian')
+ +tr('Chênh lệch nước lên và xuống',fm(W.err,2)+'%','Chu trình kín nên bằng 0')
+ +tr('Dung tích điều tiết hồ trên cần có',fm(W.sw/1e6,2)+' triệu m³','Mức cao nhất trừ mức thấp nhất trong ngày')
+ +tr('Tương đương thời gian phát đủ công suất',fm(full,2)+' giờ','Dung tích ÷ lưu lượng định mức')
+ +tr('1 triệu m³ nước ở cột nước này phát ra',fm(W.ePerM,0)+' MWh','E = ρ·g·V·H·η<sub>t</sub>')
+ +'</table>'
+ +'<h2>5. Bảng giá điện và sản lượng từng giờ</h2><table><tr><th>Giờ</th><th>Chế độ</th><th class="n">Giá điện (đ/kWh)</th><th class="n">Điện phát (MWh)</th><th class="n">Điện bơm (MWh)</th><th class="n">Tiền bán (tr.đ)</th><th class="n">Tiền mua (tr.đ)</th><th class="n">Lãi/lỗ giờ (tr.đ)</th><th class="n">Lũy kế (tỷ)</th><th class="n">Nước qua tua bin (1000 m³)</th><th class="n">Nước bơm lên (1000 m³)</th></tr>'
+ +H.map(s=>'<tr><td>'+p2(s.h)+':00</td><td>'+s.m+'</td><td class="n">'+fm(s.p,0)+'</td><td class="n">'+fm(s.g*1000,0)+'</td><td class="n">'+fm(s.b*1000,0)+'</td><td class="n">'+fm(s.r*1000,0)+'</td><td class="n">'+fm(s.c*1000,0)+'</td><td class="n '+cl(s.r-s.c)+'">'+sg0((s.r-s.c)*1000)+'</td><td class="n '+cl(s.cum)+'">'+sg(s.cum)+'</td><td class="n">'+fm(s.vg/1000,0)+'</td><td class="n">'+fm(s.vp/1000,0)+'</td></tr>').join('')
+ +'<tr class="sum"><td>Cả ngày</td><td>'+fm(W.hg,2)+' h phát, '+fm(W.hp,2)+' h bơm</td><td class="n">'+fm(R.avgS,0)+' / '+fm(R.avgB,0)+'</td><td class="n">'+fm(R.Eg*1000,0)+'</td><td class="n">'+fm(R.Eb*1000,0)+'</td><td class="n">'+fm(R.R*1000,0)+'</td><td class="n">'+fm(R.C*1000,0)+'</td><td class="n '+cl(R.net)+'">'+sg0(R.net*1000)+'</td><td class="n '+cl(R.net)+'">'+sg(R.net)+'</td><td class="n">'+fm(W.Vg/1000,0)+'</td><td class="n">'+fm(W.Vp/1000,0)+'</td></tr></table>'
+ +'<h2>6. So sánh ba ngày giá</h2><table><tr><th>Ngày giá</th><th class="n">Giá thấp – cao (đ/kWh)</th><th class="n">Cao ÷ thấp</th><th class="n">Điện phát (MWh)</th><th class="n">Điện bơm (MWh)</th><th class="n">Tiền bán (tỷ)</th><th class="n">Tiền mua (tỷ)</th><th class="n">Chênh lệch (tỷ)</th></tr>'+cmp+'</table>'
+ +'<h2>7. Biểu đồ</h2><h3>Phân bố nguồn điện trong ngày của hệ thống</h3><img src="'+img('dc')+'" alt="Biểu đồ phân bố nguồn điện trong ngày">'
+ +'<div class="two"><div><h3>Giá điện theo giờ</h3><img src="'+img('dpc')+'" alt="Giá điện theo giờ"></div><div><h3>Dòng tiền lũy kế</h3><img src="'+img('drc')+'" alt="Dòng tiền lũy kế trong ngày"></div></div>'
+ +'<h2>8. Giới hạn của báo cáo</h2><p class="note">Giá điện trong báo cáo là giá giả định minh họa để so sánh các ngày, không phải biểu giá điện thật. Theo Thông tư 58/2025/TT-BCT, giá dịch vụ phát điện của nhà máy thủy điện tích năng gồm giá công suất và giá điện năng; báo cáo này chỉ tính phần tiền điện năng, chưa tính giá công suất, dịch vụ phụ trợ hệ thống, chi phí vốn, chi phí vận hành bảo dưỡng và tổn thất truyền tải. Lịch bơm và phát do mô hình tự lập theo đường phụ tải; nhà máy thật chạy theo lệnh điều độ của hệ thống, không tự chọn giờ chỉ vì chênh lệch giá. Phụ tải, điện mặt trời, điện gió và thời tiết trong ngày là số liệu mô phỏng của mô hình, không phải số đo thật. Không dùng các con số này để lập phương án tài chính.</p>'
+ +'<p class="note">Nguồn số liệu: mô hình HydroTwin. Người lập báo cáo tự chịu trách nhiệm kiểm tra lại giả thiết trước khi sử dụng.</p>'
+ +'</div></body></html>'}
+
 function dUpd(){$('dplay').textContent=DY.run?'❚❚ Dừng chạy theo lịch':'▶ Chạy theo lịch ngày';document.querySelectorAll('#dsc [data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s==DY.sc));document.querySelectorAll('#dcs [data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c==DY.cs))}
 $('dplay').onclick=()=>{DY.run=!DY.run;dUpd()};
 $('dh').oninput=()=>{DY.h=+$('dh').value};
+/* ---------- điều khiển khối kinh tế ---------- */
+document.querySelectorAll('#dpp [data-p]').forEach(b=>b.onclick=()=>{const p=DPRICE[b.dataset.p];DY.pp=b.dataset.p;DY.lo=p.lo;DY.hi=p.hi;$('dlo').value=p.lo;$('dhi').value=p.hi;rvUpd()});
+const rvIn=()=>{let lo=parseFloat($('dlo').value),hi=parseFloat($('dhi').value);if(!(lo>=0)||!(hi>=0))return;if(hi<lo)hi=lo;DY.lo=lo;DY.hi=hi;DY.pp='custom';rvUpd()};
+$('dlo').oninput=rvIn;$('dhi').oninput=rvIn;$('donly').onchange=()=>{DY.only=$('donly').checked;dsKey=''};
+$('dhd').value=Math.round(calc().H);DY.hd=+$('dhd').value;
+$('dhd').oninput=()=>{const v=parseFloat($('dhd').value);DY.hd=v>=20?v:0;dsKey=''};
+document.querySelectorAll('#dtbs [data-t]').forEach(b=>b.onclick=()=>{DY.tab=b.dataset.t;rvUpd()});
+/* công suất tùy chỉnh 2.400 – 6.000 MW */
+$('dpwr').value=DY.pw;
+$('dpwr').oninput=()=>{DY.pw=+$('dpwr').value;DY.sc='cus';dUpd();rvUpd()};
+/* ngày vận hành theo lịch */
+const dLoc=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+DY.dt=dLoc(new Date());$('dday').value=DY.dt;dMake();
+$('dday').onchange=()=>{if($('dday').value){DY.dt=$('dday').value;DY.cs='d';dMake();dUpd();rvUpd()}};
+document.querySelectorAll('#dwx [data-wx]').forEach(b=>b.onclick=()=>{DY.wx=b.dataset.wx;DY.cs='d';dMake();dUpd();rvUpd()});
+/* xuất báo cáo và bảng */
+$('drep').onclick=()=>{dlFile(new Blob([dRep()],{type:'text/html;charset=utf-8'}),'HydroTwin_bao_cao_ngay_'+(DY.cs=='d'?DY.dt:DY.cs=='a'?'nang_nong':'mat_cuoi_tuan')+'.html')};
+$('dcsv').onclick=()=>{const k=DY.cs,pg=dPS(),R=dRev(k,pg,DY.lo,DY.hi),W=dWat(R,dHead(),pg),E=et*eb;
+ dlCsv([['muc','gia_tri'],['loai_ngay',dKName(k)],['quy_mo_cong_suat',dSName()],['cong_suat_phat_MW',Math.round(pg[0])],['cong_suat_bom_MW',Math.round(pg[1])],['cot_nuoc_m',W.H],['ngay_gia',dPName()],['gia_thap_diem_dong_kWh',DY.lo],['gia_cao_diem_dong_kWh',DY.hi],['chi_chay_khi_co_loi',DY.only?1:0],
+  ['dien_phat_MWh',(R.Eg*1000).toFixed(1)],['dien_bom_MWh',(R.Eb*1000).toFixed(1)],['gio_phat',W.hg.toFixed(2)],['gio_bom',W.hp.toFixed(2)],
+  ['tien_ban_ty_dong',R.R.toFixed(3)],['tien_mua_ty_dong',R.C.toFixed(3)],['chenh_lech_ty_dong',R.net.toFixed(3)],
+  ['gia_ban_binh_quan_dong_kWh',R.avgS.toFixed(0)],['gia_mua_binh_quan_dong_kWh',R.avgB.toFixed(0)],['gia_thanh_dong_kWh',(R.avgB/E).toFixed(0)],['bien_loi_nhuan_pc',(R.R>0?R.net/R.R*100:0).toFixed(1)],
+  ['nuoc_xa_qua_tua_bin_trieu_m3',(W.Vg/1e6).toFixed(3)],['nuoc_bom_len_trieu_m3',(W.Vp/1e6).toFixed(3)],['dung_tich_dieu_tiet_trieu_m3',(W.sw/1e6).toFixed(3)],['luu_luong_phat_m3_s',W.qg.toFixed(0)],['luu_luong_bom_m3_s',W.qp.toFixed(0)],['luu_luong_dinh_muc_phat_m3_s',W.Qr.toFixed(0)],['so_gio_phat_du_cong_suat_tu_dung_tich',W.full.toFixed(2)],
+  [],['gio','che_do','gia_dong_kWh','dien_phat_MWh','dien_bom_MWh','tien_ban_trieu_dong','tien_mua_trieu_dong','luy_ke_ty_dong','nuoc_qua_tua_bin_m3','nuoc_bom_len_m3']]
+  .concat(R.rows.map((q,i)=>[p2(Math.floor(q.i/4))+':'+p2(q.i%4*15),{pump:'bom',gen:'phat',idle:'nghi'}[q.m],q.p.toFixed(0),(q.g*1000).toFixed(2),(q.b*1000).toFixed(2),(q.r*1000).toFixed(1),(q.c*1000).toFixed(1),q.cum.toFixed(4),W.rows[i].vg.toFixed(0),W.rows[i].vp.toFixed(0)])),'hydrotwin_van_hanh_ngay.csv')};
+rvUpd();dUpd();
 $('dminus').onclick=()=>{DY.h=Math.max(0,DY.h-1)};
 $('dplus').onclick=()=>{DY.h=Math.min(24,DY.h+1)};
-document.querySelectorAll('#dsc [data-s]').forEach(b=>b.onclick=()=>{DY.sc=b.dataset.s;dUpd()});
-document.querySelectorAll('#dcs [data-c]').forEach(b=>b.onclick=()=>{DY.cs=b.dataset.c;dUpd()});
+document.querySelectorAll('#dsc [data-s]').forEach(b=>b.onclick=()=>{DY.sc=b.dataset.s;if(DY.sc=='cus')DY.pw=+$('dpwr').value;dUpd();rvUpd()});
+document.querySelectorAll('#dcs [data-c]').forEach(b=>b.onclick=()=>{DY.cs=b.dataset.c;if(DY.cs=='d')dMake();dUpd();rvUpd()});
 const dHov=e=>{const r=dcv.getBoundingClientRect(),X=(e.clientX-r.left)/r.width*dcv.width,h=(X-58)/(dcv.width-116)*24;DY.hov=h>=0&&h<=24?h:null};
 dcv.addEventListener('pointermove',dHov);dcv.addEventListener('pointerdown',e=>{dHov(e);if(DY.hov!=null)DY.h=Math.round(DY.hov*4)/4});dcv.addEventListener('pointerleave',()=>{DY.hov=null});
 function drawDay(){const x=dcx,W3=dcv.width,H3=dcv.height,X0=58,X1=W3-58,YT=34,YB=300,YM=65,px=h=>X0+(X1-X0)*h/24,py=v=>YB-(v/YM)*(YB-YT),FN='"Be Vietnam Pro","Segoe UI",sans-serif',tx=getComputedStyle(document.body).color||'#222',k=DY.cs,N=96,fT=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h-Math.floor(h))*60)%60).padStart(2,'0');
- $('dsc').style.display=S.conv?'none':'';$('dh').value=DY.h;$('dht').textContent=fT(DY.h);
+ $('dsc').style.display=$('dpwrow').style.display=S.conv?'none':'';$('ddrow').style.display=!S.conv&&DY.cs=='d'?'':'none';$('dh').value=DY.h;$('dht').textContent=fT(DY.h);
  x.clearRect(0,0,W3,H3);x.textBaseline='alphabetic';
  const pg=dPS(),PL=dPlan(k),bin=Math.min(23,Math.floor(DY.h)),mAt=h=>S.conv?'idle':(!DY.run&&Math.floor(Math.min(23.99,h))==bin)?S.mode:PL.pl[Math.min(95,Math.floor(h*4))],isM=h=>!S.conv&&!DY.run&&Math.floor(Math.min(23.99,h))==bin,S0=[];
  for(let i=0;i<=N;i++){const h=Math.min(23.99,i*24/N);S0.push({h,...dStack(h,mAt(h),pg,k,isM(h))})}
@@ -1061,13 +1330,247 @@ function drawDay(){const x=dcx,W3=dcv.width,H3=dcv.height,X0=58,X1=W3-58,YT=34,Y
   x.save();x.strokeStyle=tx;x.globalAlpha=.55;x.lineWidth=1.2;x.setLineDash([3,3]);x.beginPath();x.moveTo(hx,YT);x.lineTo(hx,YB);x.stroke();x.setLineDash([]);x.restore();
   const bw=330,bh=40+rows.length*18+8,bx=hx+16>W3-bw-8?hx-bw-16:hx+16,by=YT+22;x.save();x.shadowColor='rgba(0,0,0,.3)';x.shadowBlur=10;x.fillStyle=dark?'rgba(14,24,34,.97)':'rgba(255,255,255,.98)';x.beginPath();x.roundRect(bx,by,bw,bh,8);x.fill();x.restore();x.strokeStyle=tx;x.globalAlpha=.4;x.lineWidth=1;x.beginPath();x.roundRect(bx,by,bw,bh,8);x.stroke();x.globalAlpha=1;
   x.font='600 13px '+FN;x.fillStyle=tx;x.textAlign='left';x.fillText(fT(hv)+' · Tích năng: '+pm,bx+10,by+18);
-  x.font='11.5px '+FN;x.globalAlpha=.8;x.fillText('Chỉ số giá điện '+fm(pp*100,0)+'/100 '+(st.cur>.05?'· thừa điện mặt trời, gió':pp<.25?'· giá thấp':pp>.75?'· giá cao':''),bx+10,by+34);x.globalAlpha=1;
+  x.font='11.5px '+FN;x.globalAlpha=.8;x.fillText('Giá '+fm(DY.lo+(DY.hi-DY.lo)*pp,0)+' đ/kWh (chỉ số '+fm(pp*100,0)+'/100) '+(st.cur>.05?'· thừa điện mặt trời, gió':pp<.25?'· giá thấp':pp>.75?'· giá cao':''),bx+10,by+34);x.globalAlpha=1;
   x.font='12px '+FN;rows.forEach((q,i)=>{const Y=by+54+i*18;x.fillStyle=q[0];x.fillRect(bx+10,Y-10,12,12);x.fillStyle=tx;x.textAlign='left';x.fillText(q[1],bx+28,Y);x.textAlign='right';x.fillText(fm(q[2],2)+' GW ('+fm(q[2]*1000,0)+' MW)',bx+bw-10,Y)});x.textAlign='left'}
- $('dro').textContent=S.conv?'Chế độ thủy điện thường: nhà máy là một phần của nhóm thủy điện, không bơm. Khi điện mặt trời và gió dư, phần thừa bị cắt giảm. Chuyển sang "Tích năng" để thấy tích năng hấp thụ phần dư.':'Nhà máy tích năng ở giờ '+fT(DY.h)+': '+mcur+(S.mode=='gen'?' · cấp thêm '+fm(cur.G,2)+' GW cho lưới, thay phần nhiệt điện than':S.mode=='pump'?' · lấy thêm '+fm(cur.B,2)+' GW từ lưới'+(cur.cur<.05?' (hấp thụ điện dư, nhiệt điện than không phải tăng thêm)':', nhiệt điện than phải phát tăng'):' · không lấy và không cấp điện')+'. Đường cam nét đứt là phụ tải sau khi có tích năng: bơm nâng đáy, phát hạ đỉnh nên đường phẳng hơn đường phụ tải.'}
+ $('dro').textContent=S.conv?'Chế độ thủy điện thường: nhà máy là một phần của nhóm thủy điện, không bơm. Khi điện mặt trời và gió dư, phần thừa bị cắt giảm. Chuyển sang "Tích năng" để thấy tích năng hấp thụ phần dư.':'Nhà máy tích năng ở giờ '+fT(DY.h)+': '+mcur+(S.mode=='gen'?' · cấp thêm '+fm(cur.G,2)+' GW cho lưới, thay phần nhiệt điện than':S.mode=='pump'?' · lấy thêm '+fm(cur.B,2)+' GW từ lưới'+(cur.cur<.05?' (hấp thụ điện dư, nhiệt điện than không phải tăng thêm)':', nhiệt điện than phải phát tăng'):' · không lấy và không cấp điện')+'. Đường cam nét đứt là phụ tải sau khi có tích năng: bơm nâng đáy, phát hạ đỉnh nên đường phẳng hơn đường phụ tải.';drawRev(pg,PL,k)}
 dUpd();
 let v0='3d';try{v0=localStorage.getItem('tdtnv')||'3d'}catch(e){}
 setView(v0);
 requestAnimationFrame(loop);
+</script>
+<script>
+(()=>{
+const KEY='htw_study_v1',$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let DB={parts:{},cur:null,ev:[]};
+try{const s=localStorage.getItem(KEY);if(s)DB=Object.assign(DB,JSON.parse(s))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=()=>DB.cur&&DB.parts[DB.cur]||null,T0=Date.now(),ts=()=>Math.round((Date.now()-T0)/100)/10;
+/* ---------- câu hỏi ---------- */
+const QZ={A:[
+['Ở hồ trên cao của nhà máy thủy điện, nước chủ yếu mang dạng năng lượng nào?',['Thế năng trọng trường','Nhiệt năng','Điện năng','Hóa năng'],0],
+['Giữ nguyên lưu lượng và hiệu suất, cột nước tăng gấp đôi thì công suất phát điện thay đổi thế nào?',['Giảm một nửa','Không đổi','Tăng gấp đôi','Tăng gấp bốn'],2],
+['Thủy điện tích năng nên bơm nước lên hồ cao vào lúc nào?',['Khi điện thiếu, chiều tối','Khi điện dư, ví dụ ban đêm hoặc giữa trưa nắng nhiều','Khi hồ dưới đã cạn','Lúc nào cũng như nhau'],1],
+['Một nhà máy dùng 100 MWh điện để bơm nước lên, sau đó phát lại được 80 MWh. Hiệu suất của chu trình là bao nhiêu?',['20 %','80 %','100 %','180 %'],1],
+['Vì sao điện được nâng lên 500 kV trước khi truyền đi xa?',['Để dòng điện nhỏ đi, giảm hao phí trên dây','Để tăng công suất của nhà máy','Để dòng điện lớn hơn','Để điện áp dễ đo hơn'],0],
+['Công suất truyền đi không đổi, điện áp tăng 10 lần, điện trở dây không đổi. Hao phí trên đường dây thay đổi thế nào?',['Giảm 10 lần','Giảm 100 lần','Tăng 10 lần','Không đổi'],1],
+['Nước chảy với tốc độ 5 m/s qua ống có tiết diện 10 m². Lưu lượng bằng bao nhiêu?',['2 m³/s','15 m³/s','50 m³/s','0,5 m³/s'],2],
+['Khi mưa lớn làm hồ đầy vượt ngưỡng tràn, nước thừa đi đâu?',['Chảy qua cửa xả tràn xuống hạ lưu','Biến mất','Tự chảy ngược lên núi','Biến thành điện'],0],
+['Khi nhà máy đột ngột mất tải vì lưới điện bị cắt, tổ máy phải tự dừng để làm gì?',['Tiết kiệm nước','Bảo vệ tuabin và máy phát khỏi quay vượt tốc','Làm hồ đầy nhanh hơn','Tăng điện áp'],1],
+['Phát biểu nào về thủy điện tích năng là đúng?',['Tạo ra nhiều điện hơn lượng điện dùng để bơm','Không tạo thêm điện, chỉ dời điện từ lúc dư sang lúc thiếu và hao một phần','Chỉ hoạt động khi trời mưa','Không cần hồ chứa'],1]],
+B:[
+['Khi nước từ hồ trên chảy xuống làm quay tuabin, năng lượng chuyển hóa theo thứ tự nào?',['Điện năng, động năng, thế năng','Thế năng, động năng, điện năng','Nhiệt năng, thế năng, điện năng','Động năng, nhiệt năng, hóa năng'],1],
+['Giữ nguyên cột nước và hiệu suất, lưu lượng giảm còn một nửa thì công suất phát thay đổi thế nào?',['Giảm còn một nửa','Không đổi','Tăng gấp đôi','Giảm còn một phần tư'],0],
+['Nhà máy tích năng nên xả nước xuống phát điện vào lúc nào?',['Khi điện dư, giữa trưa','Khi nhu cầu cao, ví dụ chiều tối','Khi hồ trên đã cạn','Lúc nào cũng như nhau'],1],
+['Nhà máy dùng 200 MWh để bơm, sau đó phát lại được 150 MWh. Hiệu suất của chu trình là bao nhiêu?',['25 %','50 %','75 %','133 %'],2],
+['Máy phát 15,75 kV nối máy biến áp tăng áp lên 500 kV. So với phía máy phát, dòng điện phía 500 kV như thế nào?',['Lớn hơn nhiều lần','Nhỏ hơn nhiều lần','Bằng nhau','Bằng 0'],1],
+['Dòng điện trên đường dây giảm 5 lần, điện trở dây không đổi. Hao phí R·I² thay đổi thế nào?',['Giảm 5 lần','Giảm 10 lần','Giảm 25 lần','Không đổi'],2],
+['Nước chảy với tốc độ 4 m/s qua tiết diện 20 m². Lưu lượng bằng bao nhiêu?',['5 m³/s','24 m³/s','80 m³/s','0,2 m³/s'],2],
+['Khi bão làm nước đổ về hồ rất nhiều, cách nào giúp hồ không bị tràn đỉnh đập?',['Đóng hết cửa xả','Mở cửa xả tràn và/hoặc cho tổ máy phát điện','Tắt toàn bộ nhà máy','Tăng cột nước thiết kế'],1],
+['Vì sao sản lượng thủy điện phụ thuộc mùa?',['Vì lượng nước về hồ thay đổi theo mùa mưa và mùa khô','Vì tuabin chỉ chạy vào mùa hè','Vì điện áp thay đổi theo mùa','Vì ban đêm không phát được'],0],
+['Giữa trưa điện mặt trời dư. Thủy điện tích năng giúp gì?',['Bơm nước lên hồ cao để dùng lại vào chiều tối','Làm mặt trời sáng hơn','Xả hết nước hồ trên','Ngắt điện mặt trời'],0]]};
+const SUS=['Tôi nghĩ tôi muốn dùng mô hình này thường xuyên.','Tôi thấy mô hình này phức tạp không cần thiết.','Tôi thấy mô hình này dễ sử dụng.','Tôi nghĩ mình cần sự hỗ trợ của người có chuyên môn để dùng được mô hình này.','Tôi thấy các chức năng trong mô hình được tích hợp tốt với nhau.','Tôi thấy mô hình có quá nhiều điểm thiếu nhất quán.','Tôi nghĩ hầu hết mọi người sẽ học cách dùng mô hình này rất nhanh.','Tôi thấy mô hình này rất rườm rà, khó thao tác.','Tôi cảm thấy tự tin khi dùng mô hình này.','Tôi cần học nhiều thứ trước khi có thể bắt đầu dùng mô hình này.'];
+/* ---------- nhiệm vụ ---------- */
+const setR=(id,v)=>{const e=$(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))};
+const wxs=n=>{const b=document.querySelector('[data-w="'+n+'"]');if(b)b.click()},typ=t=>{const b=document.querySelector('#ptype [data-t="'+t+'"]');if(b)b.click()};
+const base=()=>{typ('ps');wxs(0);DY.run=false;setR('H',400);setR('Q',100);setR('QI',0);setR('QM',0);setR('S',4)};
+let f0=0,ok15=0;
+const TASKS=[
+{id:'T1',n:'Tính công suất phát điện',k:'num',setup(){base();setR('L',70);setMode('idle')},
+ text:'Bấm "Phát điện". Đọc cột nước hiệu dụng H ở ô thống kê, rồi tính P = ρ·g·Q·H·0,92 (ρ = 1000 kg/m³, g = 9,81 m/s², Q là lưu lượng đang chạy). Nhập P (MW).',
+ exp:()=>rho*g*S.Q*Heff()*et/1e6,tol:.03,need:()=>S.mode=='gen',nm:'Hãy bấm "Phát điện" trước.',hint:'Q đo bằng m³/s, H bằng m. Kết quả chia cho 10⁶ để đổi sang MW.'},
+{id:'T2',n:'Chiều tối thiếu điện',k:'state',setup(){base();setR('L',70);setMode('idle');f0=S.f},
+ text:'Đang là chiều tối, điện thiếu. Hãy cho nhà máy phát điện để mực hồ trên giảm ít nhất 3 %.',chk:()=>S.mode=='gen'&&S.f<=f0-.03,hint:'Chọn chế độ phát điện và chờ nước hạ xuống.'},
+{id:'T3',n:'Trưa nắng dư điện',k:'state',setup(){base();setR('L',40);setMode('idle');f0=S.f},
+ text:'Giữa trưa nắng nhiều, điện dư. Hãy bơm tích năng để mực hồ trên tăng ít nhất 3 %.',chk:()=>S.mode=='pump'&&S.f>=f0+.03,hint:'Chọn chế độ bơm tích năng. Nhớ rằng bơm tốn điện.'},
+{id:'T4',n:'Bão, giữ hồ không tràn',k:'hold',setup(){base();setR('L',80);setMode('idle');wxs(2);ok15=0},
+ text:'Có bão, nước đổ về hồ rất nhiều. Hãy giữ mực hồ dưới 95 % (không để xả tràn tự động) liên tục 15 giây. Đồng hồ đếm lại từ đầu nếu hồ vượt 95 %.',hold:15,chk:()=>S.f<.95&&S.wx==2,hint:'Cho cả hai tổ máy phát điện với lưu lượng lớn và kéo thanh "Cửa xả tràn thủ công" để lượng nước ra gần bằng lượng nước về.'},
+{id:'T5',n:'Mất tải',k:'mc',setup(){base();setR('L',70);setMode('gen');wxs(3)},
+ text:'Quan sát: lưới điện bị cắt (mất tải) và các tổ máy tự dừng.',q:['Vì sao các tổ máy phải tự dừng khi mất tải?',['Để tiết kiệm nước','Để bảo vệ tuabin và máy phát khỏi quay vượt tốc khi không còn tải','Vì hồ đã cạn','Vì điện áp giảm xuống 0'],1],hint:'Nước vẫn đẩy tuabin nhưng điện không còn ai dùng.'},
+{id:'T6',n:'Dòng điện đường dây 500 kV',k:'num',setup(){base();setR('L',70);setMode('idle')},
+ text:'Bấm "Phát điện". Coi điện là mạch một pha: I = P/U với U = 500 kV. Tính dòng điện trên đường dây (kA) và đối chiếu với ô "Dòng điện đường dây".',
+ exp:()=>calc().p/UL,tol:.03,need:()=>S.mode=='gen',nm:'Hãy bấm "Phát điện" trước.',hint:'P đọc ở ô "Công suất (MW)". MW chia kV ra kA.'},
+{id:'T7',n:'Hiệu suất chu trình',k:'num',setup(){base()},
+ text:'Hiệu suất tuabin là 92 %, hiệu suất bơm là 90 %. Nước được bơm lên rồi phát lại. Hiệu suất của cả chu trình là bao nhiêu phần trăm?',exp:()=>et*eb*100,tol:.01,hint:'Hai hiệu suất nối tiếp thì nhân với nhau.'}];
+let AT=null,tmr=null,V={tab:'study',sub:null,vres:null,real:null};
+/* ---------- nhật ký thao tác ---------- */
+let SUP=false;const lg=(id,v)=>{if(!P()||SUP)return;DB.ev.push([DB.cur,ts(),id,v]);if(DB.ev.length>8000)DB.ev.splice(0,500)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#trp'))return;lg('click',b.id||b.dataset.m||b.dataset.w||b.dataset.t||b.dataset.v||b.dataset.u||b.textContent.trim().slice(0,20));save()},true);
+document.addEventListener('change',e=>{const i=e.target;if(i.closest&&i.closest('#trp'))return;if(i.type=='range')lg(i.id,i.value)},true);
+/* ---------- giao diện ---------- */
+const root=document.createElement('div');root.id='trp';root.setAttribute('role','dialog');root.setAttribute('aria-label','Đào tạo và kiểm chứng');document.body.appendChild(root);
+const hb=document.createElement('button');hb.className='btn';hb.id='trb';hb.textContent='Đào tạo';document.querySelector('header').insertBefore(hb,$('theme'));
+hb.onclick=()=>{root.classList.toggle('on');render()};
+const TABS=[['study','Bài học'],['task','Nhiệm vụ'],['exp','Thí nghiệm'],['ver','Kiểm chứng'],['data','Dữ liệu']];
+function render(){if(!root.classList.contains('on'))return;
+ root.innerHTML='<div class="trh"><b>Đào tạo và kiểm chứng</b><span class="chip2">'+(P()?'Mã: '+esc(DB.cur):'Chưa có mã')+'</span><button class="btn" data-a="min">'+(root.classList.contains('min')?'Mở':'Thu nhỏ')+'</button><button class="btn" data-a="x" aria-label="Đóng">✕</button></div><div class="trn">'+TABS.map(t=>'<button data-tab="'+t[0]+'" class="'+(V.tab==t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div><div class="trb" id="trb2"></div>';
+ const b=$('trb2');({study:vStudy,task:vTask,exp:vExp,ver:vVer,data:vData})[V.tab](b);}
+root.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){xKeep();V.tab=t.dataset.tab;V.sub=null;render();return}
+ const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
+ if(k=='x'){root.classList.remove('on');return}if(k=='min'){root.classList.toggle('min');render();return}
+ (ACT[k]||(()=>{}))(a)});
+/* ---------- tab Bài học (nghiên cứu) ---------- */
+const formOf=id=>{let s=0;for(const ch of id)s+=ch.charCodeAt(0);return s%2?'AB':'BA'};
+function vStudy(b){const p=P();
+ if(!p){b.innerHTML='<div class="warn">Chỉ dùng mã học viên, không nhập họ tên. Trước khi thu thập dữ liệu cho dự án, học sinh (và cha mẹ nếu dưới 18 tuổi) phải ký Phiếu đồng ý IVd, và kế hoạch phải được hiệu trưởng phê duyệt.</div><div class="row"><input type="text" id="pid" placeholder="Mã học viên, ví dụ HS01" maxlength="12"></div><label><input type="checkbox" id="cons"> Đã có phiếu đồng ý được ký trước khi bắt đầu</label><div class="row"><button class="btn pri" data-a="start">Bắt đầu</button><button class="btn" data-a="trial">Dùng thử, không lưu</button></div><p>Mã học viên được tạo sẵn các nhóm đề: mã có tổng ký tự chẵn làm đề B trước, lẻ làm đề A trước, để cân bằng ảnh hưởng của việc làm lại.</p>';return}
+ if(V.sub=='pre'||V.sub=='post')return quiz(b,V.sub);if(V.sub=='sus')return sus(b);
+ const pf=p.form[0],qf=p.form[1];
+ const st=(x,l,s)=>'<tr><td>'+l+'</td><td>'+(x?'<span class="ok">Đã xong'+(s?' ('+s+')':'')+'</span>':'<span class="chip2">Chưa làm</span>')+'</td><td>'+(x?'':'<button class="btn" data-a="'+(l.includes('trước')?'pre':l.includes('sau')?'post':'sus')+'">Làm</button>')+'</td></tr>';
+ b.innerHTML='<p class="k">Quy trình: làm bài kiểm tra trước, thực hiện nhiệm vụ trong tab "Nhiệm vụ", làm bài kiểm tra sau, rồi trả lời phiếu cảm nhận. Hệ thống không hiển thị đáp án đúng để tránh ảnh hưởng kết quả.</p><table><tr><th>Bước</th><th>Trạng thái</th><th></th></tr>'+st(p.pre,'1. Bài kiểm tra trước (đề '+pf+')',p.pre&&p.pre.score+'/10')+'<tr><td>2. Nhiệm vụ thực hành</td><td>'+Object.values(p.tasks||{}).filter(x=>x.ok).length+'/'+TASKS.length+' đạt</td><td><button class="btn" data-a="totask">Mở</button></td></tr>'+st(p.post,'3. Bài kiểm tra sau (đề '+qf+')',p.post&&p.post.score+'/10')+st(p.sus,'4. Phiếu cảm nhận (SUS)',p.sus&&p.sus.score.toFixed(1)+'/100')+'</table><div class="row"><button class="btn" data-a="end">Đổi học viên</button></div>'}
+function quiz(b,w){const p=P(),f=w=='pre'?p.form[0]:p.form[1],Q=QZ[f];if(!V.ord)V.ord=Q.map(q=>q[1].map((_,i)=>i).sort(()=>Math.random()-.5));if(!V.t0)V.t0=Date.now();
+ b.innerHTML='<p class="k">'+(w=='pre'?'Bài kiểm tra trước':'Bài kiểm tra sau')+' (10 câu, mỗi câu 1 đáp án). Làm một mình, không tra cứu.</p>'+Q.map((q,i)=>'<div class="q"><b>'+(i+1)+'. '+esc(q[0])+'</b>'+V.ord[i].map(j=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+esc(q[1][j])+'</label>').join('')+'</div>').join('')+'<div class="row"><button class="btn pri" data-a="sub'+w+'">Nộp bài</button><button class="btn" data-a="back">Quay lại</button></div><p id="qm"></p>'}
+function sus(b){b.innerHTML='<p class="k">Mức độ đồng ý với từng câu (1 = hoàn toàn không đồng ý, 5 = hoàn toàn đồng ý).</p>'+SUS.map((s,i)=>'<div class="q"><b>'+(i+1)+'. '+esc(s)+'</b><div class="row">'+[1,2,3,4,5].map(v=>'<label><input type="radio" name="s'+i+'" value="'+v+'"> '+v+'</label>').join('')+'</div></div>').join('')+'<div class="row"><button class="btn pri" data-a="subsus">Nộp</button><button class="btn" data-a="back">Quay lại</button></div><p id="qm"></p>'}
+/* ---------- tab Nhiệm vụ ---------- */
+function vTask(b){const p=P();
+ if(AT){const t=TASKS.find(x=>x.id==AT.id);let h='<h3>'+t.id+'. '+esc(t.n)+'</h3><p class="k">'+esc(t.text)+'</p>';
+  if(t.k=='num')h+='<div class="row"><input type="number" step="any" id="ans" placeholder="Đáp số của bạn"></div>';
+  if(t.k=='mc'){if(!AT.ord)AT.ord=t.q[1].map((_,i)=>i).sort(()=>Math.random()-.5);h+='<div class="q"><b>'+esc(t.q[0])+'</b>'+AT.ord.map(j=>'<label><input type="radio" name="tm" value="'+j+'"> '+esc(t.q[1][j])+'</label>').join('')+'</div>'}
+  if(t.k=='hold')h+='<p class="k">Đã giữ: <b id="hd">0</b>/'+t.hold+' giây</p>';
+  h+='<div class="row">'+(t.k!='state'&&t.k!='hold'?'<button class="btn pri" data-a="tchk">Kiểm tra</button>':'')+'<button class="btn" data-a="thint">Gợi ý</button><button class="btn" data-a="tstop">Dừng nhiệm vụ</button></div><p id="tm">Thời gian: <span id="tt">0</span> giây</p>'+(AT.hint?'<div class="warn">'+esc(t.hint)+'</div>':'');
+  b.innerHTML=h;return}
+ b.innerHTML='<p class="k">Mỗi nhiệm vụ tự thiết lập mô hình, chấm đúng sai bằng số liệu mô hình đang chạy. '+(p?'Kết quả được ghi theo mã '+esc(DB.cur)+'.':'Chưa nhập mã học viên nên kết quả không được lưu.')+'</p><table><tr><th>Nhiệm vụ</th><th>Kết quả</th><th></th></tr>'+TASKS.map(t=>{const r=p&&p.tasks&&p.tasks[t.id];return'<tr><td>'+t.id+'. '+esc(t.n)+'</td><td>'+(r?(r.ok?'<span class="ok">Đạt</span>':'<span class="no">Chưa đạt</span>')+' · '+r.att+' lần · '+r.secs+' s':'<span class="chip2">Chưa làm</span>')+'</td><td><button class="btn" data-a="tgo" data-id="'+t.id+'">Bắt đầu</button></td></tr>'}).join('')+'</table>'}
+function tdone(ok,extra){const t=TASKS.find(x=>x.id==AT.id);const secs=Math.round((Date.now()-AT.t0)/1000);const p=P();
+ if(p){const o=p.tasks[t.id]||{ok:false,att:0,hint:0,secs:0};o.att+=AT.att;o.hint+=AT.hn;o.secs+=secs;o.ok=o.ok||ok;p.tasks[t.id]=o;lg('task_'+t.id,ok?'ok':'fail');save()}
+ clearInterval(tmr);tmr=null;const id=AT.id;AT=null;V.msg=(ok?'Đạt ':'Chưa đạt ')+id+(extra?' ('+extra+')':'');render();if(V.msg){const m=document.createElement('p');m.className=ok?'ok k':'no k';m.textContent=V.msg;const bb=$('trb2');if(bb)bb.prepend(m)}}
+function tick(){if(!AT)return;const t=TASKS.find(x=>x.id==AT.id),now=Date.now(),dt=(now-AT.l)/1000;AT.l=now;const e=$('tt');if(e)e.textContent=Math.round((now-AT.t0)/1000);
+ if(t.k=='state'&&t.chk())tdone(true);
+ if(t.k=='hold'){AT.h=t.chk()?AT.h+dt:0;const h=$('hd');if(h)h.textContent=AT.h.toFixed(1);if(AT.h>=t.hold)tdone(true)}}
+/* ---------- tab Kiểm chứng ---------- */
+const REAL=[['Hòa Bình (1 tổ máy)',240,109,'','Andritz, tờ dữ liệu Hòa Bình (8 × 240 MW, cột nước định mức 109 m)'],['Sơn La (1 tổ máy)',400,'','','Hydropower & Dams: 6 tổ máy 400 MW. Chưa có cột nước, lưu lượng']];
+try{const r=JSON.parse(localStorage.getItem('htw_real')||'null');if(r)V.real=r}catch(e){}
+V.real=V.real||REAL.map(r=>r.slice());
+function vVer(b){const rs=V.vres;
+ let h='<p class="k">A. Kiểm tra phần mềm. Chương trình có tính đúng công thức đã chọn và hiển thị đúng số hay không.</p><div class="warn">Đây chỉ là kiểm tra phần mềm (verification). Nó không chứng tỏ mô hình sát nhà máy thật. Muốn kết luận về độ sát thực tế cần đối chiếu với số đo thật ở phần B.</div><div class="row"><button class="btn pri" data-a="vrun">Chạy kiểm tra</button></div>';
+ if(rs)h+='<p class="k">Kết quả: <b class="'+(rs.fail?'no':'ok')+'">'+(rs.n-rs.fail)+'/'+rs.n+' phép thử đạt</b>, sai lệch tương đối lớn nhất '+rs.max.toExponential(1)+'.</p><table><tr><th>Phép thử</th><th>Số lần</th><th>Đạt</th></tr>'+rs.rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+r[1]+'</td><td class="'+(r[2]==r[1]?'ok':'no')+'">'+r[2]+'/'+r[1]+'</td></tr>').join('')+'</table>';
+ h+='<h3>B. Đối chiếu với nhà máy thật</h3><p>Nhập thông số công bố (P định mức, cột nước H, lưu lượng Q) và nguồn. Mô hình tính P = ρ·g·Q·H·0,92 rồi so với P công bố. Ô nào bỏ trống thì hệ thống tính lưu lượng cần có.</p><table><tr><th>Nhà máy</th><th>P (MW)</th><th>H (m)</th><th>Q (m³/s)</th><th>P mô hình</th><th>Sai lệch</th></tr>';
+ V.real.forEach((r,i)=>{const P0=+r[1],H=+r[2],Q=+r[3];let pm='',er='';if(P0&&H&&Q){const m=rho*g*Q*H*et/1e6;pm=m.toFixed(1);er=((m-P0)/P0*100).toFixed(1)+' %'}else if(P0&&H){pm='Q cần: '+(P0*1e6/(rho*g*H*et)).toFixed(0)}
+  h+='<tr><td>'+esc(r[0])+'<br><small>'+esc(r[4])+'</small></td>'+[1,2,3].map(j=>'<td><input type="number" step="any" data-r="'+i+','+j+'" value="'+r[j]+'" style="width:70px"></td>').join('')+'<td>'+pm+'</td><td>'+er+'</td></tr>'});
+ h+='</table><p>Cần thêm lưu lượng định mức từ nguồn công bố của chủ đầu tư hoặc nhà chế tạo. Ghi nguồn vào nhật ký. Nên có ít nhất 3 nhà máy, kể cả một nhà máy tích năng.</p>';b.innerHTML=h;
+ $$('[data-r]',b).forEach(i=>i.onchange=()=>{const[a,c]=i.dataset.r.split(',');V.real[a][c]=i.value;try{localStorage.setItem('htw_real',JSON.stringify(V.real))}catch(e){}render()})}
+function runVer(){const sv={mode:S.mode,Q:S.Q,H0:S.H0,f:S.f},rows=[],add=(n,ok)=>{let r=rows.find(x=>x[0]==n);if(!r){r=[n,0,0];rows.push(r)}r[1]++;if(ok)r[2]++};let mx=0;const rel=(a,b)=>{const e=Math.abs(a-b)/Math.max(Math.abs(b),1e-12);mx=Math.max(mx,e);return e};
+ try{for(const H0 of[100,400,800])for(const Q of[50,100,150])for(const f of[.3,.7,.95])for(const m of['gen','pump']){S.mode=m;S.Q=Q;S.H0=H0;S.f=f;const H=H0+40*(f-.5),ref=rho*g*Q*H*(m=='gen'?et:1/eb)/1e6,c=calc();
+   add('Công suất P bằng ρ·g·Q·H·η (gen và pump)',rel(c.p,ref)<1e-9);add('Cột nước hiệu dụng bằng H₀ + 40·(mực − 0,5)',rel(c.H,H)<1e-9);
+   ui();const kA=parseFloat($('sI').textContent.replace(/\./g,'').replace(',','.')),MW=parseFloat($('sP').textContent.replace(/\./g,'').replace(',','.'));add('Dòng điện đường dây hiển thị bằng P/500 kV',Math.abs(kA-c.p/UL)<=.0051);add('Công suất hiển thị khớp giá trị tính (làm tròn)',Math.abs(MW-c.p)<=.51)}
+  for(const H0 of[100,400,800]){S.H0=H0;S.f=.7;S.mode='gen';S.Q=60;const a=calc().p;S.Q=120;add('Lưu lượng gấp đôi thì công suất gấp đôi',rel(calc().p/a,2)<1e-9);S.mode='gen';S.Q=100;const pg=calc().p;S.mode='pump';const pp=calc().p;add('Hiệu suất chu trình bằng 0,92 × 0,90 = 0,828',rel(pg/pp,et*eb)<1e-9)}
+  for(const P0 of[100,400,800])add('Máy biến áp: dòng điện giảm theo tỉ số 500/15,75',rel((P0/UG)/(P0/UL),UL/UG)<1e-9);
+ }finally{Object.assign(S,sv)}
+ const n=rows.reduce((s,r)=>s+r[1],0),ok=rows.reduce((s,r)=>s+r[2],0);V.vres={rows,n,fail:n-ok,max:mx};render()}
+/* ---------- tab Dữ liệu ---------- */
+function mean(a){return a.reduce((s,x)=>s+x,0)/a.length}function sd(a){const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))}
+function lgam(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const k of c)s+=k/++y;return-t+Math.log(2.5066282746310005*s/x)}
+function bcf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;let h=d;for(let m=1;m<200;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;const de=d*c;h*=de;if(Math.abs(de-1)<3e-9)break}return h}
+function ibeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*bcf(a,b,x)/a:1-bt*bcf(b,a,1-x)/b}
+const pT=(t,df)=>ibeta(df/(df+t*t),df/2,.5);
+function stats(){const ps=Object.entries(DB.parts),pr=ps.filter(([k,p])=>p.pre&&p.post);let o={n:ps.length,np:pr.length};
+ if(pr.length>=2){const a=pr.map(([k,p])=>p.pre.score),b=pr.map(([k,p])=>p.post.score),d=b.map((x,i)=>x-a[i]),df=d.length-1,sdd=sd(d),t=sdd>0?mean(d)/(sdd/Math.sqrt(d.length)):Infinity;Object.assign(o,{ma:mean(a),sa:sd(a),mb:mean(b),sb:sd(b),md:mean(d),sdd,df,t,p:isFinite(t)?pT(t,df):0,dz:sdd>0?mean(d)/sdd:Infinity})}
+ const su=ps.filter(([k,p])=>p.sus).map(([k,p])=>p.sus.score);if(su.length)o.sus=mean(su),o.ns=su.length;return o}
+function vData(b){const s=stats(),ps=Object.entries(DB.parts);
+ let h='<p class="k">Dữ liệu được lưu trên trình duyệt của máy này. Xuất CSV sau mỗi buổi để lưu thành dữ liệu gốc và ghi vào nhật ký nghiên cứu.</p><table><tr><th>Mã</th><th>Đề</th><th>Trước</th><th>Sau</th><th>SUS</th><th>NV đạt</th></tr>'+ps.map(([k,p])=>'<tr><td>'+esc(k)+'</td><td>'+p.form+'</td><td>'+(p.pre?p.pre.score:'–')+'</td><td>'+(p.post?p.post.score:'–')+'</td><td>'+(p.sus?p.sus.score.toFixed(1):'–')+'</td><td>'+Object.values(p.tasks||{}).filter(x=>x.ok).length+'/'+TASKS.length+'</td></tr>').join('')+'</table>';
+ if(s.np>=2)h+='<h3>Phân tích bước đầu (n = '+s.np+' cặp)</h3><table><tr><td>Điểm trước</td><td>'+s.ma.toFixed(2)+' ± '+s.sa.toFixed(2)+'</td></tr><tr><td>Điểm sau</td><td>'+s.mb.toFixed(2)+' ± '+s.sb.toFixed(2)+'</td></tr><tr><td>Chênh lệch trung bình</td><td>'+s.md.toFixed(2)+' ± '+s.sdd.toFixed(2)+'</td></tr><tr><td>Kiểm định t cặp</td><td>t('+s.df+') = '+(isFinite(s.t)?s.t.toFixed(2):'∞')+', p = '+(s.p<.001?'< 0,001':s.p.toFixed(3))+'</td></tr><tr><td>Cỡ hiệu ứng d<sub>z</sub></td><td>'+(isFinite(s.dz)?s.dz.toFixed(2):'∞')+'</td></tr></table><p>Mẫu nhỏ và không có nhóm đối chứng, nên chỉ kết luận là kết quả bước đầu. Không dùng để khẳng định mô hình "hiệu quả hơn" cách dạy khác.</p>';else h+='<p>Cần ít nhất 2 học viên làm đủ bài trước và bài sau mới tính được phân tích.</p>';
+ if(s.sus!=null)h+='<p class="k">SUS trung bình: <b>'+s.sus.toFixed(1)+'</b> (n = '+s.ns+'). Giá trị 68 thường được dùng làm mốc trung bình.</p>';
+ h+='<div class="row"><button class="btn pri" data-a="csvr">Xuất kết quả (CSV)</button><button class="btn" data-a="csve">Xuất nhật ký thao tác (CSV)</button><button class="btn" data-a="wipe">'+(V.wipe?'Bấm lần nữa để xóa tất cả':'Xóa toàn bộ dữ liệu')+'</button></div>';b.innerHTML=h}
+function csv(rows,name){const t='﻿'+rows.map(r=>r.map(x=>{x=String(x==null?'':x);return/[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+/* ---------- tab Thí nghiệm: hai kiểu tổ máy bơm ---------- */
+/* Tính độc lập với trạng thái đang chạy của mô hình: chỉ đọc các hàm dBase, hằng CMIN, rho, g, et, eb của mô hình.
+   Điện dư = điện mặt trời, gió bị cắt giảm khi chưa có tích năng (cùng định nghĩa với vạch đỏ ở biểu đồ ngày). */
+const XDEF={day:'b',depth:30,win:'09:30-10:15, 11:15-12:30, 13:45-14:30',pg:6000,n:4,minf:50,cap:6,H0:400,thr:1,pred:'',expl:''},XN=[1,2,4,8,16,32],XK={fix:'Kiểu 1: bơm cố định',var:'Kiểu 2: bơm điều chỉnh'},XW={sun:'Nắng ổn định',cloud:'Có mây'};
+V.xp=Object.assign({},XDEF);V.xr=null;V.xv='sun';V.xm='';V.xc=null;
+const fn=(v,d)=>isFinite(v)?v.toLocaleString('vi-VN',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}):'–';
+function xWin(s){s=String(s||'').trim();if(!s)return[];const o=[];for(const m of s.split(',')){const r=m.trim().match(/^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/);if(!r||+r[2]>59||+r[4]>59)return null;const a=+r[1]+r[2]/60,b=+r[3]+r[4]/60;if(!(a>=0&&b<=24&&a<b))return null;o.push([a,b])}return o}
+function xSim(X,wx,kind){const N=96,dt=.25,sec=dt*3600,Pg=X.pg,Pbt=Pg/(et*eb),Pu=Pbt/X.n,W=xWin(X.win)||[],cf=h=>wx=='cloud'&&W.some(w=>h>=w[0]&&h<w[1])?1-X.depth/100:1,Vmax=X.cap*Pg*3.6e9/(rho*g*X.H0*et);
+ let V=0,u0=0,starts=0,Sx=0,Ep=0,Eg=0,fmax=0;const sur=[],pb=[],pgn=[],fl=[];
+ for(let i=0;i<N;i++){const h=(i+.5)*dt,q=dBase(h,X.day),ren=(q.sr+q.sf)*cf(h)+q.wd,oth=q.hy+q.gs+q.ot,s=Math.max(0,CMIN+ren+oth-q.L)*1000,gw=i>=70&&i<90,f=V/Vmax,H=X.H0+X.dH*(f-.5);let b=0,u=0;
+  if(s>0&&f<1&&!gw){if(kind=='fix'){u=Math.min(X.n,Math.floor(s/Pu+1e-9));b=u*Pu}else{const p=Math.min(s,Pbt);if(p>=X.minf/100*Pu){b=p;u=Math.ceil(p/Pu-1e-9)}}
+   const room=(Vmax-V)*rho*g*H/(eb*sec)/1e6;if(b>room)b=Math.max(0,room)}
+  V+=b*1e6*sec*eb/(rho*g*H);let gg=0;
+  if(gw){gg=Math.min(Pg,V*rho*g*H*et/sec/1e6);V-=gg*1e6*sec/(rho*g*H*et)}
+  if(u>u0)starts+=u-u0;u0=u;Sx+=s*dt;Ep+=b*dt;Eg+=gg*dt;sur.push(s);pb.push(b);pgn.push(gg);fl.push(V/Vmax);fmax=Math.max(fmax,V/Vmax)}
+ const Hend=X.H0+X.dH*(V/Vmax-.5),left=V*rho*g*Hend*et/3.6e9;
+ return{sur,pb,pgn,fl,S:Sx,Ep,Eg,left,starts,fmax,fend:V/Vmax,util:Sx>0?Ep/Sx:0,eff:Ep>0?(Eg+left)/Ep:NaN}}
+function xRunAll(X){const R={X,cells:{}};for(const wx of['sun','cloud'])for(const k of['fix','var'])R.cells[wx+'_'+k]=xSim(X,wx,k);
+ R.sweep=XN.map(n=>{const Y=Object.assign({},X,{n}),o={n};for(const wx of['sun','cloud'])for(const k of['fix','var'])o[wx+'_'+k]=xSim(Y,wx,k).util;o.d1=o.sun_var-o.sun_fix;o.d2=o.cloud_var-o.cloud_fix;o.same=Math.abs(o.d1)*100<X.thr&&Math.abs(o.d2)*100<X.thr;return o});
+ let at=null;for(let i=R.sweep.length-1;i>=0;i--){if(R.sweep[i].same)at=R.sweep[i].n;else break}R.same=at;return R}
+function xChecks(){const X0=Object.assign({},XDEF,{dH:40}),out=[],ck=(n,ok,d)=>out.push([n,!!ok,d||'']);
+ const A=xRunAll(X0),Z=xRunAll(Object.assign({},X0,{dH:0})),all=['sun_fix','sun_var','cloud_fix','cloud_var'];
+ ck('Khi cột nước không đổi, hiệu suất chu trình đúng bằng 0,92 × 0,90 = 0,828',all.every(k=>Math.abs(Z.cells[k].eff-et*eb)<1e-9),all.map(k=>Z.cells[k].eff.toFixed(6)).join(' '));
+ ck('Điện bơm không vượt điện dư có sẵn',all.every(k=>A.cells[k].Ep<=A.cells[k].S+1e-6));
+ ck('Điện phát lại cộng nước còn lại không vượt điện đã bơm',all.every(k=>A.cells[k].Eg+A.cells[k].left<=A.cells[k].Ep*(1+1e-9)));
+ ck('Mực hồ luôn trong khoảng 0 đến 100 %',all.every(k=>A.cells[k].fl.every(v=>v>=-1e-9&&v<=1+1e-9)));
+ ck('Điện dư ngày có mây không lớn hơn ngày nắng',A.cells.cloud_fix.S<=A.cells.sun_fix.S+1e-9);
+ const B=xRunAll(Object.assign({},X0,{cap:1000}));ck('Hồ rất lớn thì kiểu 2 bơm không ít hơn kiểu 1 (cả hai thời tiết)',B.cells.sun_var.Ep>=B.cells.sun_fix.Ep-1e-6&&B.cells.cloud_var.Ep>=B.cells.cloud_fix.Ep-1e-6);
+ const A2=xRunAll(X0);ck('Chạy lại cho cùng kết quả',all.every(k=>A.cells[k].Ep==A2.cells[k].Ep&&A.cells[k].Eg==A2.cells[k].Eg));
+ let md=0;for(let i=0;i<96;i++){const h=(i+.5)*24/96,c=dStack(h,'idle',[0,0],'b',false).cur*1000;md=Math.max(md,Math.abs(c-A.cells.sun_fix.sur[i]))}
+ ck('Điện dư khớp vạch đỏ (cắt giảm) của biểu đồ ngày, đường tính khác nhau',md<1e-6,'lệch lớn nhất '+md.toExponential(1)+' MW');
+ const Da=xRunAll(Object.assign({},X0,{day:'a'}));ck('Ngày nắng nóng không có điện dư nên không bơm (khớp biểu đồ ngày)',Da.cells.sun_fix.S==0&&Da.cells.sun_var.Ep==0);
+ return out}
+function xKeep(){if(!$('xd'))return;const x=V.xp,v=id=>{const e=$(id);return e?e.value:''},num=(id,lo,hi,d)=>{let r=parseFloat(String(v(id)).replace(',','.'));if(!isFinite(r))r=d;return Math.min(hi,Math.max(lo,r))};
+ x.day=v('xd')=='a'?'a':'b';x.depth=num('xdepth',0,90,XDEF.depth);x.win=v('xwin');x.pg=num('xpg',100,50000,XDEF.pg);x.n=Math.round(num('xn',1,60,XDEF.n));x.minf=num('xmin',10,50,XDEF.minf);x.cap=num('xcap',1,24,XDEF.cap);x.H0=num('xh0',50,1500,XDEF.H0);x.thr=num('xthr',.1,10,XDEF.thr);x.pred=v('xpred');x.expl=v('xexpl')}
+function xLine(x,px,py,arr,col,w,dash,step){x.beginPath();arr.forEach((v,i)=>{const a=px(i*.25),c=px((i+1)*.25);if(!i)x.moveTo(a,py(v));else x.lineTo(a,py(v));if(step)x.lineTo(c,py(v))});x.strokeStyle=col;x.lineWidth=w;x.setLineDash(dash||[]);x.stroke();x.setLineDash([])}
+function xDraw(){const R=V.xr;if(!R)return;const a=R.cells[V.xv+'_fix'],c=R.cells[V.xv+'_var'],cv1=$('xc1'),cv2=$('xc2');if(!cv1||!cv2)return;const dpr=Math.min(devicePixelRatio||1,2),tx=getComputedStyle(root).color||'#ddd',FN='"Be Vietnam Pro","Segoe UI",sans-serif',C1='#3a8fd8',C2='#12a594';
+ const setup=(cv,hh)=>{const w=cv.clientWidth||480;cv.width=Math.round(w*dpr);cv.height=Math.round(hh*dpr);const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,hh);x.font='11px '+FN;return[x,w]};
+ const l=40,r=8,t=16,bt=24,hh=180;
+ let[x,w]=setup(cv1,hh);const px=h=>l+(w-l-r)*h/24,mx=Math.max(1,...a.sur,...a.pb,...c.pb)/1000,top=Math.ceil(mx),py=v=>hh-bt-(v/top)*(hh-bt-t),st=top<=6?1:2;
+ x.fillStyle='rgba(240,140,60,.12)';x.fillRect(px(17.5),t,px(22.5)-px(17.5),hh-bt-t);
+ x.fillStyle=tx;x.globalAlpha=.75;x.textAlign='right';for(let v=0;v<=top;v+=st){x.fillText(v+'',l-6,py(v)+4);x.globalAlpha=.14;x.fillRect(l,py(v),w-l-r,1);x.globalAlpha=.75}x.textAlign='center';for(let h=0;h<=24;h+=3)x.fillText(h+'h',px(h),hh-8);x.textAlign='left';x.fillText('GW',4,t-4);x.globalAlpha=1;
+ x.fillStyle='rgba(255,77,77,.38)';a.sur.forEach((v,i)=>{x.fillRect(px(i*.25),py(v/1000),px((i+1)*.25)-px(i*.25)+.5,py(0)-py(v/1000))});
+ xLine(x,px,py,c.pb.map(v=>v/1000),C2,3,null,true);xLine(x,px,py,a.pb.map(v=>v/1000),C1,2.2,[6,4],true);
+ [x,w]=setup(cv2,150);const ph=150,py2=v=>ph-bt-v*(ph-bt-t),px2=h=>l+(w-l-r)*h/24;
+ x.fillStyle='rgba(240,140,60,.12)';x.fillRect(px2(17.5),t,px2(22.5)-px2(17.5),ph-bt-t);x.fillStyle=tx;x.globalAlpha=.75;x.textAlign='right';for(const v of[0,.5,1]){x.fillText(v*100+'',l-6,py2(v)+4);x.globalAlpha=.14;x.fillRect(l,py2(v),w-l-r,1);x.globalAlpha=.75}x.textAlign='center';for(let h=0;h<=24;h+=3)x.fillText(h+'h',px2(h),ph-8);x.textAlign='left';x.fillText('Mực nước hồ trên (%)',4,t-4);x.globalAlpha=1;
+ const lv=arr=>[0].concat(arr);const drw=(arr,col,wd,dash)=>{x.beginPath();lv(arr).forEach((v,i)=>{const X1=px2(i*.25),Y1=py2(v);i?x.lineTo(X1,Y1):x.moveTo(X1,Y1)});x.strokeStyle=col;x.lineWidth=wd;x.setLineDash(dash||[]);x.stroke();x.setLineDash([])};drw(c.fl,C2,3);drw(a.fl,C1,2.2,[6,4])}
+function vExp(b){const x=V.xp,R=V.xr,p=P(),ex=p&&p.exp;
+ const inp=(id,lab,val,extra)=>'<label class="f">'+lab+'<input type="'+(id=='xwin'?'text':'number')+'" id="'+id+'" value="'+esc(val)+'" '+(extra||'')+'></label>';
+ let h='<p class="k">So sánh hai kiểu tổ máy bơm trong cùng điều kiện hồ chứa. <b>Kiểu 1:</b> mỗi tổ bơm ở một công suất cố định. <b>Kiểu 2:</b> mỗi tổ bơm điều chỉnh được công suất. Cả hai chỉ bơm bằng điện dư (điện mặt trời, gió bị cắt giảm), và phát điện ở khung cao điểm 17:30 đến 22:30.</p><div class="warn">Đây là phép tính trên mô hình, không phải số đo nhà máy thật. Đường cong điện trong ngày là minh họa; thời điểm và mức giảm do mây do nhóm tự chọn, ghi vào báo cáo.</div>';
+ h+='<div class="xg"><label class="f">Loại ngày<select id="xd"><option value="b">Mát hoặc cuối tuần (có điện dư)</option><option value="a">Nắng nóng</option></select></label>'+inp('xpg','Tổng công suất phát (MW)',x.pg,'min="100" max="50000"')+inp('xn','Số tổ máy bơm',x.n,'min="1" max="60"')+inp('xmin','Bơm tối thiểu của tổ điều chỉnh (% định mức, tối đa 50)',x.minf,'min="10" max="50"')+inp('xcap','Dung tích hồ (giờ phát đủ công suất)',x.cap,'min="1" max="24"')+inp('xh0','Cột nước H₀ (m)',x.H0,'min="50" max="1500"')+inp('xdepth','Điện mặt trời giảm khi có mây (%)',x.depth,'min="0" max="90"')+inp('xthr','Ngưỡng "gần như nhau" (điểm %)',x.thr,'min="0.1" max="10" step="0.1"')+'</div>'+inp('xwin','Khoảng giờ có mây (hh:mm-hh:mm, cách nhau bằng dấu phẩy; để trống là không mây)',x.win);
+ h+='<label class="f">Dự đoán của em trước khi chạy (kiểu nào tận dụng nhiều hơn, và khi nào hai kiểu gần như nhau)<textarea id="xpred">'+esc(x.pred)+'</textarea></label>';
+ h+='<div class="row"><button class="btn pri" data-a="xrun">Chạy thí nghiệm</button><button class="btn" data-a="xchk">Kiểm tra phép tính</button>'+(R?'<button class="btn" data-a="xcsv">Xuất CSV</button>':'')+'</div>'+(V.xm?'<p class="no k">'+esc(V.xm)+'</p>':'');
+ if(!p)h+='<p>Chưa nhập mã học viên nên dự đoán và giải thích không được lưu.</p>';
+ if(R){const C=R.cells,row=(l,f)=>'<tr><td>'+l+'</td>'+['sun_fix','sun_var','cloud_fix','cloud_var'].map(k=>'<td>'+f(C[k])+'</td>').join('')+'</tr>';
+  h+='<h3>Kết quả, ngày '+(R.X.day=='b'?'mát hoặc cuối tuần':'nắng nóng')+', '+fn(R.X.pg)+' MW, '+R.X.n+' tổ</h3>';
+  if(C.sun_fix.S==0)h+='<div class="warn">Ngày này mô hình không có điện dư nên cả hai kiểu đều bơm 0. Hãy chọn ngày mát hoặc cuối tuần.</div>';
+  h+='<div class="tw"><table><tr><th rowspan="2">Chỉ số</th><th colspan="2">'+XW.sun+'</th><th colspan="2">'+XW.cloud+'</th></tr><tr><th>Kiểu 1</th><th>Kiểu 2</th><th>Kiểu 1</th><th>Kiểu 2</th></tr>'+
+   row('Điện dư có sẵn (MWh)',c=>fn(c.S))+row('Điện dư được tận dụng (MWh)',c=>fn(c.Ep))+row('Tỉ lệ tận dụng (%)',c=>fn(c.util*100,1))+row('Điện phát lại buổi tối (MWh)',c=>fn(c.Eg))+row('Nước còn lại cuối ngày, quy ra điện (MWh)',c=>fn(c.left))+row('Hiệu suất chu trình, tính cả nước còn lại (%)',c=>fn(c.eff*100,1))+row('Số lần bật tổ bơm',c=>fn(c.starts))+'</table></div>';
+  const d1=(C.sun_var.util-C.sun_fix.util)*100,d2=(C.cloud_var.util-C.cloud_fix.util)*100;
+  h+='<p class="k">Tỉ lệ tận dụng của kiểu 2 hơn kiểu 1: <b>'+fn(d1,1)+'</b> điểm % khi nắng ổn định, <b>'+fn(d2,1)+'</b> điểm % khi có mây.</p>';
+  h+='<h3>Đồ thị</h3><div class="row"><button class="btn'+(V.xv=='sun'?' pri':'')+'" data-a="xview" data-v="sun">'+XW.sun+'</button><button class="btn'+(V.xv=='cloud'?' pri':'')+'" data-a="xview" data-v="cloud">'+XW.cloud+'</button></div>';
+  h+='<canvas id="xc1" style="width:100%;height:180px;display:block" role="img" aria-label="Công suất bơm của hai kiểu so với điện dư trong ngày"></canvas><canvas id="xc2" style="width:100%;height:150px;display:block" role="img" aria-label="Mực nước hồ trên trong ngày của hai kiểu"></canvas>';
+  h+='<p class="lg"><span><i class="sw" style="border-color:rgba(255,77,77,.6)"></i>Điện dư (miền đỏ)</span><span><i class="sw" style="border-color:#3a8fd8;border-top-style:dashed"></i>Kiểu 1</span><span><i class="sw" style="border-color:#12a594"></i>Kiểu 2</span><span>Nền cam: cao điểm 17:30 đến 22:30</span></p>';
+  h+='<h3>Khi nào hai kiểu gần như nhau?</h3><p>Giữ nguyên các thông số khác, chỉ đổi số tổ máy. Tỉ lệ tận dụng (%) và chênh lệch kiểu 2 trừ kiểu 1 (điểm %):</p><div class="tw"><table><tr><th>Số tổ</th><th>Nắng K1</th><th>Nắng K2</th><th>Mây K1</th><th>Mây K2</th><th>Chênh nắng</th><th>Chênh mây</th><th></th></tr>'+R.sweep.map(s=>'<tr><td>'+s.n+'</td><td>'+fn(s.sun_fix*100,1)+'</td><td>'+fn(s.sun_var*100,1)+'</td><td>'+fn(s.cloud_fix*100,1)+'</td><td>'+fn(s.cloud_var*100,1)+'</td><td>'+fn(s.d1*100,1)+'</td><td>'+fn(s.d2*100,1)+'</td><td>'+(s.same?'<span class="chip2 ok">gần như nhau</span>':'')+'</td></tr>').join('')+'</table></div>';
+  h+='<p class="k">'+(R.same!=null?'Với các thông số này, từ '+R.same+' tổ trở lên chênh lệch nhỏ hơn '+fn(R.X.thr,1)+' điểm % ở cả hai thời tiết.':'Trong dải 1 đến 32 tổ, chưa có mức nào mà chênh lệch nhỏ hơn '+fn(R.X.thr,1)+' điểm % ở cả hai thời tiết.')+' Kết quả phụ thuộc các giả định ở trên.</p>';
+  h+='<h3>Giải thích của em</h3><p>Dựa vào bảng và đồ thị: vì sao hai kiểu khác nhau (hoặc giống nhau)? Gợi ý để tìm lý do: so công suất một tổ với điện dư ở từng khoảng thời gian, đếm số lần bật, xem lúc mây thì kiểu nào bị bỏ lỡ điện dư.</p><label class="f"><textarea id="xexpl">'+esc(x.expl||(ex&&ex.expl)||'')+'</textarea></label><div class="row"><button class="btn" data-a="xsave">Lưu giải thích</button></div>'}
+ if(V.xc){const ok=V.xc.filter(r=>r[1]).length;h+='<h3>Kiểm tra phép tính</h3><p class="k"><b class="'+(ok==V.xc.length?'ok':'no')+'">'+ok+'/'+V.xc.length+' phép thử đạt</b></p><div class="tw"><table>'+V.xc.map(r=>'<tr><td>'+esc(r[0])+(r[2]?'<br><small>'+esc(r[2])+'</small>':'')+'</td><td class="'+(r[1]?'ok':'no')+'">'+(r[1]?'Đạt':'Không đạt')+'</td></tr>').join('')+'</table></div>'}
+ b.innerHTML=h;$('xd').value=x.day;xDraw()}
+const XACT={
+ xrun(){xKeep();const x=V.xp;if(xWin(x.win)===null){V.xm='Khoảng giờ có mây chưa đúng dạng, ví dụ 09:30-10:15, 11:15-12:30.';render();return}V.xm='';const X=Object.assign({},x,{dH:40});V.xr=xRunAll(X);const p=P();
+  if(p){p.exp=p.exp||{runs:[],expl:''};const sm={};for(const k in V.xr.cells){const c=V.xr.cells[k];sm[k]={S:c.S,Ep:c.Ep,util:c.util,Eg:c.Eg,left:c.left,eff:c.eff,starts:c.starts}}p.exp.runs.push({t:new Date().toISOString(),x:Object.assign({},X,{pred:undefined,expl:undefined}),pred:x.pred,cells:sm});lg('exp_run',X.day+'/'+X.n);save()}render()},
+ xview(a){xKeep();V.xv=a.dataset.v=='cloud'?'cloud':'sun';render()},
+ xchk(){xKeep();V.xc=xChecks();render()},
+ xsave(){xKeep();const p=P();if(!p){V.xm='Chưa có mã học viên nên chưa lưu được.';render();return}p.exp=p.exp||{runs:[],expl:''};p.exp.expl=V.xp.expl;lg('exp_expl',V.xp.expl.length);save();V.xm='';render();const m=document.createElement('p');m.className='ok k';m.textContent='Đã lưu giải thích.';$('trb2').prepend(m)},
+ xcsv(){xKeep();const R=V.xr;if(!R)return;const X=R.X,C=R.cells,rows=[['muc','gia_tri'],['ma',DB.cur||''],['ngay',X.day=='b'?'mat_hoac_cuoi_tuan':'nang_nong'],['tong_cong_suat_phat_MW',X.pg],['so_to_may',X.n],['bom_toi_thieu_phan_tram_dinh_muc',X.minf],['dung_tich_ho_gio_phat',X.cap],['cot_nuoc_H0_m',X.H0],['dh_m',X.dH],['mat_troi_giam_khi_may_phan_tram',X.depth],['khoang_gio_may',X.win],['du_doan',X.pred],[],['chi_so','nang_kieu1','nang_kieu2','may_kieu1','may_kieu2']],ks=['sun_fix','sun_var','cloud_fix','cloud_var'],add=(n,f)=>rows.push([n].concat(ks.map(k=>f(C[k]))));
+  add('dien_du_MWh',c=>c.S.toFixed(1));add('dien_tan_dung_MWh',c=>c.Ep.toFixed(1));add('ti_le_tan_dung_phan_tram',c=>(c.util*100).toFixed(2));add('dien_phat_lai_MWh',c=>c.Eg.toFixed(1));add('nuoc_con_lai_quy_ra_dien_MWh',c=>c.left.toFixed(1));add('hieu_suat_chu_trinh_phan_tram',c=>isFinite(c.eff)?(c.eff*100).toFixed(2):'');add('so_lan_bat_to_bom',c=>c.starts);
+  rows.push([],['so_to','nang_k1_pt','nang_k2_pt','may_k1_pt','may_k2_pt','chenh_nang_diem','chenh_may_diem','gan_nhu_nhau']);R.sweep.forEach(s=>rows.push([s.n,(s.sun_fix*100).toFixed(2),(s.sun_var*100).toFixed(2),(s.cloud_fix*100).toFixed(2),(s.cloud_var*100).toFixed(2),(s.d1*100).toFixed(2),(s.d2*100).toFixed(2),s.same?1:0]));csv(rows,'hydrotwin_thinghiem_hai_kieu_bom.csv')}};
+/* ---------- hành động ---------- */
+const ACT={
+ start(){const id=($('pid').value||'').trim().toUpperCase();if(!id){return}if(!$('cons').checked){alert('Cần có phiếu đồng ý trước khi bắt đầu.');return}if(!DB.parts[id])DB.parts[id]={id,form:formOf(id),created:new Date().toISOString(),pre:null,post:null,sus:null,tasks:{}};DB.cur=id;save();render()},
+ trial(){DB.cur=null;V.sub=null;V.tab='task';render()},end(){DB.cur=null;save();render()},back(){V.sub=null;V.ord=null;V.t0=null;render()},
+ pre(){V.sub='pre';V.ord=null;V.t0=null;render()},post(){V.sub='post';V.ord=null;V.t0=null;render()},sus(){V.sub='sus';render()},totask(){V.tab='task';render()},
+ subpre(){fin('pre')},subpost(){fin('post')},
+ subsus(){const a=SUS.map((_,i)=>{const r=document.querySelector('input[name="s'+i+'"]:checked');return r?+r.value:0});if(a.includes(0)){$('qm').textContent='Còn câu chưa trả lời.';return}let s=0;a.forEach((v,i)=>s+=i%2==0?v-1:5-v);P().sus={ans:a,score:s*2.5};lg('sus',s*2.5);save();V.sub=null;render()},
+ tgo(a){const t=TASKS.find(x=>x.id==a.dataset.id);SUP=true;try{t.setup()}finally{SUP=false}AT={id:t.id,t0:Date.now(),l:Date.now(),att:0,hn:0,h:0,hint:false};clearInterval(tmr);tmr=setInterval(tick,250);lg('task_start',t.id);render()},
+ thint(){AT.hn++;AT.hint=true;render()},tstop(){tdone(false,'dừng')},
+ tchk(){const t=TASKS.find(x=>x.id==AT.id);AT.att++;
+  if(t.k=='mc'){const r=document.querySelector('input[name="tm"]:checked');if(!r){AT.att--;return}const ok=+r.value==t.q[2];if(ok)tdone(true);else{lg('mc_wrong',r.value);notice('Chưa đúng, hãy thử lại hoặc xem gợi ý.')}return}
+  const v=parseFloat($('ans').value);if(isNaN(v)){AT.att--;return}if(t.need&&!t.need()){AT.att--;notice(t.nm);return}
+  const e=t.exp(),er=Math.abs(v-e)/Math.abs(e);lg('ans_'+t.id,v);if(er<=t.tol)tdone(true,'sai lệch '+(er*100).toFixed(1)+' %');else notice('Chưa khớp (sai lệch '+(er*100).toFixed(0)+' %). Kiểm tra đơn vị và số đọc từ mô hình.')},
+ vrun:runVer,
+ csvr(){const ps=Object.values(DB.parts),tk=TASKS.flatMap(t=>[t.id+'_dat',t.id+'_lan',t.id+'_goi_y',t.id+'_giay']);csv([['ma','de_truoc','diem_truoc','de_sau','diem_sau','chenh_lech','sus'].concat(tk)].concat(ps.map(p=>[p.id,p.form[0],p.pre?p.pre.score:'',p.form[1],p.post?p.post.score:'',p.pre&&p.post?p.post.score-p.pre.score:'',p.sus?p.sus.score:''].concat(TASKS.flatMap(t=>{const r=p.tasks[t.id];return r?[r.ok?1:0,r.att,r.hint,r.secs]:['','','','']})))),'hydrotwin_ketqua.csv')},
+ csve(){csv([['ma','giay','su_kien','gia_tri']].concat(DB.ev),'hydrotwin_nhatky_thaotac.csv')},
+ wipe(){if(V.wipe){DB={parts:{},cur:null,ev:[]};save();V.wipe=false}else V.wipe=true;render()}};
+function notice(m){const e=$('tm');if(e)e.innerHTML='<span class="no">'+esc(m)+'</span>'}
+function fin(w){const p=P(),f=w=='pre'?p.form[0]:p.form[1],Q=QZ[f],a=Q.map((_,i)=>{const r=document.querySelector('input[name="q'+i+'"]:checked');return r?+r.value:-1});if(a.includes(-1)){$('qm').textContent='Còn câu chưa trả lời.';return}
+ const sc=a.filter((v,i)=>v==Q[i][2]).length;p[w]={form:f,score:sc,ans:a,secs:Math.round((Date.now()-V.t0)/1000)};lg(w+'_test',sc);save();V.sub=null;V.ord=null;V.t0=null;render()}
+Object.assign(ACT,XACT);
+window.HTW={DB:()=>DB,TASKS,runVer,stats,QZ,render:()=>render(),EXP:{sim:xSim,runAll:xRunAll,checks:xChecks,def:XDEF}};
+})();
 </script>
 </body>
 </html>
