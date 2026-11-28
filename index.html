@@ -73,6 +73,11 @@ input[type=range]{width:100%;accent-color:var(--bl)}
 #rvv{font-size:13.5px;line-height:1.55}
 .btn.bp{background:#1f6fb2;color:#fff;border-color:#1f6fb2}
 @media(max-width:1000px){.rvs{grid-template-columns:repeat(2,1fr)}.rvc{grid-template-columns:1fr}}
+#dper{display:flex;gap:6px}#dprg{font-size:12.5px;color:var(--mu)}
+.rvt tr.we td{background:rgba(130,150,170,.17)}
+.rvs4 div:first-child b{font-size:19px}
+#dwxa.on{background:var(--bl);border-color:var(--bl);color:#04131d;font-weight:600}
+#dwx{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0}
 
 @media(max-width:1000px){main{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
 
@@ -102,7 +107,7 @@ input[type=range]{width:100%;accent-color:var(--bl)}
   <button class="btn" id="snd">Âm thanh: Tắt</button>
   <button class="btn" id="lb" title="Hiện hoặc ẩn tên thiết bị và bảng số liệu trong khung cảnh">Nhãn: Bật</button>
   <button class="btn" id="theme">Chế độ sáng</button>
-  <button class="btn" id="fs">Toàn màn hình</button>
+  <button class="btn" id="shot" title="Lưu ảnh PNG của khung cảnh đang xem">Chụp ảnh PNG</button><button class="btn" id="fs">Toàn màn hình</button>
 </header>
 <main>
   <div class="leftcol"><section class="stage">
@@ -127,14 +132,14 @@ input[type=range]{width:100%;accent-color:var(--bl)}
   </div>
   <div class="card" id="dcard">
     <div class="phh"><h2>Phân bố nguồn điện trong ngày của hệ thống điện (minh họa)</h2><div class="modes" id="dsc"><button class="btn" data-s="m">Nhà máy của mô hình</button><button class="btn" data-s="2400">2.400 MW</button><button class="btn on" data-s="6000">6.000 MW</button><button class="btn" data-s="21000">21.000 MW (mốc 2050)</button><button class="btn" data-s="cus">Tùy chỉnh</button></div></div>
-    <div class="dctl"><button class="btn" id="dplay">▶ Chạy theo lịch ngày</button><span>Giờ trong ngày: <b id="dht">12:00</b></span><div class="modes" id="dcs"><button class="btn on" data-c="a">Ngày nắng nóng</button><button class="btn" data-c="b">Ngày mát hoặc cuối tuần (thừa điện mặt trời, gió)</button><button class="btn" data-c="d">Theo ngày cụ thể</button></div></div>
+    <div class="dctl"><button class="btn" id="dplay">▶ Chạy theo lịch ngày</button><div class="modes" id="dper"><button class="btn" data-n="1" title="Chọn khung 1 ngày (24 giờ)">1D</button><button class="btn" data-n="7" title="Chọn khung 1 tuần (7 ngày)">1W</button><button class="btn" data-n="30" title="Chọn khung 1 tháng (30 ngày)">1M</button></div><span class="k" id="dprg"></span><span>Giờ trong ngày: <b id="dht">12:00</b></span><div class="modes" id="dcs"><button class="btn on" data-c="a">Ngày nắng nóng</button><button class="btn" data-c="b">Ngày mát hoặc cuối tuần (thừa điện mặt trời, gió)</button><button class="btn" data-c="d">Theo ngày cụ thể</button></div></div>
     <div class="dsl"><button class="btn" id="dminus" aria-label="Lùi 1 giờ">−</button><input type="range" id="dh" min="0" max="24" step="0.25" value="21"><button class="btn" id="dplus" aria-label="Tiến 1 giờ">+</button></div>
     <div class="dctl" id="dpwrow"><span>Công suất nhà máy:</span><input type="range" id="dpwr" min="2400" max="6000" step="50" value="6000"><b id="dpwt">6.000 MW</b><small>khi phát · khi bơm <b id="dpwb">7.246 MW</b></small></div>
-    <div id="ddrow" style="display:none"><div class="dctl"><span>Ngày vận hành:</span><input type="date" id="dday"><div class="modes" id="dwx"><button class="btn on" data-wx="clear">Nắng ráo</button><button class="btn" data-wx="cloud">Nhiều mây</button><button class="btn" data-wx="rain">Ngày mưa</button></div></div><p class="k" id="dds" style="margin:2px 0 6px"></p></div>
+    <div id="ddrow" style="display:none"><div class="dctl"><span>Ngày vận hành:</span><input type="date" id="dday"><div class="modes" id="dwx"><button class="btn on" data-wx="clear">Nắng ráo</button><button class="btn" data-wx="hot">Nắng nóng</button><button class="btn" data-wx="cloud">Nhiều mây</button><button class="btn" data-wx="shower">Mưa rào</button><button class="btn" data-wx="rain">Mưa to</button><button class="btn" data-wx="storm">Bão</button></div><button class="btn" id="dwxa" title="Thời tiết tự đổi theo mùa khi chọn ngày khác">Tự động theo mùa</button></div><p class="k" id="dds" style="margin:2px 0 6px"></p></div>
     <canvas id="dc" width="1100" height="500"></canvas>
         <div id="drv">
       <h3>Kinh tế vận hành trong ngày</h3>
-      <div class="dctl"><span>Ngày giá điện:</span><div class="modes" id="dpp"><button class="btn on" data-p="big">Dao động lớn</button><button class="btn" data-p="mid">Dao động vừa</button><button class="btn" data-p="small">Ít dao động</button></div><label>Giá thấp điểm <input type="number" id="dlo" value="700" min="0" step="50"> đ/kWh</label><label>Giá cao điểm <input type="number" id="dhi" value="3500" min="0" step="50"> đ/kWh</label><label>Cột nước <input type="number" id="dhd" value="0" min="0" step="10"> m</label><label><input type="checkbox" id="donly"> Chỉ chạy khi có lời</label></div>
+      <div class="dctl"><span>Ngày giá điện:</span><div class="modes" id="dpp"><button class="btn on" data-p="big">Dao động lớn</button><button class="btn" data-p="mid">Dao động vừa</button><button class="btn" data-p="small">Ít dao động</button></div><label>Giá thấp điểm <input type="number" id="dlo" value="700" min="0" step="50"> đ/kWh</label><label>Giá cao điểm <input type="number" id="dhi" value="3500" min="0" step="50"> đ/kWh</label><label>Cột nước <input type="number" id="dhd" value="0" min="0" step="10"> m</label><label><input type="checkbox" id="donly"> Chỉ chạy khi có lời</label><label id="dchw" style="display:none">Số giờ phát mỗi ngày <input type="number" id="dch" value="6" min="0.5" max="24" step="0.5"> giờ</label></div>
       <div class="rvs">
         <div class="gn"><span>Điện phát lên lưới</span><b id="rv1">0</b><small>MWh</small></div>
         <div class="pm"><span>Điện tiêu thụ để bơm</span><b id="rv2">0</b><small>MWh</small></div>
@@ -147,7 +152,7 @@ input[type=range]{width:100%;accent-color:var(--bl)}
       <p class="k" id="rvv" style="margin:6px 0"></p>
       <div class="rvc"><div><h4>Giá điện (đ/kWh) theo giờ</h4><canvas id="dpc" role="img" aria-label="Giá điện theo giờ và các giờ bơm, phát"></canvas></div><div><h4>Dòng tiền lũy kế trong ngày (tỷ đồng)</h4><canvas id="drc" role="img" aria-label="Tiền lãi hoặc lỗ lũy kế trong ngày"></canvas></div></div>
       <div class="rvl"><span><i style="background:rgba(58,143,216,.5)"></i>Giờ bơm (mua điện)</span><span><i style="background:rgba(142,95,240,.5)"></i>Giờ phát (bán điện)</span><span><i style="background:rgba(53,208,160,.5)"></i>Lãi lũy kế</span><span><i style="background:rgba(255,100,100,.5)"></i>Lỗ lũy kế</span></div>
-      <div class="modes rvtab" id="dtbs"><button class="btn on" data-t="gio">Bảng theo giờ</button><button class="btn" data-t="bien">Biên độ lợi nhuận</button><button class="btn" data-t="nuoc">Lượng nước</button><button class="btn" data-t="so">So sánh ngày giá</button></div>
+      <div class="modes rvtab" id="dtbs"><button class="btn on" data-t="gio">Bảng theo giờ</button><button class="btn" data-t="bien">Biên độ lợi nhuận</button><button class="btn" data-t="nuoc">Lượng nước</button><button class="btn" data-t="so">So sánh ngày giá</button><button class="btn" data-t="ky">Tổng hợp kỳ (1D/1W/1M)</button></div>
       <div id="dtb"></div>
       <div class="row" style="display:flex;gap:8px;margin:10px 0;flex-wrap:wrap"><button class="btn bp" id="drep">Xuất báo cáo chi tiết (HTML, in được PDF)</button><button class="btn" id="dcsv">Xuất bảng theo giờ (CSV)</button></div>
       <p class="note">Giá trong khung này là giả định minh họa để so sánh các ngày, không phải biểu giá điện thật. Mỗi giờ được gán giá theo chỉ số giá ở dải màu bên trên: chỉ số 0 là giá thấp điểm, chỉ số 100 là giá cao điểm. Theo tài liệu tham khảo kèm theo (Thông tư 58/2025/TT-BCT), giá dịch vụ phát điện của thủy điện tích năng gồm giá công suất và giá điện năng; khung này chỉ tính tiền điện năng. Chưa tính giá công suất, dịch vụ hệ thống, chi phí vốn, vận hành, tổn thất lưới. Thực tế nhà máy chạy theo lệnh điều độ, không tự chọn giờ chỉ vì chênh lệch giá. Không dùng các con số này để lập phương án tài chính.</p>
@@ -219,7 +224,7 @@ input[type=range]{width:100%;accent-color:var(--bl)}
 </main>
 <script>
 const $=id=>document.getElementById(id),rho=1000,g=9.81,et=.92,eb=.9,D=6,A=Math.PI*D*D/4,FS=.95,UG=15.75,UL=500,CP=.9,R3=Math.sqrt(3);
-const S={mode:'gen',H0:400,Q:100,Qset:100,u1:true,u2:true,vo1:1,vo2:1,gv1:.34,gv2:.34,r1:0,r2:0,ts:1200,f:.7,gen:0,pump:0,rot:0,tm:0,Vmax:8e6,Qin:0,Qman:0,qs:0,qa:0,qin:0,qr:0,ri:0,rl:0,mud:0,rd:24,fl:0,bp:null,flood:false,wx:0,go:0,conv:false,gl:.3,q2:0,qt:0,vo:1,gv:.34,sel:null,hov:null,ih:''};
+const S={mode:'gen',H0:400,Q:100,Qset:100,sz:0,sq:0,sqt:0,u1:true,u2:true,vo1:1,vo2:1,gv1:.34,gv2:.34,r1:0,r2:0,ts:1200,f:.7,gen:0,pump:0,rot:0,tm:0,Vmax:8e6,Qin:0,Qman:0,qs:0,qa:0,qin:0,qr:0,ri:0,rl:0,mud:0,rd:24,fl:0,bp:null,flood:false,wx:0,go:0,conv:false,gl:.3,q2:0,qt:0,vo:1,gv:.34,sel:null,hov:null,ih:''};
 const Heff=()=>S.H0+40*(S.f-.5);
 const PAL={dark:{s0:'#06182a',s1:'#1d5a80',far:'#123650',mid:'#184059',r0:'#2f3e49',r1:'#18232b',str:'rgba(255,255,255,.05)',con:'#8ea1ae',con2:'#5f7482',w0:'#35a4ea',w1:'#0c4a82',pt:'rgba(200,236,255,.9)',tx:'#e8f2f7',halo:'rgba(5,16,26,.9)',pn:'rgba(8,26,40,.93)',cl:'rgba(170,200,225,.10)',inn:'#06121b',ctop:'#a9bbc7',cside:'#6b7d8a',cfront:'#93a5b1',gtop:'#2f6a3f',rside:'#3a4650',rf0:'#34444f',rf1:'#1b252d'},
 light:{s0:'#8fc8ec',s1:'#eaf6fc',far:'#b4ccd9',mid:'#97b3c3',r0:'#9b8d7a',r1:'#6d6254',str:'rgba(0,0,0,.07)',con:'#d6dee3',con2:'#a6b5bf',w0:'#58bcf2',w1:'#1769ae',pt:'rgba(255,255,255,.95)',tx:'#10222e',halo:'rgba(255,255,255,.92)',pn:'rgba(255,255,255,.95)',cl:'rgba(255,255,255,.85)',inn:'#3a4a55',ctop:'#ffffff',cside:'#aab8c2',cfront:'#d6dfe5',gtop:'#6cbf74',rside:'#94764f',rf0:'#c9a77f',rf1:'#a07f5a'}};
@@ -247,7 +252,7 @@ const hist=[];let hAcc=0;
 const sw=Array.from({length:44},(_,i)=>i/44),DR=Array.from({length:150},()=>[Math.random()*1100,Math.random()*HH,Math.random()]);
 const WX=['','Mưa vừa. ','Bão, mưa lớn. ','Sự cố mất tải, tổ máy đã dừng. ','Hạn hán. '],WN=['Điều kiện bình thường.','Mưa vừa 18 mm/h trên lưu vực 100 km²: nước về hồ tăng khoảng 300 m³/s, nước sông dần đục.','Bão, mưa 48 mm/h: nước về hồ khoảng 800 m³/s, có sấm sét. Hồ vượt ngưỡng sẽ xả lũ, hạ lưu có nguy cơ ngập.','Sự cố mất tải: lưới điện cắt, tổ máy tự dừng để bảo vệ tuabin. Hãy kết hợp với mưa để xem hồ xả tràn.','Hạn hán: không có nước về, bay hơi và thấm mất 30 m³/s, sông hạ lưu cạn.'];
 function step(dt){S.tm+=dt;S.Q=Math.min(S.Qset,QU*nUn());if(nUn()==0&&S.mode!='idle')setMode('idle');
- if(DY.run){DY.h=(DY.h+dt*S.ts/3600)%24;let sm=S.conv?'gen':dPlan(DY.cs).pl[Math.min(95,Math.floor(DY.h*4))];if(sm=='pump'&&S.f>=.95)sm='idle';if(sm=='gen'&&S.f<=.06)sm='idle';if(S.mode!=sm)setMode(sm)}if(V3.auto)V3.yaw+=dt*.35;const on=S.mode!='idle'&&S.wx!=3,nu=Math.max(1,nUn());for(const i of[1,2]){const oi=on&&S['u'+i];S['vo'+i]=Math.max(0,Math.min(1,S['vo'+i]+dt*(oi?.55:-.55)));S['gv'+i]+=((oi?Math.max(.08,Math.min(1,S.Q/nu/QU)):0)-S['gv'+i])*Math.min(1,dt*2.2)}S.vo=Math.max(S.vo1,S.vo2);S.gv=(S.gv1+S.gv2)/2;const tot=dt*S.ts,n=Math.min(60,Math.max(1,Math.ceil(tot/8))),sb=tot/n;let qa=0,qm=0,q2=0;S.rl+=((S.wx==1?1:S.wx==2?2:0)-S.rl)*Math.min(1,dt*.4);const ri=S.rl<=1?18*S.rl:18+30*(S.rl-1);S.ri=ri;S.qr=.278*.6*ri*100;S.qin=S.Qin+S.qr+(S.conv?.97*S.Qset*(S.wx==4?.3:1):0);const ql=S.wx==4?30:0;if(S.wx==3&&S.mode!='idle')setMode('idle');
+ if(DY.run){DY.h=dStep(dt);let sm=S.conv?'gen':dPlan(DY.cs).pl[Math.min(95,Math.floor(DY.h*4))];if(sm=='pump'&&S.f>=.95)sm='idle';if(sm=='gen'&&S.f<=.06)sm='idle';if(S.mode!=sm)setMode(sm)}if(V3.auto)V3.yaw+=dt*.35;const on=S.mode!='idle'&&S.wx!=3,nu=Math.max(1,nUn());for(const i of[1,2]){const oi=on&&S['u'+i];S['vo'+i]=Math.max(0,Math.min(1,S['vo'+i]+dt*(oi?.55:-.55)));S['gv'+i]+=((oi?Math.max(.08,Math.min(1,S.Q/nu/QU)):0)-S['gv'+i])*Math.min(1,dt*2.2)}S.vo=Math.max(S.vo1,S.vo2);S.gv=(S.gv1+S.gv2)/2;surge(dt*S.ts);const tot=dt*S.ts,n=Math.min(60,Math.max(1,Math.ceil(tot/8))),sb=tot/n;let qa=0,qm=0,q2=0;S.rl+=((S.wx==1?1:S.wx==2?2:0)-S.rl)*Math.min(1,dt*.4);const ri=S.rl<=1?18*S.rl:18+30*(S.rl-1);S.ri=ri;S.qr=.278*.6*ri*100;S.qin=S.Qin+S.qr+(S.conv?.97*S.Qset*(S.wx==4?.3:1):0);const ql=S.wx==4?30:0;if(S.wx==3&&S.mode!='idle')setMode('idle');
  for(let k=0;k<n;k++){const m=S.mode,H=Heff(),qp=m=='gen'?-S.Q:m=='pump'?S.Q:0,h=Math.max(0,S.f-FS)*100;
   qa=120*Math.sqrt(2*g*h)*Math.min(1,h/.05);qm=S.f>.05?S.Qman:0;S.f+=(S.qin+qp-qm-ql-qa)*sb/S.Vmax;
   if(m!='idle'){const mw=rho*g*S.Q*H*(m=='gen'?et:1/eb)/1e6;if(m=='gen')S.gen+=mw*sb/3600;else S.pump+=mw*sb/3600}
@@ -300,6 +305,8 @@ function wflow(p,w,sp,al,c0,c1){c.save();c.lineJoin='round';c.lineCap='butt';c.g
  c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=Math.max(1,w*.1);c.setLineDash([w*1.3+6,w*1.1+9]);
  [-.3,0,.3].forEach((k,i)=>{pathPts(offPts(p,k*w));c.lineDashOffset=-(S.tm*sp*(1+i*.15)+i*23);c.stroke()});c.restore()}
 function pipe(p,wo,wi,rev,sp,run,wcol){c.save();c.lineJoin='round';c.lineCap='butt';pathPts(p);c.strokeStyle=P.con2;c.lineWidth=wo;c.stroke();pathPts(p);c.strokeStyle=wcol;c.lineWidth=wi;c.stroke();
+ c.strokeStyle='rgba(255,255,255,.26)';c.lineWidth=wi*.3;pathPts(offPts(p,-wi*.28));c.stroke();
+ c.strokeStyle='rgba(0,0,0,.26)';c.lineWidth=wi*.26;pathPts(offPts(p,wi*.33));c.stroke();
  if(run){const q=rev?p.slice().reverse():p;c.strokeStyle='rgba(200,236,255,.55)';c.lineWidth=2;c.setLineDash([12,16]);[-.22,.22].forEach((k,i)=>{pathPts(offPts(q,k*wi));c.lineDashOffset=-(S.tm*sp+i*9);c.stroke()})}c.restore()}
 function pLen(p){let L=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return L}
 function arrows(p,rev,col,gap,sz,sp,al){const F=mk(p),L=pLen(p),n=Math.max(1,Math.floor(L/gap));c.save();c.fillStyle=col;c.strokeStyle='rgba(0,30,60,.55)';c.lineWidth=1;c.globalAlpha=al==null?.92:al;
@@ -368,13 +375,13 @@ UN.push(hump(-152,-100,-22,224,56,84,20,'gtop','gtop',0),hump(-112,4,-24,6,56,80
 [[-130,40],[-132,120],[-96,-10],[-50,-12],[-80,200],[-30,204],[-122,176]].forEach(q=>UN.push({c:[q[0],q[1],70],b:2,d(){const b=pr(q[0],q[1],q[0]<-110?76:68);tree(b[0],b[1],.75)}}));
 UN.push({c:[-55,93,70],b:0,d(){const g=G3;waterBox(-110,0,0,186,56,g.Zw,g.mu*.5,1+g.rl*.6);
  const q=pr(-70,70+Math.sin(g.tm*.3)*4,g.Zw);c.save();c.translate(q[0],q[1]);c.rotate(Math.sin(g.tm*1.3)*.06+g.rl*.05*Math.sin(g.tm*3));c.fillStyle='#e9edf0';c.beginPath();c.moveTo(-12,0);c.lineTo(12,0);c.lineTo(9,6);c.lineTo(-9,6);c.fill();c.fillStyle='#d1453b';c.fillRect(-12,-1,24,2.2);c.strokeStyle='#cfd6da';c.lineWidth=1.4;c.beginPath();c.moveTo(0,0);c.lineTo(0,-22);c.stroke();c.fillStyle='#f4f7f9';c.beginPath();c.moveTo(1.3,-21);c.lineTo(11,-4);c.lineTo(1.3,-4);c.fill();c.restore();
- arrows([pr(-72,15,g.Zw+1),pr(-42,15,g.Zw+1)],!g.gen,'#ffffff',20,5,26+S.Q*.1,.9)}});
+ arrows([pr(-72,15,g.Zw+1),pr(-42,15,g.Zw+1)],!g.gen,'#ffffff',20,5,26+S.Q*.1,.9);dInflow360(g.Zw,V3.s/1.3)}});
 UN.push(bx(-40,-22,6,24,56,100,'ctop','cfront',2),bx(-22,0,12,18,92,96,'ctop','cfront',2));
 // đập: mố trái, đập chính, đập tràn, mố phải
 const MAIN=[[0,0],[0,94],[8,94],[32,0]];
 UN.push(prism(MAIN,0,60,'ctop','cfront',0),prism(MAIN,60,120,'ctop','cfront',0),prism(MAIN,190,214,'ctop','cfront',0));
 {const sp=prism([[0,0],[0,82],[8,82],[32,0]],120,190,'ctop','cfront',0),d0=sp.d;
- sp.d=function(){d0();const g=G3;BAYS.forEach(b=>{const m=(b[0]+b[1])/2,F=mkFace([[8,b[0],82],[8,b[1],82],[32,b[1],0],[32,b[0],0]],[16,155,40]);
+ sp.d=function(){d0();const g=G3;dPool3(pr,33,80,116,194,g.qs,g.tm);BAYS.forEach(b=>{const m=(b[0]+b[1])/2,F=mkFace([[8,b[0],82],[8,b[1],82],[32,b[1],0],[32,b[0],0]],[16,155,40]);
   if(g.qs>1){const vis=fp(F.p,g.wc1,true,false);if(vis){c.strokeStyle='rgba(255,255,255,.65)';c.lineWidth=1.6;c.setLineDash([12,10]);for(let k=1;k<=3;k++){const A=b[0]+(b[1]-b[0])*k/4,s0=pr(8,A,82),s1=pr(32,A,0);c.lineDashOffset=-(g.tm*(150+g.fw*130)+k*17);c.beginPath();c.moveTo(s0[0],s0[1]);c.lineTo(s1[0],s1[1]);c.stroke()}c.setLineDash([]);
    arrows([pr(8,m,82),pr(32,m,0)],false,'#ffffff',24,6,90+g.fw*100);
    const fq1=Math.min(1,g.qs/500);c.fillStyle='#fff';for(let i=0;i<7;i++){const A=b[0]+(i*5+2)%(b[1]-b[0]),q=pr(34+((i*7+g.tm*30)%12),A,Math.abs(Math.sin(g.tm*5+i))*6*fq1);c.globalAlpha=.7*fq1;c.beginPath();c.arc(q[0],q[1],2+(i%3)*1.2,0,7);c.fill()}c.globalAlpha=1}}})};UN.push(sp)}
@@ -420,9 +427,9 @@ UN.push({c:[240,170,0],b:-8000,d(){const g=G3,Z=.5,Lp=RB[0].concat(RB[1].slice()
  if(S.flood){c.globalAlpha=.55;poly(FLp,'#9c7a4c');c.globalAlpha=1}
  poly(Lp,g.wc0);c.strokeStyle='rgba(20,35,25,.55)';c.lineWidth=2.5;pathPts(RB[0].map(q=>pr(q[0],q[1],Z)));c.stroke();pathPts(RB[1].map(q=>pr(q[0],q[1],Z)));c.stroke();
  {const gr=c.createLinearGradient(Rc[0][0],Rc[0][1],Rc[Rc.length-1][0],Rc[Rc.length-1][1]);gr.addColorStop(0,g.wc1);gr.addColorStop(1,g.wc0);c.globalAlpha=.8;poly(Lp,gr);c.globalAlpha=1;
-  c.strokeStyle='rgba(255,255,255,.4)';c.lineWidth=1.4;c.lineCap='round';for(let j=-3;j<=3;j++){c.setLineDash([18,24]);c.lineDashOffset=-(g.tm*(7+g.qt*.2)+j*11);pathPts(offPts(Rc,j*7.5*RK));c.stroke()}c.setLineDash([]);c.lineCap='butt'}
- if(g.qs>1||g.q2>1){c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=2.2;c.lineCap='round';c.setLineDash([10,14]);for(let j=-2;j<=2;j++){c.lineDashOffset=-(g.tm*(80+g.qt*.1)+j*7);pathPts(offPts(Rc.slice(0,22),j*8*RK));c.stroke()}c.setLineDash([]);c.lineCap='butt'}
- arrows(Rc.slice(0,24),false,'#ffffff',40,9,16+g.qt*.1,.95);arrows(Rc.slice(20),false,'#e8f6ff',58,7,9+g.qt*.08,.8);
+  c.strokeStyle='rgba(255,255,255,.4)';c.lineWidth=1.4;c.lineCap='round';for(let j=-3;j<=3;j++){c.setLineDash([18,24]);c.lineDashOffset=-(g.tm*(3+g.qt*.07)+j*11);pathPts(offPts(Rc,j*7.5*RK));c.stroke()}c.setLineDash([]);c.lineCap='butt'}
+ if(g.qs>1||g.q2>1){c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=2.2;c.lineCap='round';c.setLineDash([10,14]);for(let j=-2;j<=2;j++){c.lineDashOffset=-(g.tm*(30+g.qt*.04)+j*7);pathPts(offPts(Rc.slice(0,22),j*8*RK));c.stroke()}c.setLineDash([]);c.lineCap='butt'}
+ arrows(Rc.slice(0,24),false,'#ffffff',40,9,6+g.qt*.035,.95);arrows(Rc.slice(20),false,'#e8f6ff',58,7,3.5+g.qt*.03,.8);
  poly(CHp,mix(P.con2,'#000000',.3));if(g.q2>1){c.globalAlpha=.9;poly(CHp,g.wc1);c.globalAlpha=1;wflow(CHc,8,70+g.fw2*70,.9,g.wc0,g.wc1);arrows(CHc,false,'#ffffff',24,5,70+g.fw2*70)}}});
 // khu dân cư và cây
 [[300,104],[330,108],[360,112],[392,116]].forEach(h=>{const D=h[0],A=h[1];UN.push(bx(D,D+16,A,A+14,0,12,'#f4ece0','#c9b9a4',3),prism([[D,12],[D+16,12],[D+8,19]],A,A+14,'#cc5a4a','#8f3a30',3))});
@@ -451,7 +458,7 @@ function draw360(){const r=cv.width/W;c.setTransform(r,0,0,r,0,0);c.textBaseline
  [[pr(126,14,30),pr(126,14,44)],[pr(126,50,30),pr(126,50,44)]].forEach(a=>{const path=[a[0],a[1],T0];[-3,0,3].forEach(d=>{pathPts(offPts(path,d));if(run){c.strokeStyle=CHV;c.globalAlpha=.18;c.lineWidth=4;c.stroke();c.globalAlpha=1}c.strokeStyle=CHV;c.lineWidth=1.3;c.stroke()})});
  if(run){arrows(MVs,!gen,CMV,24,5,50);arrows(MVs2,!gen,CMV,24,5,50);arrows(HVs,!gen,CHV,46,6,70)}
  // cột nước H: từ mực hồ trên đến tâm tuabin
- LQ=[];{const a=pr(76,32,Zw),b=pr(76,32,14),l=pr(-20,60,Zw);c.setLineDash([6,5]);c.strokeStyle=P.tx;c.globalAlpha=.7;c.lineWidth=1.2;c.beginPath();c.moveTo(l[0],l[1]);c.lineTo(a[0],a[1]);c.stroke();c.setLineDash([]);c.globalAlpha=1;
+ LQ=[];if(0){const a=pr(76,32,Zw),b=pr(76,32,14),l=pr(-20,60,Zw);c.setLineDash([6,5]);c.strokeStyle=P.tx;c.globalAlpha=.7;c.lineWidth=1.2;c.beginPath();c.moveTo(l[0],l[1]);c.lineTo(a[0],a[1]);c.stroke();c.setLineDash([]);c.globalAlpha=1;
   c.strokeStyle=P.tx;c.lineWidth=1.8;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.moveTo(a[0]-5,a[1]+9);c.lineTo(a[0],a[1]);c.lineTo(a[0]+5,a[1]+9);c.moveTo(b[0]-5,b[1]-9);c.lineTo(b[0],b[1]);c.lineTo(b[0]+5,b[1]-9);c.stroke();
   T('H = '+fm(H,0)+' m',a[0]+10,(a[1]+b[1])/2,{b:1,s:14});T('mực hồ trên → tâm tuabin',a[0]+10,(a[1]+b[1])/2+14,{s:10});c.fillStyle='#e0434b';c.beginPath();c.arc(b[0],b[1],3.4,0,7);c.fill()}
  // mực nước đặc trưng hồ trên và hồ dưới
@@ -484,6 +491,7 @@ function draw360(){const r=cv.width/W;c.setTransform(r,0,0,r,0,0);c.textBaseline
  {const q=pr(126,14,26);lab('MBA T1',q[0]+40,q[1]-26,q[0],q[1])}
  {const q=pr(126,50,26);lab('MBA T2',q[0]+40,q[1]-12,q[0],q[1])}
  {const q=pr(128,32,14);lab('MBA T3 tự dùng',q[0]+50,q[1]+22,q[0],q[1])}
+ {const SA=pr(15.5,32,66),SC2=pr(26,32,24),SB=pr(22,32,40),ST=pr(22,32,90),SW=18*V3.s/1.3;srgBack3(SB,ST,null,null,SW,13);srgFront3(SB,ST,pr(22,32,Zw+S.sz/2),SW,-1,0,13)}
  {const q=pr(-31,15,100);lab('Tháp lấy nước',q[0]-80,q[1]-20,q[0],q[1])}
  {const q=pr(4,40,94);lab('Đập nước',q[0]+30,q[1]-30,q[0],q[1])}
  {const q=pr(76,16,68);lab('Tổ máy H1',q[0]-64,q[1]-34,q[0],q[1])}
@@ -492,7 +500,7 @@ function draw360(){const r=cv.width/W;c.setTransform(r,0,0,r,0,0);c.textBaseline
  LQflush();sparks()}
 function hvWire(s,l,r,e){const o=[],q1=(a,b,cc)=>{for(let i=0;i<=14;i++){const u=i/14,v=1-u;o.push([v*v*a[0]+2*v*u*cc[0]+u*u*b[0],v*v*a[1]+2*v*u*cc[1]+u*u*b[1]])}};q1(s,l,[(s[0]+l[0])/2,Math.max(s[1],l[1])+20]);q1(r,e,[(r[0]+e[0])/2,Math.max(r[1],e[1])+18]);return o}
 const HV3=[0,1,2].map(i=>{const b=[840,318-4*i];return hvWire([b[0],b[1]],[912+8*i,227+26*i],[980-8*i,227+26*i],[1210,236+14*i])});
-const CANp=[[242,104],[250,109.8],[258,127.4],[262,140],[289,236],[330,236],[520,382],[945,382],[985,476],[1015,476]],LIPp=[[945,400],[985,476],[1015,476]];
+const CANp=[[242,104],[250,109.8],[258,127.4],[262,140],[266,186],[282,210]],CAN2p=[[353,246],[390,258],[520,382],[945,382],[985,476],[1015,476]],LIPp=[[945,400],[985,476],[1015,476]];
 const TERf=[[0,640],[0,200],[230,200],[230,236],[330,236],[520,382],[845,382],[845,498],[850,538],[868,560],[900,568],[930,558],[948,528],[952,470],[945,400],[985,476],[1015,476],[1015,492],[1080,492],[1080,476],[1130,476],[1130,640]];
 const TERb=[[0,640],[0,200],[230,200],[230,236],[330,236],[520,382],[945,382],[985,476],[1130,476],[1130,640]];
 const DAMA=[[230,236],[230,84],[246,84],[290,236]],DAMB=[[230,236],[230,104],[242,104],[246,105.4],[250,109.8],[254,117],[258,127.4],[262,140],[289,236]];
@@ -516,7 +524,7 @@ function draw2D(){const r=cv.width/W;c.setTransform(r,0,0,r,0,0);c.textBaseline=
  for(let y=tb;y>230;y-=24){const a=(tb-y)/120*12,b=(tb-y-24)/120*12;c.moveTo(tx-15+a,y);c.lineTo(tx+15-b,y-24);c.moveTo(tx+15-a,y);c.lineTo(tx-15+b,y-24)}
  c.moveTo(tx-36,222);c.lineTo(tx+36,222);c.moveTo(tx-28,248);c.lineTo(tx+28,248);c.moveTo(tx-20,274);c.lineTo(tx+20,274);c.stroke();[[tx-34,227,0],[tx+34,227,0],[tx-26,253,1],[tx+26,253,1],[tx-18,279,2],[tx+18,279,2]].forEach(q=>{c.fillStyle=PH[q[2]];c.beginPath();c.arc(q[0],q[1],3,0,7);c.fill()})
  // bờ xa của hồ trên
- poly([[40,yu-26],[284,yu-26],[284,yu-44],[170,yu-58],[40,yu-46]],P.gtop);
+ poly([[40,yu-26],[284,yu-26],[284,yu-44],[170,yu-58],[40,yu-46]],P.gtop);dInflow2(yu);
  // ----- phần sau (z 0.5 đến 1): đồi, đập tràn, kênh xả lũ -----
  ext(TERb,.5,1,P.gtop,P.rside,null);ext(DAMB,.5,1,P.ctop,P.cside,null);
  // trụ pin xa, sàn thao tác, cửa van cung
@@ -531,26 +539,27 @@ function draw2D(){const r=cv.width/W;c.setTransform(r,0,0,r,0,0);c.textBaseline=
  c.fillStyle='#e8e0d0';for(const q of[gc,ex,am]){c.beginPath();c.arc(q[0],q[1],3,0,7);c.fill()}
  poly([P3(232,70,.5),P3(300,70,.5),P3(300,70,1),P3(232,70,1)],P.ctop);c.strokeStyle=P.con2;c.lineWidth=1.5;pathPts([P3(232,70,.5),P3(300,70,.5)]);c.stroke();
  // kênh xả lũ: mặt đập, sân tiêu năng, sườn đồi, thềm, thác xuống thung lũng
- const CAN=CANp.map(q=>P3(q[0],q[1],.75));
- pathPts(CAN);c.lineJoin='round';c.strokeStyle=P.con2;c.lineWidth=(qs>1?10+fw*10:12)+7;c.stroke();pathPts(CAN);c.strokeStyle=mix(P.con2,'#000000',.45);c.lineWidth=qs>1?10+fw*10:12;c.stroke();
- if(qs>1){wflow(CAN,10+fw*10,90+fw*100,.95,wc0,wc1);arrows(CAN,false,'#ffffff',52,7,90+fw*90)}
+ [CANp,CAN2p].forEach(PQ=>{const CAN=PQ.map(q=>P3(q[0],q[1],.75));
+  pathPts(CAN);c.lineJoin='round';c.strokeStyle=P.con2;c.lineWidth=(qs>1?10+fw*10:12)+7;c.stroke();pathPts(CAN);c.strokeStyle=mix(P.con2,'#000000',.45);c.lineWidth=qs>1?10+fw*10:12;c.stroke();
+  if(qs>1){wflow(CAN,10+fw*10,90+fw*100,.95,wc0,wc1);arrows(CAN,false,'#ffffff',52,7,90+fw*90)}});
+ drawSki(qs,fw,wc0,wc1,0,mu);
  // ----- phần trước (z 0 đến 0.5) -----
  gr=c.createLinearGradient(0,200,0,700);gr.addColorStop(0,P.rf0);gr.addColorStop(1,P.rf1);ext(TERf,0,.5,P.gtop,P.rside,gr);
  c.save();pathPts(TERf);c.clip();c.strokeStyle=P.str;c.lineWidth=7;for(let k=0;k<9;k++){c.beginPath();c.moveTo(0,240+k*55);c.lineTo(1200,300+k*55);c.stroke()}c.restore();
  // hồ trên
- wvol(0,230,yu,200,0,1,mu*.5,1+rl*.6);
+ wvol(0,230,yu,200,0,1,mu*.5,1+rl*.6);dInflow2f(yu);
  // đập không tràn (mặt cắt) và cửa lấy nước
  gr=c.createLinearGradient(230,0,290,0);gr.addColorStop(0,P.cfront);gr.addColorStop(1,P.cside);ext(DAMA,0,.5,P.ctop,P.cside,gr);
  c.save();pathPts(DAMA);c.clip();c.strokeStyle='rgba(0,0,0,.14)';c.lineWidth=1;for(let y=100;y<236;y+=14){c.beginPath();c.moveTo(230,y);c.lineTo(290,y);c.stroke()}
  c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.roundRect(236,130,12,6,3);c.fill();c.beginPath();c.roundRect(236,162,12,6,3);c.fill();c.restore();
  c.fillStyle='#0a1a24';c.fillRect(226,176,12,26);c.strokeStyle=P.con2;c.lineWidth=1;for(let x=228;x<238;x+=3){c.beginPath();c.moveTo(x,176);c.lineTo(x,202);c.stroke()}
  // ống áp lực xuyên đập và đồi
- pipe(PR1,22,13,!gen,70+S.Q*.5,run,P.w1);if(run)arrows(PR1,!gen,'#ffffff',44,7,45+S.Q*.4);c.fillStyle=P.con;c.fillRect(233,177,6,26);c.strokeStyle=P.con2;c.lineWidth=1;c.strokeRect(233,177,6,26);
+ srgBack2();pipe(PR1,22,13,!gen,70+S.Q*.5,run,P.w1);if(run)arrows(PR1,!gen,'#ffffff',44,7,45+S.Q*.4);c.fillStyle=P.con;c.fillRect(233,177,6,26);c.strokeStyle=P.con2;c.lineWidth=1;c.strokeRect(233,177,6,26);srgFront2(yu);
  // ----- thung lũng, sông hạ lưu, khu dân cư -----
  wvol(1015,1080,yr,492,0,2.4,mu,1+fq*1.6+rl*.5);
  c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1.4;c.lineCap='round';
- for(let j=0;j<18;j++){const x=1020+(j*13)%56,z0=((j*.37+tm*(.25+qt*.0012))%2.3),q=P3(x,yr,z0),q2p=P3(x,yr,z0+.18);c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q2p[0],q2p[1]);c.stroke()}c.lineCap='butt';
- arrows([P3(1047,yr,.1),P3(1047,yr,2.3)],false,'#ffffff',44,6,8+qt*.12,.75);
+ for(let j=0;j<18;j++){const x=1020+(j*13)%56,z0=((j*.37+tm*(.1+qt*.0005))%2.3),q=P3(x,yr,z0),q2p=P3(x,yr,z0+.18);c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q2p[0],q2p[1]);c.stroke()}c.lineCap='butt';
+ arrows([P3(1047,yr,.1),P3(1047,yr,2.3)],false,'#ffffff',44,6,3.5+qt*.05,.75);
  const LIP=LIPp.map(q=>P3(q[0],q[1],.25));
  if(q2>1){pathPts(LIP);c.strokeStyle=P.con2;c.lineWidth=10+fw2*8;c.stroke();wflow(LIP,8+fw2*8,80+fw2*90,.95,wc0,wc1);arrows(LIP,false,'#ffffff',40,6,80+fw2*80)}
  if(qt>1){c.fillStyle='#fff';const sp0=P3(1000,yr,.5);for(let i=0;i<12;i++){const bx=sp0[0]+((i*13+tm*30)%60)-10,by=sp0[1]-Math.abs(Math.sin(tm*5+i))*(6+fq*12);c.globalAlpha=.6*fq;c.beginPath();c.arc(bx,by,2+(i%3)*1.5,0,7);c.fill()}c.globalAlpha=1;
@@ -640,10 +649,10 @@ function draw2D(){const r=cv.width/W;c.setTransform(r,0,0,r,0,0);c.textBaseline=
  hlDraw2D(yu,yl,yr);
  // ----- bảng đo và nhãn -----
  const al=f>=.99,idle=!run;
- meter(380,20,216,al?'Cảnh báo: sắp tràn đỉnh đập':'Hồ chứa trên và cửa xả tràn',['V = '+fm(f*S.Vmax/1e6,1)+' / '+fm(S.Vmax/1e6,0)+' triệu m³','Q về hồ = '+fm(S.qin)+' m³/s','Q xả tràn = '+fm(qs)+' m³/s','Cao trình = '+fm(Zu,2)+' m','So MNDBT = '+fm(Zu-(Z0+38),2)+' m'].concat(rl>.05?['Mưa '+fm(S.ri,0)+' mm/h']:[]),al?'#ff5a5a':qs>1?'#4cb3ff':'#8fa9b8',330,66);
+ meter(604,14,216,al?'Cảnh báo: sắp tràn đỉnh đập':'Hồ chứa trên và cửa xả tràn',['V = '+fm(f*S.Vmax/1e6,1)+' / '+fm(S.Vmax/1e6,0)+' triệu m³','Q về hồ = '+fm(S.qin)+' m³/s','Q xả tràn = '+fm(qs)+' m³/s','Cao trình = '+fm(Zu,2)+' m','So MNDBT = '+fm(Zu-(Z0+38),2)+' m'].concat(rl>.05?['Mưa '+fm(S.ri,0)+' mm/h']:[]),al?'#ff5a5a':qs>1?'#4cb3ff':'#8fa9b8',272,66);
  meter(630,150,150,gen||idle?'Máy phát điện':'Động cơ bơm',[fm(p,0)+' MW',fm(Ig,1)+' kA',fm(UG,2)+' kV'],idle?'#8fa9b8':CMV,700,326);
- meter(800,56,150,'Đường dây 500 kV',[fm(p,0)+' MW',fm(Il,2)+' kA'],idle?'#8fa9b8':CHV,868,262);
- T('Hồ chứa trên',14,70,{b:1,s:14});lab('Đập nước',118,84,236,92,{ax:176,ay:81});lab('Cống lấy nước',20,216,229,192);tag('Cửa xả tràn',330,66);
+ meter(846,32,150,'Đường dây 500 kV',[fm(p,0)+' MW',fm(Il,2)+' kA'],idle?'#8fa9b8':CHV,868,262);
+ T('Hồ chứa trên',14,70,{b:1,s:14});lab('Đập nước',118,84,236,92,{ax:176,ay:81});lab('Cống lấy nước',20,216,229,192);tag('Cửa xả tràn',272,66);
  T('Kênh xả lũ',998,338,{s:12,c:'#5fc4ff'});T(LOWN(),895,540,{a:'center',b:1,s:13});tag(S.conv?'Dòng xả ra sông':'Tràn tự do',974,364,S.conv?'#2e7fc4':'#e0793a');T('Sông hạ lưu',1048,452,{a:'center',b:1,s:12});T('Khu dân cư',1115,440,{a:'center',s:11});
  T('T1',787,372,{a:'center',s:9,b:1,c:'#fff'});T('T2',815,372,{a:'center',s:9,b:1,c:'#fff'});lab('Máy biến áp: T1, T2 tăng áp, T3 tự dùng',760,404,784,384,{s:11});T('Lưới điện',1160,208,{a:'center',s:12});T(S.conv?'Nhà máy thủy điện':'Nhà máy thủy điện tích năng',680,252,{a:'center',b:1,s:13});
  T('Cầu trục',612,322,{s:10});T('H1',656,366,{a:'center',s:10,b:1,c:'#fff'});T('H2',731,366,{a:'center',s:10,b:1,c:'#fff'});T('Tuabin H1',652,447,{a:'right',s:9});T('Tuabin H2',727,447,{a:'right',s:9});T('Ống xả',694,522,{a:'center',s:10});
@@ -694,6 +703,7 @@ function draw3Dfix(){const r=cv.width/W;c.setTransform(r,0,0,r,0,0);c.textBaseli
  pw([[-110,186,Zw],[0,186,Zw],[0,186,60],[-110,186,60]],mix(P.rside,'#000000',.12));pw([[-110,0,Zw],[-110,186,Zw],[-110,186,60],[-110,0,60]],P.rside);
  pw([[-110,0,Zw],[0,0,Zw],[0,186,Zw],[-110,186,Zw]],wtop(mu*.5));
  c.strokeStyle='rgba(255,255,255,.45)';c.lineWidth=1;for(let j=1;j<7;j++){const D=-110+j*16;c.beginPath();for(let A=0;A<=186;A+=10){const q=I3(D+Math.sin(A*.07+tm*1.6+j)*1.4,A,Zw);A?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}c.stroke()}
+ dInflow3(Zw,I3);
  {const bq=I3(-70,70+Math.sin(tm*.3)*4,Zw);c.save();c.translate(bq[0],bq[1]);c.rotate(Math.sin(tm*1.3)*.06+rl*.05*Math.sin(tm*3));c.fillStyle='#e9edf0';c.beginPath();c.moveTo(-12,0);c.lineTo(12,0);c.lineTo(9,6);c.lineTo(-9,6);c.fill();c.fillStyle='#d1453b';c.fillRect(-12,-1,24,2.2);c.strokeStyle='#cfd6da';c.lineWidth=1.4;c.beginPath();c.moveTo(0,0);c.lineTo(0,-22);c.stroke();c.fillStyle='#f4f7f9';c.beginPath();c.moveTo(1.3,-21);c.lineTo(11,-4);c.lineTo(1.3,-4);c.fill();c.restore()}
  // tháp lấy nước và cầu công tác
  boxW(-40,-22,0,18,32,70,P.ctop,dd,da);boxW(-22,0,6,12,66,70,P.ctop,dd,da);
@@ -719,9 +729,10 @@ function draw3Dfix(){const r=cv.width/W;c.setTransform(r,0,0,r,0,0);c.textBaseli
  if(S.flood){c.globalAlpha=.55;poly(FLpoly,'#9c7a4c');c.globalAlpha=1}
  poly(RVpoly,wc0);c.strokeStyle='rgba(20,35,25,.55)';c.lineWidth=2.5;pathPts(RVL);c.stroke();pathPts(RVR);c.stroke();
  {const mid=RVc.map((q,i)=>q);gr=c.createLinearGradient(RVc[0][0],RVc[0][1],RVc[RVc.length-1][0],RVc[RVc.length-1][1]);gr.addColorStop(0,wc1);gr.addColorStop(1,wc0);c.globalAlpha=.8;poly(RVpoly,gr);c.globalAlpha=1;
-  c.strokeStyle='rgba(255,255,255,.4)';c.lineWidth=1.4;c.lineCap='round';for(let j=-3;j<=3;j++){const q=offPts(RVc,j*8.5*RK);c.setLineDash([18,24]);c.lineDashOffset=-(tm*(7+qt*.2)+j*11);pathPts(q);c.stroke()}c.setLineDash([]);c.lineCap='butt'}
- if(qs>1||q2>1){c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=2.2;c.lineCap='round';c.setLineDash([10,14]);for(let j=-2;j<=2;j++){const q=offPts(RVc.slice(0,22),j*9*RK);c.lineDashOffset=-(tm*(80+qt*.1)+j*7);pathPts(q);c.stroke()}c.setLineDash([]);c.lineCap='butt'}
- arrows(RVc.slice(0,24),false,'#ffffff',44,9,16+qt*.1,.95);arrows(RVc.slice(20),false,'#e8f6ff',64,7,9+qt*.08,.8);
+  c.strokeStyle='rgba(255,255,255,.4)';c.lineWidth=1.4;c.lineCap='round';for(let j=-3;j<=3;j++){const q=offPts(RVc,j*8.5*RK);c.setLineDash([18,24]);c.lineDashOffset=-(tm*(3+qt*.07)+j*11);pathPts(q);c.stroke()}c.setLineDash([]);c.lineCap='butt'}
+ if(qs>1||q2>1){c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=2.2;c.lineCap='round';c.setLineDash([10,14]);for(let j=-2;j<=2;j++){const q=offPts(RVc.slice(0,22),j*9*RK);c.lineDashOffset=-(tm*(30+qt*.04)+j*7);pathPts(q);c.stroke()}c.setLineDash([]);c.lineCap='butt'}
+ arrows(RVc.slice(0,24),false,'#ffffff',44,9,6+qt*.035,.95);arrows(RVc.slice(20),false,'#e8f6ff',64,7,3.5+qt*.03,.8);
+ dPool3(I3,33,80,116,194,qs,tm);
  // kênh dẫn nước tràn tự do của hồ dưới ra sông
  poly(CHpoly,mix(P.con2,'#000000',.3));if(q2>1){c.globalAlpha=.9;poly(CHpoly,wc1);c.globalAlpha=1;wflow(CHc,9,70+fw2*70,.9,wc0,wc1);arrows(CHc,false,'#ffffff',26,5,70+fw2*70)}
  // khu dân cư ven sông
@@ -760,8 +771,9 @@ function draw3Dfix(){const r=cv.width/W;c.setTransform(r,0,0,r,0,0);c.textBaseli
  gr=c.createLinearGradient(...S2(180,Zl),...S2(180,-60));gr.addColorStop(0,mix(P.w0,'#a58250',mu*.25));gr.addColorStop(1,mix(P.w1,'#6a4d2c',mu*.25));c.globalAlpha=.95;ps([[140,-60],[220,-60],[220,Zl],[140,Zl]],gr);c.globalAlpha=1;
  c.strokeStyle=dark?'#2c5e3a':'#4a9a5c';c.lineWidth=4;c.lineJoin='round';{const s0=S2(32,0),s1=S2(40,0),s2=S2(112,0),s3=S2(140,0),s4=S2(220,0),s5=S2(440,0);c.beginPath();c.moveTo(s0[0],s0[1]);c.lineTo(s1[0],s1[1]);c.moveTo(s3[0]-8,s3[1]);c.lineTo(s2[0],s2[1]);c.moveTo(s4[0],s4[1]);c.lineTo(s5[0],s5[1]);c.moveTo(...S2(-120,60));c.lineTo(...S2(-110,60));c.stroke()}
  // ===== thiết bị trong mặt cắt: ống áp lực, van cầu, tuabin, trục, máy phát =====
- {const PR=roundPath(PENs,12,6),TR=roundPath(TAILs,10,6);pipe(PR,15,9,!gen,60+S.Q*.4,run,P.w1);if(run&&vo>.5)arrows(PR,!gen,'#ffffff',40,6,45+S.Q*.4);
- pipe(TR,13,8,!gen,50+S.Q*.35,run&&gv>.03,P.w1);if(run&&gv>.03)arrows(TR,!gen,'#ffffff',36,5,40+S.Q*.35)}
+ {const PR=roundPath(PENs,12,6),TR=roundPath(TAILs,10,6);srgBack3(S2(6,14),S2(6,96),S2(-8,28),S2(12,8),18);pipe(PR,15,9,!gen,60+S.Q*.4,run,P.w1);if(run&&vo>.5)arrows(PR,!gen,'#ffffff',40,6,45+S.Q*.4);
+ pipe(TR,13,8,!gen,50+S.Q*.35,run&&gv>.03,P.w1);if(run&&gv>.03)arrows(TR,!gen,'#ffffff',36,5,40+S.Q*.35);
+  srgFront3(S2(6,14),S2(6,96),S2(6,Zw+S.sz/2),18,1,(S2(12,8)[1]-S2(-8,28)[1])/(S2(12,8)[0]-S2(-8,28)[0]))}
  const TCx=76,TZ=-32,UC=[17,47],k3=.55;
  {const w1=11,w2=6.5;pipe([I3(46,0,-38),I3(46,UC[1],-38)],w1,w2,!gen,50,run&&vo>.5,P.w1);
   UC.forEach((cy,j)=>{const oi=run&&S['u'+(j+1)]&&S['vo'+(j+1)]>.5,br=[I3(46,cy,-38),I3(62,cy,-38)];pipe(br,w1,w2,!gen,50,oi,P.w1);if(oi)arrows(br,!gen,'#ffffff',24,5,40);
@@ -786,7 +798,7 @@ function draw3Dfix(){const r=cv.width/W;c.setTransform(r,0,0,r,0,0);c.textBaseli
  if(run){arrows(MVs,!gen,CMV,26,5,50);arrows(MVs2,!gen,CMV,26,5,50);arrows(HVs,!gen,CHV,46,6,70)}
  // ===== cột nước H: từ mực hồ trên đến tâm tuabin =====
  LQ=[];
- {const h0=S2(-60,Zw),h1=S2(-60,TZ-6);c.setLineDash([6,5]);c.strokeStyle=P.tx;c.globalAlpha=.6;c.lineWidth=1;const t0=S2(-60,TZ-6),t1=S2(TCx,TZ-6);c.beginPath();c.moveTo(t0[0],t0[1]);c.lineTo(t1[0],t1[1]);c.stroke();c.setLineDash([]);c.globalAlpha=1;
+ if(0){const h0=S2(-60,Zw),h1=S2(-60,TZ-6);c.setLineDash([6,5]);c.strokeStyle=P.tx;c.globalAlpha=.6;c.lineWidth=1;const t0=S2(-60,TZ-6),t1=S2(TCx,TZ-6);c.beginPath();c.moveTo(t0[0],t0[1]);c.lineTo(t1[0],t1[1]);c.stroke();c.setLineDash([]);c.globalAlpha=1;
   c.strokeStyle=P.tx;c.lineWidth=1.6;c.beginPath();c.moveTo(h0[0],h0[1]);c.lineTo(h1[0],h1[1]);c.moveTo(h0[0]-5,h0[1]+9);c.lineTo(h0[0],h0[1]);c.lineTo(h0[0]+5,h0[1]+9);c.moveTo(h1[0]-5,h1[1]-9);c.lineTo(h1[0],h1[1]);c.lineTo(h1[0]+5,h1[1]-9);c.stroke();
   T('H = '+fm(H,0)+' m',h0[0]-8,(h0[1]+h1[1])/2,{a:'right',b:1,s:14});T('mực hồ trên → tâm tuabin',h0[0]-8,(h0[1]+h1[1])/2+15,{a:'right',s:10});
   const tc=S2(TCx,TZ-6);c.fillStyle='#e0434b';c.beginPath();c.arc(tc[0],tc[1],3.2,0,7);c.fill()}
@@ -899,8 +911,8 @@ function unitUI(){const run=S.mode!='idle',n=Math.max(1,nUn()),{p}=calc(),gen=S.
  document.querySelectorAll('[data-u]').forEach(b=>{const i=b.dataset.u;b.textContent='Tổ máy H'+i+': '+(S['u'+i]?'Chạy':'Dừng');b.classList.toggle('on',S['u'+i])})}
 document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{S['u'+b.dataset.u]=!S['u'+b.dataset.u];sync()});
 function setMode(m){if(S.conv&&m=='pump')m='gen';S.mode=m;document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m==m))}
-document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{setMode(b.dataset.m);if(DY.run){DY.run=false;dUpd()}});
-const QU=150,nUn=()=>(S.u1?1:0)+(S.u2?1:0),DY={h:21,run:false,sc:'6000',cs:'a',pl:{},hov:null,pp:'big',lo:700,hi:3500,only:false,bal:{},pw:6000,dt:'',wx:'clear',hd:0,tab:'gio'};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{setMode(b.dataset.m);if(DY.run){DY.run=false;DY.per=0;dUpd()}});
+const QU=150,nUn=()=>(S.u1?1:0)+(S.u2?1:0),DY={h:21,run:false,sc:'6000',cs:'a',pl:{},hov:null,pp:'big',lo:700,hi:3500,only:false,bal:{},per:0,plen:0,psel:0,ch:6,pdays:[],pstep:0,pst0:'',pwx0:'clear',rst:'',pw:6000,dt:'',wx:'clear',wxa:true,hd:0,tab:'gio'};
 function sync(){S.H0=+$('H').value;S.Qset=+$('Q').value;S.Q=Math.min(S.Qset,QU*nUn());S.ts=300*$('S').value;$('oH').textContent=S.H0+' m';$('oQ').textContent=S.Qset+' m³/s';$('oS').textContent='×'+S.ts;S.Vmax=+$('V').value*1e6;S.Qin=+$('QI').value;S.Qman=+$('QM').value;$('oV').textContent=$('V').value+' triệu m³';$('oQI').textContent=S.Qin+' m³/s';$('oQM').textContent=S.Qman+' m³/s';$('oVOL').textContent=$('VOL').value+' %'}
 ['H','Q','S','V','QI','QM','VOL'].forEach(i=>$(i).oninput=sync);$('L').oninput=()=>{S.f=$('L').value/100};sync();
 document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{S.wx=+b.dataset.w;document.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b));$('wxn').textContent=WN[S.wx]});$('wxn').textContent=WN[0];
@@ -909,7 +921,7 @@ $('theme').onclick=()=>theme(dark?'light':'dark');
 try{theme(localStorage.getItem('tdtn')||'dark')}catch(e){}
 $('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 document.addEventListener('fullscreenchange',()=>{$('fs').textContent=document.fullscreenElement?'Thoát toàn màn hình':'Toàn màn hình';setTimeout(fit,100)});
-const NM={moon:'Bấm để đổi ngày đêm',valve:'Van cầu',spill:'Cửa xả tràn và máng xả',turb:'Tuabin – cánh hướng – bơm',gen:'Máy phát – động cơ',trf:'Máy biến áp',line:'Đường dây và tháp điện',pen:'Ống áp lực và ống xả',dam:'Đập',plant:'Nhà máy',lakeU:'Hồ chứa trên',lakeL:'Hồ chứa dưới (tràn tự do)',river:'Sông hạ lưu',village:'Khu dân cư hạ lưu'};
+const NM={moon:'Bấm để đổi ngày đêm',valve:'Van cầu',spill:'Cửa xả tràn và máng xả',turb:'Tuabin – cánh hướng – bơm',gen:'Máy phát – động cơ',trf:'Máy biến áp',line:'Đường dây và tháp điện',surge:'Tháp điều áp',ski:'Mũi phóng và hố tiêu năng',pen:'Ống áp lực và ống xả',dam:'Đập',plant:'Nhà máy',lakeU:'Hồ chứa trên',lakeL:'Hồ chứa dưới (tràn tự do)',river:'Sông hạ lưu',village:'Khu dân cư hạ lưu'};
 const dseg=(px,py,a,b,c2,d)=>{const dx=c2-a,dy=d-b,l=dx*dx+dy*dy,u=Math.max(0,Math.min(1,((px-a)*dx+(py-b)*dy)/l));return Math.hypot(px-a-u*dx,py-b-u*dy)};
 function nearPoly(x,y,p,d){for(let i=0;i<p.length-1;i++){if(dseg(x,y,p[i][0],p[i][1],p[i+1][0],p[i+1][1])<d)return true}return false}
 function inP(x,y,p){let o=false;for(let i=0,j=p.length-1;i<p.length;j=i++){if((p[i][1]>y)!=(p[j][1]>y)&&x<(p[j][0]-p[i][0])*(y-p[i][1])/(p[j][1]-p[i][1])+p[i][0])o=!o}return o}
@@ -947,17 +959,19 @@ function hit2D(x,y){const yu=182-82*S.f,yl=400+50*(1-S.gl);
  if(x>900&&x<995&&y>200&&y<345)return'line';
  if(nearPoly2(x,y,HVp,7,820))return'line';
  if(x>590&&x<796&&y>256&&y<542)return'plant';
+ if(x>334&&x<372&&y>60&&y<274)return'surge';
  if(nearPoly2(x,y,PEN,13)||nearPoly2(x,y,TAIL,10))return'pen';
  if(x>230&&y>84&&y<236&&x<=246+(y-84)*44/152+4)return'dam';
- if((x>270&&x<390&&y>30&&y<100)||nearPoly2(x,y,CANp.map(q=>P3(q[0],q[1],.75)),11))return'spill';
+ if((x>270&&x<390&&y>30&&y<100)||nearPoly2(x,y,CANp.map(q=>P3(q[0],q[1],.75)),11)||nearPoly2(x,y,CAN2p.map(q=>P3(q[0],q[1],.75)),11))return'spill';
  if(x<230&&y>yu&&y<200)return'lakeU';
  if(x>845&&x<975&&y>yl-14&&y<566)return'lakeL';
+ if(x>322&&x<392&&y>200&&y<246)return'ski';
  if(x>1085&&x<1145&&y>440&&y<480)return'village';
  if(x>1010&&y>380&&y<496)return'river';
  return null}
 function hlDraw2D(yu,yl,yr){const id=S.sel||S.hov;if(!id)return;c.save();const sel=S.sel==id;c.strokeStyle=sel?'#4cd6ff':'rgba(255,255,255,.85)';c.lineWidth=2.5;c.shadowColor='#4cd6ff';c.shadowBlur=12;c.setLineDash(sel?[]:[5,4]);
  const R=(x,y,w,h)=>c.strokeRect(x,y,w,h),M={moon:()=>{c.beginPath();c.arc(1100,80,30,0,7);c.stroke()},
- spill:()=>{R(270,30,120,70);pathPts(CANp.map(q=>P3(q[0],q[1],.75)));c.lineWidth=14;c.globalAlpha=.4;c.stroke()},valve:()=>{c.beginPath();c.arc(620,474,13,0,7);c.moveTo(706,474);c.arc(693,474,13,0,7);c.stroke()},turb:()=>{c.beginPath();c.arc(656,474,26,0,7);c.moveTo(757,474);c.arc(731,474,26,0,7);c.stroke()},
+ surge:()=>{R(393,61,36,258)},ski:()=>{R(324,202,68,44)},spill:()=>{R(270,30,120,70);pathPts(CANp.map(q=>P3(q[0],q[1],.75)));c.lineWidth=14;c.globalAlpha=.4;c.stroke()},valve:()=>{c.beginPath();c.arc(620,474,13,0,7);c.moveTo(706,474);c.arc(693,474,13,0,7);c.stroke()},turb:()=>{c.beginPath();c.arc(656,474,26,0,7);c.moveTo(757,474);c.arc(731,474,26,0,7);c.stroke()},
  gen:()=>{R(636,334,40,50);R(711,334,40,50)},trf:()=>R(772,308,70,76),line:()=>{R(900,200,95,145);pathPts(HVp.slice(2));c.stroke()},
  pen:()=>{c.lineCap='round';c.lineWidth=26;c.globalAlpha=.4;pathPts(PEN);c.stroke();pathPts(TAIL);c.stroke()},
  dam:()=>{c.beginPath();c.moveTo(230,236);c.lineTo(230,84);c.lineTo(246,84);c.lineTo(290,236);c.closePath();c.stroke()},
@@ -968,6 +982,8 @@ function info(id){const{p,H,V}=calc(),nn=Math.max(1,nUn()),U=i=>{const on=S.mode
  lakeU:['Hồ chứa trên','Tích trữ nước ở độ cao lớn, tức là tích trữ thế năng để phát điện khi cần.',[['Mực nước',fm(S.f*100,1)+' %'],['Thể tích V',fm(V/1e6,2)+' / '+fm(S.Vmax/1e6,1)+' triệu m³'],['Khối lượng m = ρ·V',fm(rho*V/1e9,2)+' ×10⁹ kg'],['Cột nước hiệu dụng H',fm(H,0)+' m'],['Thế năng Wt = m·g·h',fm(E)+' MWh'],['Nước về hồ',fm(S.qin)+' m³/s'],['Ngưỡng tràn','95 % ('+(S.f>FS?'đang tràn':'chưa tràn')+')']],'Wt = m·g·h'],
  dam:['Đập bê tông trọng lực','Giữ nước hồ chứa bằng chính trọng lượng của thân đập.',(()=>{const h=(200-yu)*H/(yl-yu);return[['Độ sâu nước trước đập h',fm(h,0)+' m'],['Áp suất ở chân đập',fm(rho*g*h/1e6,2)+' MPa'],['Áp lực lên 1 m bề rộng (F = p_tb·S)',fm(.5*rho*g*h*h/1e6,1)+' MN'],['Mực nước / ngưỡng tràn',fm(S.f*100,1)+' % / 95 %'],['Tình trạng',S.f>=.99?'Nguy hiểm: sắp tràn đỉnh':'Bình thường']]})(),'p = ρ·g·h ; F = p_tb·S'],
  spill:['Cửa xả tràn và máng xả','Xả bớt nước khi mực hồ vượt ngưỡng an toàn để bảo vệ đập, nước chảy xuống sông hạ lưu.',[['Trạng thái',S.qs>1?'Đang xả':'Đóng'],['Độ mở cửa van cung',fm(S.go*100,0)+' %'],['Lưu lượng xả tràn',fm(S.qs)+' m³/s'],['Trong đó tự động',fm(S.qa)+' m³/s'],['Trong đó thủ công',fm(S.f>.05?S.Qman:0)+' m³/s'],['Độ cao nước trên ngưỡng h',fm(hh,2)+' m'],['Vận tốc nước v = √(2gh)',hh>.01?fm(Math.sqrt(2*g*hh),1)+' m/s':'–'],['Diện tích cửa S','120 m²'],['Công suất thủy lực bỏ phí',fm(rho*g*S.qs*H/1e6)+' MW']],'Q = S·v ; v = √(2gh)'],
+ ski:(()=>{const k=skiCalc();return['Mũi phóng và hố tiêu năng','Cuối dốc nước sau cửa van cung, mũi phóng hất dòng nước lên cao rồi ném ra xa, cho nước rơi vào hố tiêu năng chứ không xói vào chân công trình. Nước xoáy trong hố tiêu tán phần lớn động năng trước khi chảy ra sông. Các số dưới đây là ước tính theo công thức kinh nghiệm, hình vẽ không theo tỷ lệ.',[['Lưu lượng xả qua tràn',fm(S.qs)+' m³/s'],['Chênh cao hồ trên – hạ lưu',fm(k.Hd,0)+' m'],['Công suất dòng xả phải tiêu tán',fm(k.Pw,0)+' MW'],['Cột nước đoạn dốc cuối (giả thiết)',fm(k.hc,0)+' m'],['Vận tốc tại mũi phóng v = 0,85·√(2gh)',fm(k.v,1)+' m/s'],['Góc phóng',fm(SKI.ang,0)+'°'],['Tầm phóng xa L = v²·sin2θ/g',fm(k.Lt,0)+' m'],['Lưu lượng đơn vị q (bề rộng tràn 20 m)',fm(k.q,1)+' m²/s'],['Chiều sâu xói ước tính (Veronese)',fm(k.sc,1)+' m']],'P = ρ·g·Q·H là công suất dòng xả phải tiêu tán; L = v²·sin2θ/g là tầm phóng xa của tia nước']})(),
+ surge:['Tháp điều áp','Giếng nước hở nối vào đường dẫn ngay trước đoạn ống dốc. Khi tổ máy đóng hoặc mở nhanh, nước dồn lên hoặc hạ xuống trong tháp thay vì ép vào đường ống, nhờ đó giảm nước va và giúp tổ máy nhận tải nhanh hơn. Khi chạy ở tốc độ thời gian cao, dao động này được chiếu chậm lại để mắt kịp nhìn.',[['Mực nước trong tháp',(S.sz>=0?'+':'−')+fm(Math.abs(S.sz),2)+' m so với mực hồ'],['Trạng thái',Math.abs(S.sq-S.sqt)<2.5?'Đứng yên':(S.sq-S.sqt)>0?'Đang dâng':'Đang hạ'],['Lưu lượng trong hầm dẫn',fm(Math.abs(S.sq),1)+' m³/s '+(Math.abs(S.sq)<1?'':S.sq>0?'(xuống tuabin)':'(bơm lên hồ)')],['Lưu lượng qua tổ máy',fm(Math.abs(S.sqt),1)+' m³/s'],['Diện tích mặt thoáng tháp As',fm(SRG.As)+' m²'],['Tiết diện hầm dẫn At',fm(SRG.At)+' m²'],['Chiều dài hầm dẫn L',fm(SRG.L)+' m'],['Chu kỳ dao động T = 2π√(L·As/(g·At))',fm(srgT())+' s'],['Tổn thất cột nước trong hầm',fm(SRG.F*S.sq*S.sq,2)+' m']],'T = 2π·√(L·As/(g·At)) là chu kỳ dao động khối nước giữa hồ và tháp'],
  pen:['Ống áp lực','Dẫn nước từ hồ trên xuống tuabin, đổi thế năng thành áp suất và động năng.',[['Đường kính D','6 m'],['Tiết diện S = π·D²/4',fm(A,1)+' m²'],['Lưu lượng Q',fm(Q)+' m³/s'],['Vận tốc v = Q/S',fm(v,2)+' m/s'],['Chiều dài L ≈ H/sin37°',fm(H/.6,0)+' m'],['Thời gian đi hết ống',v>0?fm(H/.6/v/60,1)+' phút':'–'],['Áp suất đáy p = ρ·g·H',fm(rho*g*H/1e6,2)+' MPa']],'v = Q/S ; p = ρ·g·h'],
  valve:['Van cầu của hai tổ máy','Đóng mở dòng nước vào tuabin: mở khi tổ máy chạy, đóng khi dừng để cách ly và bảo vệ tổ máy.',[['Van H1',vs(S.vo1)],['Van H2',vs(S.vo2)],['Độ mở H1 / H2',fm(S.vo1*100,0)+' % / '+fm(S.vo2*100,0)+' %'],['Lưu lượng qua van H1 / H2',fm(u1.q,1)+' / '+fm(u2.q,1)+' m³/s'],['Vận tốc trong ống áp lực v = Q/S',run?fm(v,2)+' m/s':'0'],['Áp suất trước van p = ρ·g·h',fm(rho*g*H/1e6,2)+' MPa']],'Q = S·v ; p = ρ·g·h'],
  turb:['Tuabin – bơm thuận nghịch (H1, H2)','Khi phát điện, nước làm quay tuabin. Khi bơm, động cơ quay ngược để đẩy nước lên hồ trên.',[['Chế độ',md],['Tổ máy H1',fm(u1.q,1)+' m³/s, '+fm(u1.p,1)+' MW'],['Tổ máy H2',fm(u2.q,1)+' m³/s, '+fm(u2.p,1)+' MW'],['Tổng lưu lượng Q',fm(Q)+' m³/s'],['Cột nước H (mực hồ trên → tâm tuabin)',fm(H,0)+' m'],['Cánh hướng nước H1 / H2',fm(S.gv1*100,0)+' % / '+fm(S.gv2*100,0)+' %'],['Công suất dòng nước ρ·Q·g·h',fm(rho*g*Q*H/1e6,1)+' MW'],['Hiệu suất H',m=='pump'?'H_b = 90 %':'H_t = 92 %'],['Công suất điện',fm(p,1)+' MW'],['Tốc độ quay n = f/p',run?'6,25 vòng/s':'0'],['Vận tốc góc ω = 2π·n',run?'39,3 rad/s':'0'],['Số cánh','7']],'P = ρ·Q·g·h·H ; ω = 2π·n'],
@@ -1070,15 +1086,17 @@ function dPS(){if(DY.sc=='m'){const base=9.81*(S.Q||S.Qset)*calc().H/1000;return
 function dStack(h,mode,pg,k,man,raw){const q=dBase(h,k),T=dPlan(k).T,ren=q.sr+q.sf+q.wd,oth=q.hy+q.gs+q.ot,c0=Math.max(0,CMIN+ren+oth-q.L),bl=!man&&!raw&&!S.conv&&(mode=='gen'||mode=='pump')?dBal(k,pg):null,G=(!S.conv&&mode=='gen'?(man?pg[0]/1000:Math.min(pg[0]/1000,Math.max(0,q.L-T))):0)*(bl?bl.kg:1),B=(!S.conv&&mode=='pump'?(man?pg[1]/1000:Math.min(pg[1]/1000,Math.max(c0,T-q.L,0))):0)*(bl?bl.kb:1),co=Math.max(CMIN,q.L+B-G-ren-oth),cur=Math.max(0,co+ren+oth+G-(q.L+B)),f=ren>0?Math.max(0,1-cur/ren):0;
  return{L:q.L,B,G,cur,net:q.L+B-G,v:[co,q.gs,q.ot,q.wd*f,q.sr*f,q.sf*f,q.hy,G]}}
 /* ---------- ngày vận hành theo lịch, cân bằng nước, kinh tế trong ngày ---------- */
-const RWX={clear:{n:'Nắng ráo',pv:1,wd:.95,hy:1},cloud:{n:'Nhiều mây',pv:.62,wd:1.1,hy:1.05},rain:{n:'Ngày mưa',pv:.3,wd:1.2,hy:1.3}},
+const RWX={clear:{n:'Nắng ráo',pv:1,wd:.95,hy:1,ht:1},hot:{n:'Nắng nóng',pv:1.06,wd:.8,hy:.92,ht:1.18},cloud:{n:'Nhiều mây',pv:.62,wd:1.1,hy:1.03,ht:.93},shower:{n:'Mưa rào',pv:.45,wd:1.05,hy:1.18,ht:.86},rain:{n:'Mưa to',pv:.28,wd:1.2,hy:1.35,ht:.78},storm:{n:'Bão',pv:.12,wd:.4,hy:1.6,ht:.7}},
  MHT=[.35,.42,.62,.88,1,.96,.88,.82,.7,.55,.45,.35],WDN=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'],
  BANDN=['Thấp điểm','Bình thường','Cao điểm'],p2=v=>String(v).padStart(2,'0');
 let dsKey='',rvKey='';
 function dDate(){const d=new Date((DY.dt||'2026-11-24')+'T00:00:00');return isNaN(d.getTime())?new Date(2026,10,24):d}
 function dSig(){return DY.cs=='d'?'|'+DY.dt+'|'+DY.wx:''}
+function dHash(d,s){let x=Math.imul(d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()+(s|0)*7919,2654435761)>>>0;x^=x>>>15;x=Math.imul(x,2246822507)>>>0;x^=x>>>13;x=Math.imul(x,3266489909)>>>0;x^=x>>>16;return (x>>>0)/4294967296}
 function dMake(){const d=dDate(),m=d.getMonth(),dw=d.getDay(),we=dw==0||dw==6,yr=Math.min(2045,Math.max(2026,d.getFullYear())),gl=Math.pow(1.08,yr-2026),gr=Math.pow(1.12,yr-2026),w=RWX[DY.wx]||RWX.clear,
- ht=Math.max(0,Math.min(1,MHT[m]*(we?.55:1)*(DY.wx=='rain'?.8:DY.wx=='cloud'?.92:1))),A=SCN.a,B=SCN.b;
- SCN.d={L:A.L.map((v,i)=>(B.L[i]+(v-B.L[i])*ht)*(we?.94:1)*gl),W:A.W.map((v,i)=>(B.W[i]+(v-B.W[i])*ht)*w.wd*gr),k:(B.k+(A.k-B.k)*ht)*w.pv*gr,hy:w.hy,ht,we,m,yr,gl};
+ ht=Math.max(0,Math.min(1,MHT[m]*(we?.55:1)*(w.ht||1))),A=SCN.a,B=SCN.b;
+ const v1=1+(dHash(d,1)-.5)*.09,v2=1+(dHash(d,2)-.5)*.3;
+ SCN.d={L:A.L.map((v,i)=>(B.L[i]+(v-B.L[i])*ht)*(we?.94:1)*gl*v1),W:A.W.map((v,i)=>(B.W[i]+(v-B.W[i])*ht)*w.wd*gr*v2),k:(B.k+(A.k-B.k)*ht)*w.pv*gr,hy:w.hy,ht,we,m,yr,gl};
  DY.pl={};DY.bal={};rvKey='';dsKey=''}
 function dDName(){const d=dDate();return WDN[d.getDay()]+', '+p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()}
 function dDesc(){const s=SCN.d||{};return dDName()+' · '+(s.m>=8&&s.m<=11?'mùa mưa':'mùa khô')+' · '+(s.we?'cuối tuần':'ngày làm việc')+' · '+(RWX[DY.wx]||RWX.clear).n+' · hệ số nắng nóng '+fm(s.ht||0,2)+(s.yr>2026?' · phụ tải +'+fm((s.gl-1)*100,0)+'% so với 2026':'')}
@@ -1093,7 +1111,7 @@ const DPRICE={big:{n:'Dao động lớn',lo:700,hi:3500},mid:{n:'Dao động v�
 function dRev(k,pg,lo,hi){const PL=dPlan(k),o={rows:[],Eg:0,Eb:0,R:0,C:0,pS:0,pB:0};let cum=0;
  for(let i=0;i<96;i++){const s=dStack((i+.5)*.25,PL.pl[i],pg,k,false),p=lo+(hi-lo)*PL.pr[i],g=s.G*.25,b=s.B*.25,r=g*p/1000,c=b*p/1000;cum+=r-c;o.Eg+=g;o.Eb+=b;o.R+=r;o.C+=c;o.pS+=g*p;o.pB+=b*p;o.rows.push({i,m:b>1e-9?'pump':g>1e-9?'gen':'idle',p,g,b,r,c,cum,pn:PL.pr[i]})}
  o.net=o.R-o.C;o.avgS=o.Eg>0?o.pS/o.Eg:0;o.avgB=o.Eb>0?o.pB/o.Eb:0;return o}
-function dRevFor(k,pg,lo,hi){const sl=DY.lo,sh=DY.hi;DY.lo=lo;DY.hi=hi;try{return dRev(k,pg,lo,hi)}finally{DY.lo=sl;DY.hi=sh}}
+function dRevFor(k,pg,lo,hi){const sl=DY.lo,sh=DY.hi;DY.lo=lo;DY.hi=hi;try{return dRevX(k,pg,lo,hi)}finally{DY.lo=sl;DY.hi=sh}}
 /* nước: E(MWh) = 9,81·H·η·V/3,6e6 */
 function dHead(){return Math.max(20,DY.hd||Math.round(calc().H))}
 function dWat(R,H,pg){const a=3.6e6/(9.81*H),o={H,Vg:0,Vp:0,hg:0,hp:0,rows:[]};let c=0,mn=0,mx=0;
@@ -1112,16 +1130,20 @@ const fT1=v=>v.toLocaleString('vi-VN',Math.abs(v)<10?{minimumFractionDigits:2,ma
 function fitC(cv,hh){const dpr=Math.min(devicePixelRatio||1,2),w=cv.clientWidth||400;if(cv._w!==w||cv._d!==dpr||cv._h!==hh){cv.width=Math.round(w*dpr);cv.height=Math.round(hh*dpr);cv._w=w;cv._d=dpr;cv._h=hh}const x=cv.getContext('2d');x.setTransform(cv.width/w,0,0,cv.height/hh,0,0);x.clearRect(0,0,w,hh);return[x,w]}
 function rvUpd(){document.querySelectorAll('#dpp [data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p==DY.pp));
  document.querySelectorAll('#dwx [data-wx]').forEach(b=>b.classList.toggle('on',b.dataset.wx==DY.wx));
+ $('dwxa').classList.toggle('on',!!DY.wxa);
  document.querySelectorAll('#dtbs [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==DY.tab));
+ document.querySelectorAll('#dper [data-n]').forEach(b=>b.classList.toggle('on',+b.dataset.n==(DY.psel||0)));
  $('dpwt').textContent=fm(DY.sc=='cus'?DY.pw:DY.sc=='m'?Math.round(dPS()[0]):+DY.sc)+' MW';$('dpwb').textContent=fm(Math.round(dPS()[1]))+' MW';
  dsKey=''}
 /* ---------- bảng ---------- */
 function dTab(R,W,k,pg){const t=DY.tab,E=et*eb;
+ if(t=='ky')return dTabKy();
  if(t=='gio'){const H=dHrs(R,W);
   return '<div class="rvw"><table class="rvt"><tr><th>Giờ</th><th>Chế độ</th><th>Giá điện (đ/kWh)</th><th>Điện phát (MWh)</th><th>Điện bơm (MWh)</th><th>Tiền bán (tr.đ)</th><th>Tiền mua (tr.đ)</th><th>Lãi/lỗ giờ (tr.đ)</th><th>Lũy kế (tỷ)</th><th>Nước qua tua bin (1000 m³)</th><th>Nước bơm lên (1000 m³)</th></tr>'
    +H.map(s=>'<tr class="'+(s.hg>0?'r-g':s.hp>0?'r-b':'')+'"><td>'+p2(s.h)+':00</td><td>'+s.m+'</td><td>'+fm(s.p,0)+'</td><td>'+fm(s.g*1000,0)+'</td><td>'+fm(s.b*1000,0)+'</td><td>'+fm(s.r*1000,0)+'</td><td>'+fm(s.c*1000,0)+'</td><td class="'+cl(s.r-s.c)+'">'+sg0((s.r-s.c)*1000)+'</td><td class="'+cl(s.cum)+'">'+sg(s.cum)+'</td><td>'+fm(s.vg/1000,0)+'</td><td>'+fm(s.vp/1000,0)+'</td></tr>').join('')
    +'<tr class="sum"><td>Cả ngày</td><td>'+fm(W.hg,2)+' h phát, '+fm(W.hp,2)+' h bơm</td><td>'+fm(R.Eg>0?R.avgS:0,0)+' / '+fm(R.avgB,0)+'</td><td>'+fm(R.Eg*1000,0)+'</td><td>'+fm(R.Eb*1000,0)+'</td><td>'+fm(R.R*1000,0)+'</td><td>'+fm(R.C*1000,0)+'</td><td class="'+cl(R.net)+'">'+sg0(R.net*1000)+'</td><td class="'+cl(R.net)+'">'+sg(R.net)+'</td><td>'+fm(W.Vg/1000,0)+'</td><td>'+fm(W.Vp/1000,0)+'</td></tr></table></div>'
    +'<p class="note">Cột “Giá điện” là giá bình quân của 4 khung 15 phút trong giờ đó. Giờ bơm là giờ mua điện (tiền mua), giờ phát là giờ bán điện (tiền bán). Dòng cuối ghi giá bán bình quân / giá mua bình quân.</p>'}
+ if(t=='bien'&&S.conv)return dCmpC(k,pg,W);
  if(t=='bien'){const B=dBands(R),be=R.avgB/E,gross=R.avgS-be,mar=R.R>0?R.net/R.R*100:0,q=R.avgB>0?R.avgS/R.avgB:0,
   rw=(a,b,c)=>'<tr><td>'+a+'</td><td>'+b+'</td><td class="l">'+(c||'')+'</td></tr>';
   return '<h4>Biên độ lợi nhuận của ngày</h4><div class="rvw"><table class="rvt rv2"><tr><th>Chỉ tiêu</th><th>Giá trị</th><th class="l">Cách tính</th></tr>'
@@ -1153,21 +1175,29 @@ function dTab(R,W,k,pg){const t=DY.tab,E=et*eb;
    +'<tr><td>Tương đương thời gian phát đủ công suất</td><td>'+fm(W.full,2)+' giờ</td><td class="l">Dung tích ÷ lưu lượng ở công suất định mức</td></tr>'
    +'<tr><td>1 triệu m³ nước ở cột nước này phát ra</td><td>'+fm(W.ePerM,0)+' MWh</td><td class="l">E = ρ·g·V·H·η<sub>t</sub></td></tr>'
    +'<tr class="sum"><td>Điện phát ra cả ngày</td><td>'+fm(R.Eg*1000,0)+' MWh</td><td class="l">Nước xả × '+fm(W.ePerM,0)+' MWh mỗi triệu m³</td></tr>'
-   +'</table></div><p class="note">Bơm và phát dùng chung một khối nước chạy vòng giữa hồ trên và hồ dưới, nên tổng nước bơm lên bằng tổng nước xả xuống. Điện phát ra ít hơn điện bơm vào vì tổn thất máy (η<sub>t</sub>·η<sub>b</sub> = '+fm(E,3)+'), không phải vì mất nước.</p>'}
+   +'</table></div><p class="note">'+(S.conv?'Thủy điện thường chỉ xả nước một chiều từ hồ xuống hạ lưu, không bơm ngược lại, nên lượng nước dùng trong ngày phải do mưa và dòng chảy về hồ bù lại. ':'')+'Bơm và phát dùng chung một khối nước chạy vòng giữa hồ trên và hồ dưới, nên tổng nước bơm lên bằng tổng nước xả xuống. Điện phát ra ít hơn điện bơm vào vì tổn thất máy (η<sub>t</sub>·η<sub>b</sub> = '+fm(E,3)+'), không phải vì mất nước.</p>'}
  const rows=Object.entries(DPRICE).map(([id,p])=>{const r=dRevFor(k,pg,p.lo,p.hi),a=r.Eg>0||r.Eb>0;return'<tr class="'+(DY.pp==id?'on':'')+'"><td>'+p.n+'</td><td>'+fm(p.lo)+' – '+fm(p.hi)+'</td><td>'+fm(p.hi/p.lo,2)+'</td><td>'+fm(r.Eg*1000)+'</td><td>'+fm(r.Eb*1000)+'</td><td>'+fT1(r.R)+'</td><td>'+fT1(r.C)+'</td><td>'+fm(a?r.avgS-r.avgB/E:0,0)+'</td><td class="'+(a?cl(r.net):'')+'">'+(a?sg(r.net):'0')+'</td></tr>'}).join('');
  return '<div class="rvw"><table class="rvt"><tr><th>Ngày giá</th><th>Giá thấp – cao (đ/kWh)</th><th>Cao ÷ thấp</th><th>Điện phát (MWh)</th><th>Điện bơm (MWh)</th><th>Tiền bán (tỷ)</th><th>Tiền mua (tỷ)</th><th>Lãi gộp (đ/kWh)</th><th>Chênh lệch (tỷ)</th></tr>'+rows+'</table></div>'
   +'<p class="note">Ba ngày giá được tính trên cùng loại ngày, cùng quy mô công suất và cùng cách chạy, chỉ khác biên độ giá. Chênh lệch giá cao điểm và thấp điểm phải lớn hơn '+fm(1/E,2)+' lần thì tiền điện năng mới đủ bù tổn thất chu trình.</p>'}
 /* ---------- vẽ ---------- */
-function drawRev(pg,PL,k){const box=$('drv');box.style.display=S.conv?'none':'';if(S.conv)return;
- const R=dRev(k,pg,DY.lo,DY.hi),W=dWat(R,dHead(),pg),set=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t},E=et*eb;
- set('rv1',fm(R.Eg*1000,0));set('rv2',fm(R.Eb*1000,0));set('rv3',fT1(R.R));set('rv4',fT1(R.C));set('rv5',R.Eg>0||R.Eb>0?sg(R.net):'0');
- const pos=R.net>=0,rv5=$('rv5');rv5.className=R.Eg>0||R.Eb>0?(pos?'rv-p':'rv-n'):'';set('rv5u',R.Eg>0||R.Eb>0?(pos?'tỷ đồng, có lãi':'tỷ đồng, bị lỗ'):'tỷ đồng');
- set('rv6',fm(W.Vg/1e6,2));set('rv6u','triệu m³ · '+fm(W.hg,2)+' h phát');set('rv7',fm(W.Vp/1e6,2));set('rv7u','triệu m³ · '+fm(W.hp,2)+' h bơm');
+function drawRev(pg,PL,k){const box=$('drv');box.style.display='';const CV=S.conv;
+ const R=dRevX(k,pg,DY.lo,DY.hi),W=dWat(R,dHead(),pg),set=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t},E=et*eb;
+ const pos=R.net>=0;$('dchw').style.display=CV?'':'none';$('donly').parentElement.style.display=CV?'none':'';
+ const lb=(id,t,u)=>{const e=$(id);if(e.previousElementSibling.textContent!==t)e.previousElementSibling.textContent=t;if(u!=null&&e.nextElementSibling&&e.nextElementSibling.textContent!==u)e.nextElementSibling.textContent=u};
+ set('rv1',fm(R.Eg*1000,0));set('rv3',fT1(R.R));
+ if(CV){lb('rv1','Điện phát lên lưới','MWh');lb('rv2','Số giờ phát trong ngày','giờ');set('rv2',fm(W.hg,2));lb('rv3','Tiền bán điện','tỷ đồng');lb('rv4','Giá bán bình quân','đ/kWh');set('rv4',fm(R.avgS,0));lb('rv5','Doanh thu trong ngày');set('rv5',fT1(R.R));$('rv5').className='rv-p';set('rv5u','tỷ đồng, không tốn tiền mua');
+  lb('rv6','Nước xả qua tua bin');set('rv6',fm(W.Vg/1e6,2));set('rv6u','triệu m³ · '+fm(W.hg,2)+' h phát');lb('rv7','Lưu lượng nước về hồ cần có');set('rv7',fm(dQtn(pg,W.H),0));set('rv7u','m³/s · để phát '+fm(DY.ch||6,1)+' h mỗi ngày')}
+ else{lb('rv1','Điện phát lên lưới','MWh');lb('rv2','Điện tiêu thụ để bơm','MWh');set('rv2',fm(R.Eb*1000,0));lb('rv3','Tiền bán điện','tỷ đồng');lb('rv4','Tiền mua điện bơm','tỷ đồng');set('rv4',fT1(R.C));lb('rv5','Chênh lệch trong ngày');set('rv5',R.Eg>0||R.Eb>0?sg(R.net):'0');
+  $('rv5').className=R.Eg>0||R.Eb>0?(pos?'rv-p':'rv-n'):'';set('rv5u',R.Eg>0||R.Eb>0?(pos?'tỷ đồng, có lãi':'tỷ đồng, bị lỗ'):'tỷ đồng');
+  lb('rv6','Nước xả qua tua bin');set('rv6',fm(W.Vg/1e6,2));set('rv6u','triệu m³ · '+fm(W.hg,2)+' h phát');lb('rv7','Nước bơm lên hồ trên');set('rv7',fm(W.Vp/1e6,2));set('rv7u','triệu m³ · '+fm(W.hp,2)+' h bơm')}
  if(DY.cs=='d')set('dds',dDesc());
- let v;if(R.Eg<=0&&R.Eb<=0)v=DY.only?'Với giá này, giá phát nhân 0,828 không vượt giá bơm ở cặp giờ tốt nhất, nên nhà máy không bơm và không phát: chênh lệch giá không bù được tổn thất chu trình.':'Lịch hôm nay không có bơm và phát.';
+ set('dprg',DY.per>0?'Đang chạy ngày '+(DY.plen-DY.per+1)+'/'+DY.plen+' · '+dDName()+' · '+RWX[DY.wx].n:'');
+ let v;if(CV){const B=dRevP(k,pg,DY.lo,DY.hi);
+  v='Thủy điện thường dùng nước trời nên không tốn tiền mua điện: cả '+fm(R.Eg*1000,0)+' MWh bán ra đều thành doanh thu '+fT1(R.R)+' tỷ đồng, giá bán bình quân '+fm(R.avgS,0)+' đ/kWh vì dồn vào giờ cao điểm. Bù lại sản lượng bị nước về hồ khống chế, cần khoảng '+fm(dQtn(pg,W.H),0)+' m³/s nước về mới phát được '+fm(DY.ch||6,1)+' giờ mỗi ngày. Cùng công suất này, nhà máy tích năng phát '+fm(B.Eg*1000,0)+' MWh và còn lại '+sg(B.net)+' tỷ sau khi trừ tiền mua điện bơm.';set('rvv',v)}
+ else if(R.Eg<=0&&R.Eb<=0)v=DY.only?'Với giá này, giá phát nhân 0,828 không vượt giá bơm ở cặp giờ tốt nhất, nên nhà máy không bơm và không phát: chênh lệch giá không bù được tổn thất chu trình.':'Lịch hôm nay không có bơm và phát.';
  else{const q=R.avgS/R.avgB;v='Giá bơm bình quân '+fm(R.avgB,0)+' đ/kWh, mỗi kWh phát ra tốn khoảng '+fm(R.avgB/E,0)+' đ tiền điện bơm (giá bơm ÷ '+fm(E,3)+'). Giá bán bình quân '+fm(R.avgS,0)+' đ/kWh, gấp '+fm(q,2)+' lần giá bơm; cần hơn '+fm(1/E,2)+' lần để bù tổn thất chu trình. '+(pos?'Chênh lệch giá bù được tổn thất nên tiền điện năng có lãi.':'Chênh lệch giá chưa bù được tổn thất nên tiền điện năng bị lỗ; thực tế phải nhờ thêm giá công suất.')}
- set('rvv',v);
- const key=[DY.tab,DY.cs,dSig(),DY.only,pg[0].toFixed(1),pg[1].toFixed(1),DY.pp,DY.lo,DY.hi,W.H].join();
+ if(!CV)set('rvv',v);
+ const key=[CV,DY.ch,DY.tab,DY.cs,dSig(),DY.only,(DY.pdays||[]).length,DY.per,pg[0].toFixed(1),pg[1].toFixed(1),DY.pp,DY.lo,DY.hi,W.H].join();
  if(key!==dsKey){dsKey=key;$('dtb').innerHTML=dTab(R,W,k,pg)}
  // đồ thị giá và dòng tiền
  const tx=getComputedStyle(document.body).color||'#ddd',FN='"Be Vietnam Pro","Segoe UI",sans-serif',l=46,r=10,t=26,b=22,cx=DY.h;
@@ -1191,10 +1221,10 @@ function dlCsv(rows,name){const t='﻿'+rows.map(r=>r.map(x=>{x=String(x==null?'
 function dlFile(bl,name){const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 /* ---------- báo cáo chi tiết ---------- */
 function dRep(){const t0=document.documentElement.dataset.theme;try{if(t0!='light'){document.documentElement.dataset.theme='light';drawDay()}return dRepHtml()}finally{if(t0!='light'){document.documentElement.dataset.theme=t0;drawDay()}}}
-function dRepHtml(){const k=DY.cs,pg=dPS(),R=dRev(k,pg,DY.lo,DY.hi),W=dWat(R,dHead(),pg),H=dHrs(R,W),B=dBands(R),E=et*eb,
+function dRepHtml(){const k=DY.cs,pg=dPS(),R=dRevX(k,pg,DY.lo,DY.hi),W=dWat(R,dHead(),pg),H=dHrs(R,W),B=dBands(R),E=et*eb,
  be=R.avgB/E,gross=R.avgS-be,mar=R.R>0?R.net/R.R*100:0,q=R.avgB>0?R.avgS/R.avgB:0,full=W.full,
  img=id=>{try{return $(id).toDataURL('image/png')}catch(e){return''}},
- nowD=new Date(),now=p2(nowD.getDate())+'/'+p2(nowD.getMonth()+1)+'/'+nowD.getFullYear()+' '+p2(nowD.getHours())+':'+p2(nowD.getMinutes()),
+ PER=dRepPer(),n7=PER?8:7,n8=PER?9:8,nowD=new Date(),now=p2(nowD.getDate())+'/'+p2(nowD.getMonth()+1)+'/'+nowD.getFullYear()+' '+p2(nowD.getHours())+':'+p2(nowD.getMinutes()),
  esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),
  tr=(a,b,c)=>'<tr><td>'+a+'</td><td class="n">'+b+'</td><td class="s">'+(c||'')+'</td></tr>',
  cmp=Object.entries(DPRICE).map(([id,p])=>{const r=dRevFor(k,pg,p.lo,p.hi),a=r.Eg>0||r.Eb>0;return'<tr'+(DY.pp==id?' class="on"':'')+'><td>'+p.n+'</td><td class="n">'+fm(p.lo)+' – '+fm(p.hi)+'</td><td class="n">'+fm(p.hi/p.lo,2)+'</td><td class="n">'+fm(r.Eg*1000)+'</td><td class="n">'+fm(r.Eb*1000)+'</td><td class="n">'+fT1(r.R)+'</td><td class="n">'+fT1(r.C)+'</td><td class="n '+(a?cl(r.net):'')+'">'+(a?sg(r.net):'0')+'</td></tr>'}).join('');
@@ -1248,33 +1278,352 @@ function dRepHtml(){const k=DY.cs,pg=dPS(),R=dRev(k,pg,DY.lo,DY.hi),W=dWat(R,dHe
  +H.map(s=>'<tr><td>'+p2(s.h)+':00</td><td>'+s.m+'</td><td class="n">'+fm(s.p,0)+'</td><td class="n">'+fm(s.g*1000,0)+'</td><td class="n">'+fm(s.b*1000,0)+'</td><td class="n">'+fm(s.r*1000,0)+'</td><td class="n">'+fm(s.c*1000,0)+'</td><td class="n '+cl(s.r-s.c)+'">'+sg0((s.r-s.c)*1000)+'</td><td class="n '+cl(s.cum)+'">'+sg(s.cum)+'</td><td class="n">'+fm(s.vg/1000,0)+'</td><td class="n">'+fm(s.vp/1000,0)+'</td></tr>').join('')
  +'<tr class="sum"><td>Cả ngày</td><td>'+fm(W.hg,2)+' h phát, '+fm(W.hp,2)+' h bơm</td><td class="n">'+fm(R.avgS,0)+' / '+fm(R.avgB,0)+'</td><td class="n">'+fm(R.Eg*1000,0)+'</td><td class="n">'+fm(R.Eb*1000,0)+'</td><td class="n">'+fm(R.R*1000,0)+'</td><td class="n">'+fm(R.C*1000,0)+'</td><td class="n '+cl(R.net)+'">'+sg0(R.net*1000)+'</td><td class="n '+cl(R.net)+'">'+sg(R.net)+'</td><td class="n">'+fm(W.Vg/1000,0)+'</td><td class="n">'+fm(W.Vp/1000,0)+'</td></tr></table>'
  +'<h2>6. So sánh ba ngày giá</h2><table><tr><th>Ngày giá</th><th class="n">Giá thấp – cao (đ/kWh)</th><th class="n">Cao ÷ thấp</th><th class="n">Điện phát (MWh)</th><th class="n">Điện bơm (MWh)</th><th class="n">Tiền bán (tỷ)</th><th class="n">Tiền mua (tỷ)</th><th class="n">Chênh lệch (tỷ)</th></tr>'+cmp+'</table>'
- +'<h2>7. Biểu đồ</h2><h3>Phân bố nguồn điện trong ngày của hệ thống</h3><img src="'+img('dc')+'" alt="Biểu đồ phân bố nguồn điện trong ngày">'
+ +PER+'<h2>'+n7+'. Biểu đồ</h2><h3>Phân bố nguồn điện trong ngày của hệ thống</h3><img src="'+img('dc')+'" alt="Biểu đồ phân bố nguồn điện trong ngày">'
  +'<div class="two"><div><h3>Giá điện theo giờ</h3><img src="'+img('dpc')+'" alt="Giá điện theo giờ"></div><div><h3>Dòng tiền lũy kế</h3><img src="'+img('drc')+'" alt="Dòng tiền lũy kế trong ngày"></div></div>'
- +'<h2>8. Giới hạn của báo cáo</h2><p class="note">Giá điện trong báo cáo là giá giả định minh họa để so sánh các ngày, không phải biểu giá điện thật. Theo Thông tư 58/2025/TT-BCT, giá dịch vụ phát điện của nhà máy thủy điện tích năng gồm giá công suất và giá điện năng; báo cáo này chỉ tính phần tiền điện năng, chưa tính giá công suất, dịch vụ phụ trợ hệ thống, chi phí vốn, chi phí vận hành bảo dưỡng và tổn thất truyền tải. Lịch bơm và phát do mô hình tự lập theo đường phụ tải; nhà máy thật chạy theo lệnh điều độ của hệ thống, không tự chọn giờ chỉ vì chênh lệch giá. Phụ tải, điện mặt trời, điện gió và thời tiết trong ngày là số liệu mô phỏng của mô hình, không phải số đo thật. Không dùng các con số này để lập phương án tài chính.</p>'
+ +'<h2>'+n8+'. Giới hạn của báo cáo</h2><p class="note">Giá điện trong báo cáo là giá giả định minh họa để so sánh các ngày, không phải biểu giá điện thật. Theo Thông tư 58/2025/TT-BCT, giá dịch vụ phát điện của nhà máy thủy điện tích năng gồm giá công suất và giá điện năng; báo cáo này chỉ tính phần tiền điện năng, chưa tính giá công suất, dịch vụ phụ trợ hệ thống, chi phí vốn, chi phí vận hành bảo dưỡng và tổn thất truyền tải. Lịch bơm và phát do mô hình tự lập theo đường phụ tải; nhà máy thật chạy theo lệnh điều độ của hệ thống, không tự chọn giờ chỉ vì chênh lệch giá. Phụ tải, điện mặt trời, điện gió và thời tiết trong ngày là số liệu mô phỏng của mô hình, không phải số đo thật. Không dùng các con số này để lập phương án tài chính.</p>'
  +'<p class="note">Nguồn số liệu: mô hình HydroTwin. Người lập báo cáo tự chịu trách nhiệm kiểm tra lại giả thiết trước khi sử dụng.</p>'
  +'</div></body></html>'}
+/* ---------- chạy liên tục 1 ngày / 1 tuần / 1 tháng ---------- */
+const PERN={1:'1 ngày',7:'1 tuần',30:'1 tháng'};
+const PERL={0:'theo lịch ngày',1:'theo ngày (24 giờ)',7:'theo tuần (7 ngày)',30:'theo tháng (30 ngày)'};
+function dPlayTxt(){if(DY.per>0)return '❚❚ Dừng · đang chạy ngày '+(DY.plen-DY.per+1)+'/'+DY.plen;
+ if(DY.run)return '❚❚ Dừng chạy theo lịch';
+ return '▶ Chạy '+(PERL[DY.psel||0]||PERL[0])}
+function dLoc2(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function dShort(s){const d=new Date(s+'T00:00:00');return p2(d.getDate())+'/'+p2(d.getMonth()+1)}
+function dWxW(m){const mua=m>=8&&m<=11,h=Math.pow(MHT[m],3),
+ W=mua?{clear:.20,hot:.30*h,cloud:.26,shower:.25,rain:.22,storm:.02}:{clear:.46,hot:.42*h,cloud:.26,shower:.11,rain:.035,storm:.002};
+ if(m>=8&&m<=10)W.storm+=.05;
+ let s=0;for(const k in W){W[k]=Math.max(0,W[k]);s+=W[k]}for(const k in W)W[k]/=s;return W}
+function dAutoWx(d){const W=dWxW(d.getMonth()),x=dHash(d,0);let a=0;
+ for(const k in W){a+=W[k];if(x<a)return k}return 'clear'}
+function dDayRes(){const pg=dPS(),R=dRevX('d',pg,DY.lo,DY.hi),W=dWat(R,dHead(),pg),s=SCN.d||{},ps=R.rows.map(q=>q.p);
+ return{dt:DY.dt,wx:DY.wx,we:!!s.we,Eg:R.Eg,Eb:R.Eb,R:R.R,C:R.C,net:R.net,avgS:R.avgS,avgB:R.avgB,hg:W.hg,hp:W.hp,Vg:W.Vg,pmin:Math.min(...ps),pmax:Math.max(...ps)}}
+function dStep(dt){if(!DY.per)return(DY.h+dt*S.ts/3600)%24;const h=DY.h+DY.pstep;if(h<24)return h;dPerNext();return 0}
+function dPerNext(){DY.pdays.push(dDayRes());DY.per--;
+ if(DY.per<=0){DY.run=false;DY.per=0;DY.dt=DY.pst0;DY.wx=DY.pwx0;dMake();DY.tab='ky';rvUpd();dUpd();return}
+ const n=new Date(dDate().getTime()+864e5);DY.dt=dLoc2(n);DY.wx=dAutoWx(n);dMake()}
+/* đưa nhà máy về điều kiện chuẩn trước khi chạy mô phỏng theo lịch */
+function dPerReset(){const o={wx:S.wx,QM:+($('QM')||{value:0}).value,QI:+($('QI')||{value:0}).value,f:S.f,u:(S.u1?1:0)+(S.u2?1:0)};
+ const w0=document.querySelector('[data-w="0"]');if(w0)w0.click();
+ ['QM','QI'].forEach(id=>{const e=$(id);if(e){e.value=0;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}});
+ const L=$('L');if(L)L.value=50;S.f=.5;S.u1=true;S.u2=true;S.go=0;S.qs=0;S.q2=0;S.rl=0;S.mud=0;
+ setMode('idle');try{sync()}catch(e){}try{unitUI()}catch(e){}
+ const ch=[];if(o.wx)ch.push('thời tiết về bình thường');if(o.QM>0)ch.push('đóng cửa xả tràn thủ công');
+ if(o.QI>0)ch.push('ngừng nước về hồ');if(Math.abs(o.f-.5)>.02)ch.push('mực hồ trên về 50%');if(o.u<2)ch.push('chạy lại cả hai tổ máy');
+ DY.rst=ch.length?'Đã đặt lại nhà máy trước khi chạy: '+ch.join(', ')+'.':'';
+ dUpd()}
+function dPerStart(n){if(DY.per){dPerStop();return}
+ dPerReset();DY.cs='d';if(!DY.dt)DY.dt=dLoc2(new Date());
+ DY.pst0=DY.dt;DY.pwx0=DY.wx;DY.plen=n;DY.per=n;DY.pdays=[];DY.h=0;DY.pstep=24*n/(n==1?170:n<=7?330:430);
+ DY.wx=dAutoWx(dDate());dMake();DY.tab='ky';DY.run=true;rvUpd();dUpd()}
+function dPerStop(){if(!DY.per)return;DY.per=0;DY.run=false;DY.dt=DY.pst0||DY.dt;DY.wx=DY.pwx0||DY.wx;dMake();rvUpd();dUpd()}
+function dAgg(L){const o={n:L.length,Eg:0,Eb:0,R:0,C:0,net:0,hg:0,hp:0,Vg:0,pS:0,pB:0,win:0};
+ L.forEach(d=>{o.Eg+=d.Eg;o.Eb+=d.Eb;o.R+=d.R;o.C+=d.C;o.net+=d.net;o.hg+=d.hg;o.hp+=d.hp;o.Vg+=d.Vg;o.pS+=d.avgS*d.Eg;o.pB+=d.avgB*d.Eb;if(d.net>0)o.win++});
+ o.avgS=o.Eg>0?o.pS/o.Eg:0;o.avgB=o.Eb>0?o.pB/o.Eb:0;o.mar=o.R>0?o.net/o.R*100:0;return o}
+function dPerRow(d){const wd=WDN[new Date(d.dt+'T00:00:00').getDay()];
+ return'<tr class="'+(d.we?'we':'')+'"><td>'+dShort(d.dt)+'</td><td>'+wd+'</td><td>'+RWX[d.wx].n+'</td><td>'+fm(d.Eg,2)+'</td><td>'+fm(d.Eb,2)+'</td><td>'+fm(d.hg,2)+'</td><td>'+fm(d.avgB,0)+'</td><td>'+fm(d.avgS,0)+'</td><td>'+fT1(d.R)+'</td><td>'+fT1(d.C)+'</td><td class="'+cl(d.net)+'">'+sg(d.net)+'</td><td class="'+cl(d.net)+'">'+fm(d.R>0?d.net/d.R*100:0,1)+'%</td></tr>'}
+function dPerSum(name,a){return'<tr class="sum"><td colspan="3">'+name+'</td><td>'+fm(a.Eg,2)+'</td><td>'+fm(a.Eb,2)+'</td><td>'+fm(a.hg,2)+'</td><td>'+fm(a.avgB,0)+'</td><td>'+fm(a.avgS,0)+'</td><td>'+fT1(a.R)+'</td><td>'+fT1(a.C)+'</td><td class="'+cl(a.net)+'">'+sg(a.net)+'</td><td class="'+cl(a.net)+'">'+fm(a.mar,1)+'%</td></tr>'}
+const PERH='<tr><th>Ngày</th><th>Thứ</th><th>Thời tiết</th><th>Điện phát (GWh)</th><th>Điện bơm (GWh)</th><th>Giờ phát</th><th>Giá mua BQ (đ/kWh)</th><th>Giá bán BQ (đ/kWh)</th><th>Tiền bán (tỷ)</th><th>Tiền mua (tỷ)</th><th>Chênh lệch (tỷ)</th><th>Biên LN</th></tr>';
+function dWeeks(L){const W=[];for(let i=0;i<L.length;i+=7){const c=L.slice(i,i+7);W.push({n:i/7+1,from:dShort(c[0].dt),to:dShort(c[c.length-1].dt),a:dAgg(c)})}return W}
+function dTabKy(){const L=DY.pdays||[];
+ if(!L.length)return'<p class="note">Chưa có dữ liệu kỳ. Chọn khung <b>1D</b>, <b>1W</b> hoặc <b>1M</b> rồi bấm nút <b>Chạy</b> ở hàng điều khiển phía trên: mô hình chỉ chạy trong đúng khung thời gian đã chọn rồi tự dừng và lập bảng tổng hợp giá điện, sản lượng và lợi nhuận từng ngày tại đây.</p>';
+ const a=dAgg(L),run=DY.per>0,best=L.reduce((x,y)=>y.net>x.net?y:x),worst=L.reduce((x,y)=>y.net<x.net?y:x),
+  wk=L.length>=14?'<h4>Tổng hợp theo tuần</h4><div class="rvw"><table class="rvt">'+PERH.replace('<th>Ngày</th><th>Thứ</th><th>Thời tiết</th>','<th colspan="3">Tuần</th>')+dWeeks(L).map(w=>dPerSum('Tuần '+w.n+' ('+w.from+' – '+w.to+')',w.a)).join('')+'</table></div>':'';
+ return'<div class="rvs rvs4"><div><span>Số ngày đã chạy</span><b>'+L.length+(DY.plen&&DY.plen!=L.length?' / '+DY.plen:'')+'</b><small>'+(run?'đang chạy…':'đã xong, '+(PERN[DY.plen]||L.length+' ngày'))+'</small></div>'
+  +'<div class="gn"><span>Tổng điện phát</span><b>'+fm(a.Eg,1)+'</b><small>GWh · bơm '+fm(a.Eb,1)+' GWh</small></div>'
+  +'<div><span>Tổng tiền bán</span><b>'+fT1(a.R)+'</b><small>tỷ đồng · mua '+fT1(a.C)+' tỷ</small></div>'
+  +'<div class="nt"><span>Chênh lệch cả kỳ</span><b class="'+cl(a.net)+'">'+sg(a.net)+'</b><small>tỷ đồng · biên '+fm(a.mar,1)+'%</small></div>'
+  +'<div><span>Bình quân mỗi ngày</span><b class="'+cl(a.net)+'">'+sg(a.net/a.n)+'</b><small>tỷ đồng · '+a.win+'/'+a.n+' ngày có lãi</small></div></div>'
+  +'<p class="note">Thời tiết trong kỳ do mô hình tự gieo theo mùa: '+Object.keys(RWX).filter(k=>L.some(d=>d.wx==k)).map(k=>L.filter(d=>d.wx==k).length+' ngày '+RWX[k].n.toLowerCase()).join(' · ')+'.</p>'
+  +(DY.rst?'<p class="note" style="color:var(--ok)">'+DY.rst+' Nhờ vậy các ngày trong kỳ chạy trên cùng một điều kiện, kết quả so sánh được với nhau.</p>':'')
+  +'<p class="note">Nếu cả năm đều như kỳ này thì tiền điện năng chênh lệch khoảng '+sg(a.net/a.n*365)+' tỷ đồng một năm. Đây chỉ là phép nhân đơn giản để dễ hình dung, không phải dự báo: giá điện và phụ tải thay đổi theo mùa và theo năm.</p>'
+  +wk+'<h4>Chi tiết từng ngày</h4><div class="rvw"><table class="rvt">'+PERH+L.map(dPerRow).join('')+dPerSum('Cả kỳ ('+L.length+' ngày)',a)+'</table></div>'
+  +'<p class="note">Ngày lãi cao nhất: '+dShort(best.dt)+' ('+RWX[best.wx].n.toLowerCase()+') '+sg(best.net)+' tỷ. Ngày thấp nhất: '+dShort(worst.dt)+' ('+RWX[worst.wx].n.toLowerCase()+') '+sg(worst.net)+' tỷ. Dòng nền đậm là thứ bảy và chủ nhật. Thời tiết từng ngày do mô hình gieo theo mùa (mùa mưa nhiều ngày mưa hơn) và lặp lại giống nhau mỗi lần chạy cùng ngày bắt đầu. Biên độ giá thấp điểm – cao điểm giữ nguyên theo ngày giá đang chọn; chỉ hình dạng phụ tải và thời tiết thay đổi theo ngày.</p>'
+  +'<div class="row" style="display:flex;gap:8px;margin:8px 0;flex-wrap:wrap"><button class="btn" id="dkcsv">Xuất bảng kỳ (CSV)</button></div>'}
+function dPerCsv(){const L=DY.pdays||[];if(!L.length)return;const a=dAgg(L);
+ dlCsv([['ky',(PERN[DY.plen]||L.length+' ngày')],['ngay_bat_dau',L[0].dt],['ngay_ket_thuc',L[L.length-1].dt],['quy_mo_cong_suat',dSName()],['ngay_gia',dPName()],['gia_thap_diem',DY.lo],['gia_cao_diem',DY.hi],['chi_chay_khi_co_loi',DY.only?1:0],[],
+  ['ngay','thu','thoi_tiet','dien_phat_GWh','dien_bom_GWh','gio_phat','gio_bom','gia_mua_BQ_dong_kWh','gia_ban_BQ_dong_kWh','tien_ban_ty','tien_mua_ty','chenh_lech_ty','bien_loi_nhuan_pc','nuoc_xa_trieu_m3']]
+  .concat(L.map(d=>[d.dt,WDN[new Date(d.dt+'T00:00:00').getDay()],RWX[d.wx].n,d.Eg.toFixed(3),d.Eb.toFixed(3),d.hg.toFixed(2),d.hp.toFixed(2),d.avgB.toFixed(0),d.avgS.toFixed(0),d.R.toFixed(3),d.C.toFixed(3),d.net.toFixed(3),(d.R>0?d.net/d.R*100:0).toFixed(1),(d.Vg/1e6).toFixed(3)]))
+  .concat([['CA KY',L.length+' ngay','',a.Eg.toFixed(3),a.Eb.toFixed(3),a.hg.toFixed(2),a.hp.toFixed(2),a.avgB.toFixed(0),a.avgS.toFixed(0),a.R.toFixed(3),a.C.toFixed(3),a.net.toFixed(3),a.mar.toFixed(1),(a.Vg/1e6).toFixed(3)]]),
+  'hydrotwin_tong_hop_ky.csv')}
+function dRepPer(){const L=DY.pdays||[];if(L.length<2)return'';const a=dAgg(L),
+ h='<tr><th>Ngày</th><th>Thứ</th><th>Thời tiết</th><th class="n">Điện phát (GWh)</th><th class="n">Điện bơm (GWh)</th><th class="n">Giờ phát</th><th class="n">Giá mua BQ</th><th class="n">Giá bán BQ</th><th class="n">Tiền bán (tỷ)</th><th class="n">Tiền mua (tỷ)</th><th class="n">Chênh lệch (tỷ)</th><th class="n">Biên LN</th></tr>',
+ row=d=>'<tr><td>'+dShort(d.dt)+'</td><td>'+WDN[new Date(d.dt+'T00:00:00').getDay()]+'</td><td>'+RWX[d.wx].n+'</td><td class="n">'+fm(d.Eg,2)+'</td><td class="n">'+fm(d.Eb,2)+'</td><td class="n">'+fm(d.hg,2)+'</td><td class="n">'+fm(d.avgB,0)+'</td><td class="n">'+fm(d.avgS,0)+'</td><td class="n">'+fT1(d.R)+'</td><td class="n">'+fT1(d.C)+'</td><td class="n '+cl(d.net)+'">'+sg(d.net)+'</td><td class="n">'+fm(d.R>0?d.net/d.R*100:0,1)+'%</td></tr>',
+ sum=(nm,x)=>'<tr class="sum"><td colspan="3">'+nm+'</td><td class="n">'+fm(x.Eg,2)+'</td><td class="n">'+fm(x.Eb,2)+'</td><td class="n">'+fm(x.hg,2)+'</td><td class="n">'+fm(x.avgB,0)+'</td><td class="n">'+fm(x.avgS,0)+'</td><td class="n">'+fT1(x.R)+'</td><td class="n">'+fT1(x.C)+'</td><td class="n '+cl(x.net)+'">'+sg(x.net)+'</td><td class="n">'+fm(x.mar,1)+'%</td></tr>';
+ return'<h2>7. Tổng hợp kỳ vận hành ('+(PERN[DY.plen]||L.length+' ngày')+', từ '+dShort(L[0].dt)+' đến '+dShort(L[L.length-1].dt)+')</h2>'
+ +'<div class="kpi"><div><span>Tổng điện phát</span><b>'+fm(a.Eg,1)+'</b> GWh</div><div><span>Tổng điện bơm</span><b>'+fm(a.Eb,1)+'</b> GWh</div><div><span>Tiền bán điện</span><b>'+fT1(a.R)+'</b> tỷ đồng</div><div><span>Tiền mua điện bơm</span><b>'+fT1(a.C)+'</b> tỷ đồng</div><div><span>Chênh lệch cả kỳ</span><b class="'+cl(a.net)+'">'+sg(a.net)+'</b> tỷ đồng</div><div><span>Bình quân mỗi ngày</span><b class="'+cl(a.net)+'">'+sg(a.net/a.n)+'</b> tỷ đồng</div></div>'
+ +(L.length>=14?'<h3>Theo tuần</h3><table>'+h.replace('<th>Ngày</th><th>Thứ</th><th>Thời tiết</th>','<th colspan="3">Tuần</th>')+dWeeks(L).map(w=>sum('Tuần '+w.n+' ('+w.from+' – '+w.to+')',w.a)).join('')+'</table>':'')
+ +'<h3>Theo ngày</h3><table>'+h+L.map(row).join('')+sum('Cả kỳ ('+L.length+' ngày)',a)+'</table>'
+ +'<p class="note">Số ngày có lãi: '+a.win+'/'+a.n+'. Thời tiết từng ngày do mô hình gieo theo mùa, không phải dự báo thời tiết thật. Biên độ giá giữ nguyên trong cả kỳ.</p>'}
+/* ---------- tháp điều áp: dao động khối nước trong đường hầm dẫn ---------- */
+const SRG={L:520,At:28,As:240,F:1.5e-4,Fo:4e-4};
+function surge(ts){const Qt=(S.mode=='gen'?1:S.mode=='pump'?-1:0)*S.Q*S.vo,
+ te=Math.min(ts,.7),n=Math.min(60,Math.max(1,Math.ceil(te/.4))),h=te/n;
+ for(let i=0;i<n;i++){const qs=S.sq-Qt;
+  S.sq+=h*9.81*SRG.At/SRG.L*(-S.sz-SRG.Fo*qs*Math.abs(qs)-SRG.F*S.sq*Math.abs(S.sq));
+  S.sz+=h*qs/SRG.As}
+ if(!isFinite(S.sz)||!isFinite(S.sq)){S.sz=0;S.sq=0}
+ S.sz=Math.max(-70,Math.min(70,S.sz));S.sqt=Qt}
+function srgT(){return Math.round(2*Math.PI*Math.sqrt(SRG.L*SRG.As/(9.81*SRG.At)))}
+const srgMov=()=>Math.abs(S.sq-S.sqt)>6;
+function srgCol(ov){const dz=S.sz;return ov?'#ff5a5a':!srgMov()?P.tx:dz>0?(dark?'#ffb45c':'#c8681a'):(dark?'#5fc4ff':'#1565a8')}
+/* ống đứng thuôn: đáy rộng Wb, miệng trên rộng 1,2·Wb */
+const SGK=1.2;
+function srgBody(x,yT,yB,W0,W1,sl){sl=sl||0;c.beginPath();c.moveTo(x-W0/2,yB-W0/2*sl);c.lineTo(x-W1/2,yT);c.lineTo(x+W1/2,yT);c.lineTo(x+W0/2,yB+W0/2*sl);c.closePath()}
+function srgCollar(x,y,ang,len,wid){c.save();c.translate(x,y);c.rotate(ang);c.fillStyle=P.con2;c.beginPath();c.roundRect(-len/2,-wid/2,len,wid,wid*.3);c.fill();c.restore()}
+/* ---------- khung nhìn 2D ---------- */
+const SG2={x:410,yT:74,Wb:26,ib:17};
+function srgGeo2(){const sl=(392-246)/(520-330),x=SG2.x,yJ=246+(x-330)*sl;
+ return{x,yT:SG2.yT,yJ,ang:Math.atan(sl),Wb:SG2.Wb,Wt:SG2.Wb*SGK,ib:SG2.ib,it:SG2.ib*SGK,bS:yJ+6,bW:yJ-4}}
+function srgBack2(){const g=srgGeo2();
+ c.save();c.fillStyle=P.con2;srgBody(g.x,g.yT,g.bS,g.Wb,g.Wt,Math.tan(g.ang));c.fill();c.restore();
+ srgCollar(g.x,g.yJ,g.ang,g.Wb+26,28)}
+function srgFront2(yu){const g=srgGeo2(),{x,yT,ib,it,bW,bS}=g,SC=82/40,
+ raw=yu-S.sz*SC,lv=Math.max(yT+7,Math.min(bW-6,raw)),ov=raw<yT+7,
+ hw=y=>{const t=Math.max(0,Math.min(1,(bS-y)/(bS-yT)));return(ib+(it-ib)*t)/2};
+ c.save();srgBody(x,yT,bW,ib,it,Math.tan(g.ang));c.clip();
+ c.fillStyle=dark?'#0b2534':'#dfe9f0';c.fillRect(x-25,yT-3,50,bW-yT+6);
+ let gd=c.createLinearGradient(x-it/2,0,x+it/2,0);
+ gd.addColorStop(0,mix(P.w1,'#000000',.28));gd.addColorStop(.38,P.w0);gd.addColorStop(1,mix(P.w1,'#000000',.4));
+ c.fillStyle=gd;c.fillRect(x-25,lv,50,bW-lv+4);
+ c.fillStyle='rgba(255,255,255,.2)';c.fillRect(x-it*.3,yT,it*.16,bW-yT);c.restore();
+ const w=hw(lv);c.fillStyle=mix(P.w0,'#ffffff',.5);c.beginPath();c.ellipse(x,lv,w,w*.3,0,0,7);c.fill();
+ c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=1.2;c.beginPath();c.ellipse(x,lv,w,w*.3,0,0,7);c.stroke();
+ c.strokeStyle=P.con2;c.lineWidth=1.3;const he=y=>{const t=Math.max(0,Math.min(1,(bS-y)/(bS-yT)));return(g.Wb+(g.Wt-g.Wb)*t)/2},ye=g.yJ-6;
+ c.beginPath();c.moveTo(x-he(ye),ye);c.lineTo(x-he(yT),yT);c.moveTo(x+he(ye+12),ye+12);c.lineTo(x+he(yT),yT);c.stroke();
+ c.strokeStyle='rgba(0,0,0,.22)';c.lineWidth=1;for(let y=yT+22;y<g.yJ-6;y+=20){const o=hw(y)+4.5;c.beginPath();c.moveTo(x-o,y);c.lineTo(x-o+4.5,y);c.moveTo(x+o-4.5,y);c.lineTo(x+o,y);c.stroke()}
+ c.fillStyle=ov?'#ff5a5a':mix(P.ctop,'#ffffff',.15);c.beginPath();c.ellipse(x,yT,g.Wt/2+3,5,0,0,7);c.fill();
+ c.strokeStyle=P.con2;c.lineWidth=1.3;c.beginPath();c.ellipse(x,yT,g.Wt/2+3,5,0,0,7);c.stroke();
+ c.fillStyle=dark?'#071d29':'#c6d4de';c.beginPath();c.ellipse(x,yT,it/2,3.4,0,0,7);c.fill();
+ if(!LABS)return;
+ const dz=S.sz,col=srgCol(ov),lx=x+g.Wt/2+12,ly=152,FN='"Be Vietnam Pro","Segoe UI",sans-serif';
+ c.setLineDash([4,4]);c.strokeStyle=P.tx;c.globalAlpha=.6;c.lineWidth=1;c.beginPath();c.moveTo(lx-4,ly+4);c.lineTo(x+hw(lv)+3,Math.max(yT+12,Math.min(bW-8,lv)));c.stroke();c.setLineDash([]);c.globalAlpha=1;
+ T('Tháp điều áp',lx,ly,{b:1,s:12});
+ const txt=(dz>=0?'+':'−')+fm(Math.abs(dz),1)+' m';
+ c.font='700 12px '+FN;const w2=c.measureText(txt).width+14;
+ c.fillStyle=dark?'rgba(8,26,38,.92)':'rgba(255,255,255,.94)';c.strokeStyle=col;c.lineWidth=1.3;
+ c.beginPath();c.roundRect(lx,ly+6,w2,17,8);c.fill();c.stroke();
+ c.fillStyle=col;c.textAlign='left';c.fillText(txt,lx+7,ly+18.5);
+ T(ov?'nước dâng chạm miệng tháp':'so với mực hồ trên',lx+w2+6,ly+19,{s:10,c:ov?'#ff5a5a':null});
+ T(!srgMov()?'mặt nước đứng yên':(S.sq>S.sqt?'đang dao động: nước dâng':'đang dao động: nước hạ'),lx,ly+34,{s:10.5,c:col})}
+/* ---------- khung nhìn 3D và 360 ---------- */
+function srgBack3(B,Tp,A1,A2,Wb,cut){const x=B[0],yB=B[1]+5-(cut||0),yT=Tp[1],Wt=Wb*SGK,sl=A1&&A2?Math.max(-1.4,Math.min(1.4,(A2[1]-A1[1])/(A2[0]-A1[0]||1e-6))):0;
+ c.save();c.fillStyle=P.con2;srgBody(x,yT,yB,Wb,Wt,sl);c.fill();c.restore();
+ if(A1&&A2)srgCollar(B[0],B[1],Math.atan2(A2[1]-A1[1],A2[0]-A1[0]),Wb+22,24)}
+function srgFront3(B,Tp,Wp,Wb,side,sl,cut){const x=B[0],yB=B[1]+2,yE=yB-(cut||0),yT=Tp[1],Wt=Wb*SGK,ib=Wb-6,it=ib*SGK,
+ raw=Wp[1],lv=Math.max(yT+6,Math.min(B[1]-2,raw)),ov=raw<yT+6,
+ hw=y=>{const t=Math.max(0,Math.min(1,(yB-y)/(yB-yT)));return(ib+(it-ib)*t)/2};
+ c.save();srgBody(x,yT,yB,ib,it,Math.max(-1.4,Math.min(1.4,sl||0)));c.clip();
+ c.fillStyle=dark?'#0b2534':'#dfe9f0';c.fillRect(x-25,yT-3,50,yB-yT+6);
+ let gd=c.createLinearGradient(x-it/2,0,x+it/2,0);
+ gd.addColorStop(0,mix(P.w1,'#000000',.28));gd.addColorStop(.38,P.w0);gd.addColorStop(1,mix(P.w1,'#000000',.4));
+ c.fillStyle=gd;c.fillRect(x-25,lv,50,yB-lv+3);
+ c.fillStyle='rgba(255,255,255,.2)';c.fillRect(x-it*.3,yT,it*.15,yB-yT);c.restore();
+ const w=hw(lv);c.fillStyle=mix(P.w0,'#ffffff',.5);c.beginPath();c.ellipse(x,lv,w,w*.45,0,0,7);c.fill();
+ c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1;c.beginPath();c.ellipse(x,lv,w,w*.45,0,0,7);c.stroke();
+ c.strokeStyle=P.con2;c.lineWidth=1.2;const hb=y=>{const t=Math.max(0,Math.min(1,(yB-y)/(yB-yT)));return(Wb+(Wt-Wb)*t)/2};
+ c.beginPath();c.moveTo(x-hb(yE-8),yE-8);c.lineTo(x-Wt/2,yT);c.moveTo(x+hb(yE+4),yE+4);c.lineTo(x+Wt/2,yT);c.stroke();
+ c.fillStyle=ov?'#ff5a5a':mix(P.ctop,'#ffffff',.2);c.beginPath();c.ellipse(x,yT,Wt/2+2.5,(Wt/2+2.5)*.5,0,0,7);c.fill();
+ c.strokeStyle=P.con2;c.lineWidth=1.2;c.beginPath();c.ellipse(x,yT,Wt/2+2.5,(Wt/2+2.5)*.5,0,0,7);c.stroke();
+ c.fillStyle=dark?'#071d29':'#c6d4de';c.beginPath();c.ellipse(x,yT,it/2,it*.26,0,0,7);c.fill();
+ if(!LABS)return;
+ const dz=S.sz,col=srgCol(ov),dir=side<0?-1:1,lx=x+dir*(Wt/2+9),FN='"Be Vietnam Pro","Segoe UI",sans-serif',
+  txt=(dz>=0?'+':'−')+fm(Math.abs(dz),1)+' m';
+ T('Tháp điều áp',lx,yT-20,{a:dir<0?'right':'left',b:1,s:11.5});
+ c.font='700 11px '+FN;const w2=c.measureText(txt).width+12,px=dir<0?lx-w2:lx;
+ c.fillStyle=dark?'rgba(8,26,38,.92)':'rgba(255,255,255,.94)';c.strokeStyle=col;c.lineWidth=1.2;
+ c.beginPath();c.roundRect(px,yT-14,w2,16,8);c.fill();c.stroke();
+ c.fillStyle=col;c.textAlign='left';c.fillText(txt,px+6,yT-2.5)}
+/* ---------- chụp ảnh PNG khung cảnh ---------- */
+function shotPNG(){const ow=cv.width,oh=cv.height,SW=2400,SH=Math.round(SW*HH/W),pad=Math.round(SW*.032);
+ try{cv.width=SW;cv.height=SH;draw();
+  const o=document.createElement('canvas');o.width=SW;o.height=SH+pad;const x=o.getContext('2d');
+  x.fillStyle=dark?'#07141d':'#ffffff';x.fillRect(0,0,o.width,o.height);x.drawImage(cv,0,0);
+  const d=new Date(),FN2='"Be Vietnam Pro","Segoe UI",sans-serif',{p}=calc(),
+   t1=$('ttl').textContent+' · '+(VIEW=='2d'?'mặt cắt 2D':VIEW=='360'?'3D xoay 360°':'3D')+(S.conv?' · thủy điện thường':' · tích năng'),
+   t2=(S.mode=='gen'?'Đang phát điện '+fm(p,0)+' MW':S.mode=='pump'?'Đang bơm tích năng '+fm(p,0)+' MW':'Đang dừng máy')
+    +' · mực hồ trên '+fm(S.f*100,0)+'% · tháp điều áp '+(S.sz>=0?'+':'−')+fm(Math.abs(S.sz),1)+' m · '
+    +p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()+' '+p2(d.getHours())+':'+p2(d.getMinutes());
+  x.fillStyle=dark?'#eaf3ff':'#15202b';x.font='700 '+Math.round(pad*.33)+'px '+FN2;x.textAlign='left';
+  x.fillText(t1,pad*.6,SH+pad*.42);
+  x.fillStyle=dark?'#9fb3c0':'#5a6a7a';x.font='400 '+Math.round(pad*.27)+'px '+FN2;
+  x.fillText(t2,pad*.6,SH+pad*.78);
+  x.textAlign='right';x.fillText('HydroTwin',o.width-pad*.6,SH+pad*.78);
+  o.toBlob(b=>dlFile(b,'HydroTwin_'+(VIEW=='360'?'360':VIEW)+'_'+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'_'+p2(d.getHours())+p2(d.getMinutes())+'.png'),'image/png')}
+ finally{cv.width=ow;cv.height=oh;fit();draw()}}
+/* ---------- doanh thu thủy điện thường: nước trời, chỉ bán, không mua ---------- */
+function dRevC(k,pg,lo,hi){const PL=dPlan(k),N=Math.max(0,Math.min(96,Math.round((DY.ch||6)*4))),
+ idx=[...Array(96).keys()].sort((a,b)=>PL.pr[b]-PL.pr[a]),on=new Set(idx.slice(0,N)),
+ o={rows:[],Eg:0,Eb:0,R:0,C:0,pS:0,pB:0};let cum=0;
+ for(let i=0;i<96;i++){const p=lo+(hi-lo)*PL.pr[i],g=on.has(i)?pg[0]/1000*.25:0,r=g*p/1000;
+  cum+=r;o.Eg+=g;o.R+=r;o.pS+=g*p;o.rows.push({i,m:g>1e-9?'gen':'idle',p,g,b:0,r,c:0,cum,pn:PL.pr[i]})}
+ o.net=o.R;o.avgS=o.Eg>0?o.pS/o.Eg:0;o.avgB=0;return o}
+function dRevX(k,pg,lo,hi){return S.conv?dRevC(k,pg,lo,hi):dRev(k,pg,lo,hi)}
+/* tính phương án tích năng ngay cả khi đang ở chế độ thủy điện thường */
+function dRevP(k,pg,lo,hi){const c0=S.conv;S.conv=false;DY.bal={};try{return dRev(k,pg,lo,hi)}finally{S.conv=c0;DY.bal={}}}
+/* lưu lượng tương đương để có được số giờ phát đó mỗi ngày */
+function dQtn(pg,H){return pg[0]*1000/(9.81*H*et)*(DY.ch||6)/24}
+/* bảng so sánh thủy điện thường và tích năng cùng công suất */
+function dCmpC(k,pg,W){const A=dRevC(k,pg,DY.lo,DY.hi),B=dRevP(k,pg,DY.lo,DY.hi),E=et*eb,
+ r=(nm,a,b,note)=>'<tr><td>'+nm+'</td><td>'+a+'</td><td>'+b+'</td><td class="l">'+(note||'')+'</td></tr>';
+ return '<h4>So sánh cùng công suất '+fm(Math.round(pg[0]))+' MW, cùng ngày giá</h4><div class="rvw"><table class="rvt rv2"><tr><th>Chỉ tiêu</th><th>Thủy điện thường</th><th>Tích năng</th><th class="l">Ghi chú</th></tr>'
+  +r('Điện phát lên lưới',fm(A.Eg*1000,0)+' MWh',fm(B.Eg*1000,0)+' MWh','Thường: nước trời. Tích năng: nước đã bơm lên')
+  +r('Điện mua để bơm','0 MWh',fm(B.Eb*1000,0)+' MWh','Tích năng phải mua điện giờ thấp điểm')
+  +r('Số giờ phát',fm(W.hg,2)+' h',fm(B.rows.filter(q=>q.m=='gen').length*.25,2)+' h','')
+  +r('Giá bán bình quân',fm(A.avgS,0)+' đ/kWh',fm(B.avgS,0)+' đ/kWh','Cùng rơi vào giờ cao điểm')
+  +r('Tiền bán điện',fT1(A.R)+' tỷ',fT1(B.R)+' tỷ','')
+  +r('Tiền mua điện bơm','0 tỷ',fT1(B.C)+' tỷ','')
+  +r('<b>Còn lại trong ngày</b>','<b class="rv-p">'+sg(A.net)+' tỷ</b>','<b class="'+cl(B.net)+'">'+sg(B.net)+' tỷ</b>','Mới tính tiền điện năng')
+  +'</table></div><p class="note">Thủy điện thường không tốn tiền mua điện nên mỗi kWh bán ra đều là doanh thu, nhưng sản lượng bị nước về hồ khống chế: mùa khô ít nước thì phát ít, hết nước là dừng. Tích năng phải mua điện để bơm và mất '+fm((1-E)*100,1)+'% năng lượng qua một vòng bơm – phát, bù lại chạy được quanh năm không phụ thuộc mưa, và còn hấp thụ điện mặt trời, điện gió dư giữa trưa thay vì để cắt giảm. Hai nhà máy làm hai việc khác nhau nên con số “còn lại” chỉ so được phần tiền điện năng, chưa tính vốn đầu tư, chi phí vận hành và giá công suất.</p>'}
+/* ---------- suối tự nhiên chảy vào hồ trên (chỉ ở chế độ thủy điện thường) ---------- */
+/* dải ruy băng có bề rộng đổi dần, dùng chung cho cả ba khung nhìn */
+function dRib(A,w0,w1){const L=[],R=[],n=A.length-1;
+ A.forEach((q,i)=>{const a=A[Math.max(0,i-1)],b=A[Math.min(n,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*i/n)/2;
+  L.push([q[0]-dy/l*w,q[1]+dx/l*w]);R.push([q[0]+dy/l*w,q[1]-dx/l*w])});
+ return L.concat(R.reverse())}
+/* một con suối: khe cỏ sẫm hai bên, lòng nước ở giữa, vài vệt bọt trôi xuôi */
+function dStream(A,w0,w1,sp,dk){const g=c.createLinearGradient(A[0][0],A[0][1],A[A.length-1][0],A[A.length-1][1]);
+ g.addColorStop(0,mix(P.w1,'#000000',.1));g.addColorStop(1,P.w0);
+ poly(dRib(A,w0+dk,w1+dk),mix(P.gtop,'#07220f',.26));
+ poly(dRib(A,w0,w1),g);
+ c.save();c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=1.1;c.lineCap='round';c.setLineDash([4,9]);
+ for(let j=-1;j<=1;j++){c.lineDashOffset=-(S.tm*sp+j*5);pathPts(offPts(A,j*(w0+w1)*.17));c.stroke()}
+ c.restore()}
+/* vòng sóng lan ra chỗ suối đổ vào hồ */
+function dRip(M,sc){const tm=S.tm;c.save();c.strokeStyle='#ffffff';c.lineWidth=1.2;
+ for(let k=0;k<3;k++){const ph=(tm*.3+k/3)%1;c.globalAlpha=.45*(1-ph);
+  c.beginPath();c.ellipse(M[0],M[1],(6+24*ph)*sc,(2.4+9*ph)*sc,0,0,6.283);c.stroke()}
+ c.restore()}
+/* 2D: khe suối cắt qua bờ xa, cắt theo đúng bóng bờ nên như chảy từ sau đồi xuống */
+function dInflow2(yu){if(!S.conv)return;
+ const BK=[[40,yu-26],[284,yu-26],[284,yu-44],[170,yu-58],[40,yu-46]],
+  A=[[48,yu-74],[55,yu-61],[60,yu-50],[67,yu-39],[76,yu-30],[86,yu-22]];
+ c.save();pathPts(BK);c.clip();dStream(A,4,10,10,4.5);c.restore()}
+/* 2D: sóng và dòng chảy trên mặt hồ, vẽ sau khối nước */
+function dInflow2f(yu){if(!S.conv)return;
+ dRip(P3(34,yu,.93),.85);
+ arrows([P3(42,yu,.66),P3(152,yu,.58)],false,'#ffffff',36,5,4,.45)}
+/* 3D: suối vượt bờ xa đổ xuống hồ; cắt đúng theo dải bờ nên không loang ra mặt nước */
+function dInflow3(Zw,PJ){if(!S.conv)return;
+ const W=[[-126,14,60],[-122,21,60],[-118,33,60],[-115.5,45,59],[-113.5,52,(60+Zw)/2+1],[-111.5,57,Zw+2],[-110,60,Zw]],
+  bo=[[-120,4,60],[-110,4,60],[-110,4,Zw],[-110,70,Zw],[-110,70,60],[-120,70,60]].map(q=>PJ(q[0],q[1],q[2]));
+ c.save();pathPts(bo);c.clip();dStream(W.map(q=>PJ(q[0],q[1],q[2])),5,8,10,4);c.restore();
+ dRip(PJ(-107,63,Zw),1)}
+/* 360: suối chảy từ sườn đồi xa xuống hồ, bám đúng mặt dốc của quả đồi */
+function dInflow360(Zw,sc){if(!S.conv)return;
+ const zh=D=>D<=-120?84:84-1.4*(D+120),Dw=-120+(84-Zw)/1.4,
+  Dl=[-139,-135,-130,-125,-121,(-120.5+Dw)/2,Dw-1.5,Dw+1],
+  W=Dl.map((D,i)=>[D,92+i*2.6,Math.max(Zw,zh(D))]),
+  bo=[[-132,78,84],[-132,124,84],[-120,124,84],[Dw,124,Zw],[Dw,78,Zw],[-120,78,84]].map(q=>pr(q[0],q[1],q[2]));
+ c.save();pathPts(bo);c.clip();dStream(W.map(q=>pr(q[0],q[1],q[2])),5*sc,8*sc,10,4*sc);c.restore();
+ dRip(pr(Dw+9,92+9*2.6,Zw),sc*.85)}
+/* ---------- hố tiêu năng và mũi phóng ở chân đập tràn (khung 2D) ---------- */
+const SKI={lx:282,ly:210,lz:.75,x0:292,x1:362,top:224,wat:230,bot:254,hx:328,ang:26};
+function skiCalc(){const Zu=S.H0+70+40*S.f,Zl=100+20*S.gl,Hd=Math.max(1,Zu-Zl),hc=Math.max(10,(S.H0+70+40*S.f)-(S.H0+70-30)),
+ v=.85*Math.sqrt(2*9.81*hc),th=SKI.ang*Math.PI/180,Lt=v*v*Math.sin(2*th)/9.81,
+ q=S.qs/20,sc=S.qs>1?1.9*Math.pow(Math.max(.05,q),.54)*Math.pow(hc,.225):0;
+ return{Hd,hc,v,Lt,q,sc,Pw:1000*9.81*S.qs*hc/1e6}}
+function drawSki(qs,fw,wc0,wc1,yr,mu){const K=SKI,tm=S.tm,Z=K.lz,
+ L=P3(K.lx,K.ly,Z),H=P3(K.hx,K.wat,Z),
+ A=P3(K.x0,K.top,Z),B=P3(K.x1,K.top,Z),C=P3(K.x1,K.bot,Z),D=P3(K.x0,K.bot,Z),
+ W0=P3(K.x0,K.wat,Z),W1=P3(K.x1,K.wat,Z);
+ // thành và đáy bể tiêu năng
+ c.fillStyle=mix(P.cside,'#000000',.22);poly([P3(K.x0-7,K.top-6,Z),P3(K.x1+7,K.top-6,Z),P3(K.x1+7,K.bot+6,Z),P3(K.x0-7,K.bot+6,Z)],mix(P.cside,'#000000',.22));
+ poly([A,B,C,D],mix(P.w1,'#000000',.5));
+ // nước trong bể
+ poly([W0,W1,C,D],P.w1);
+ c.fillStyle=mix(P.w0,'#ffffff',.3);c.globalAlpha=.9;poly([W0,W1,P3(K.x1,K.wat+3,Z),P3(K.x0,K.wat+3,Z)],mix(P.w0,'#ffffff',.35));c.globalAlpha=1;
+ // răng tiêu năng trên đáy bể
+ c.fillStyle=mix(P.ctop,'#ffffff',.1);c.strokeStyle=P.con2;c.lineWidth=1;
+ for(let i=0;i<4;i++){const x=K.x0+9+i*11,q0=P3(x,K.bot-2,Z),q1=P3(x+6,K.bot-2,Z);
+  c.beginPath();c.moveTo(q0[0],q0[1]);c.lineTo(q0[0]+1,q0[1]-9);c.lineTo(q1[0]-1,q1[1]-9);c.lineTo(q1[0],q1[1]);c.closePath();c.fill();c.stroke()}
+ // ngưỡng cuối bể
+ poly([P3(K.x1,K.bot-14,Z),P3(K.x1+8,K.bot-16,Z),P3(K.x1+8,K.bot+5,Z),P3(K.x1,K.bot+5,Z)],mix(P.ctop,'#000000',.05));
+ // mũi phóng ở chân dốc nước
+ const b0=P3(K.lx-20,K.ly-6,Z),b1=P3(K.lx-4,K.ly+10,Z),b2=P3(K.lx+6,K.ly+6,Z),b3=P3(K.lx+6,K.ly-5,Z),b4=P3(K.lx-6,K.ly-2,Z),b5=P3(K.lx-20,K.ly-16,Z);
+ c.fillStyle=P.con2;c.beginPath();c.moveTo(b0[0],b0[1]);c.quadraticCurveTo(b1[0],b1[1],b2[0],b2[1]);c.lineTo(b3[0],b3[1]);c.quadraticCurveTo(b4[0],b4[1],b5[0],b5[1]);c.closePath();c.fill();
+ if(qs>1){const sp=Math.min(1,qs/700),th=K.ang*Math.PI/180,
+  dx=H[0]-L[0],dy=H[1]-L[1],a=(dy-dx*Math.tan(-th))/(dx*dx||1),
+  pt=t=>{const u=dx*t;return[L[0]+u,L[1]+u*Math.tan(-th)+a*u*u]},w0=5+9*sp,N=18;
+  c.beginPath();for(let i=0;i<=N;i++){const t=i/N,p=pt(t);i?c.lineTo(p[0],p[1]-w0*(1-t*.3)/2):c.moveTo(p[0],p[1]-w0/2)}
+  for(let i=N;i>=0;i--){const t=i/N,p=pt(t);c.lineTo(p[0],p[1]+w0*(1-t*.3)/2)}c.closePath();
+  let g=c.createLinearGradient(L[0],L[1],H[0],H[1]);g.addColorStop(0,mix(P.w0,'#ffffff',.3));g.addColorStop(1,'rgba(255,255,255,.9)');c.fillStyle=g;c.fill();
+  c.fillStyle='rgba(255,255,255,.8)';for(let i=0;i<7;i++){const t=(i*.15+tm*.5)%1,p=pt(t);c.beginPath();c.arc(p[0],p[1]+(i%3-1)*(2+4*t),1.2+1.3*t,0,7);c.fill()}
+  // nước cuộn trong bể
+  c.save();poly([W0,W1,C,D],null);c.beginPath();pathPts([W0,W1,C,D]);c.closePath();c.clip();
+  for(let i=0;i<14;i++){const ph=(tm*.8+i*.33)%1,x=K.x0+8+((i*13)%52),q0=P3(x,K.wat+3+ph*16,Z),r=(2+(i%3))*(1-ph*.55);
+   c.globalAlpha=(.22+.35*sp)*(1-ph);c.fillStyle='#ffffff';c.beginPath();c.arc(q0[0],q0[1],r,0,7);c.fill()}c.globalAlpha=1;
+  c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=1.3;for(let k=0;k<3;k++){const ph=(tm*.5+k/3)%1;c.globalAlpha=.55*(1-ph)*sp;c.beginPath();c.ellipse(H[0],H[1]+3,8+24*ph,3+8*ph,0,0,7);c.stroke()}c.globalAlpha=1;c.restore();
+  const mg=c.createRadialGradient(H[0],H[1]-6,3,H[0],H[1]-6,42);mg.addColorStop(0,'rgba(255,255,255,'+(.3*sp).toFixed(3)+')');mg.addColorStop(1,'rgba(255,255,255,0)');
+  c.fillStyle=mg;c.fillRect(H[0]-50,H[1]-54,100,62)}
+ c.strokeStyle='rgba(255,255,255,.45)';c.lineWidth=1;c.beginPath();c.moveTo(W0[0],W0[1]);c.lineTo(W1[0],W1[1]);c.stroke();
+ if(!LABS)return;
+ lab('Mũi phóng',L[0]+4,L[1]-48,L[0]+1,L[1]-6,{a:'center',ax:L[0]+4,ay:L[1]-45});
+ const lp=P3((K.x0+K.x1)/2,K.wat,Z);lab('Hố tiêu năng',lp[0]-62,lp[1]+76,lp[0]-4,lp[1]+6,{a:'center',ax:lp[0]-62,ay:lp[1]+73})}
+/* ---------- hố tiêu năng dưới chân đập tràn (khung 3D và 360) ---------- */
+function dPool3(PJ,D0,D1,A0,A1,qs,tm){const p=(d,a,z)=>PJ(d,a,z||0),
+ o=[p(D0,A0),p(D1,A0),p(D1,A1),p(D0,A1)];
+ c.fillStyle=mix(P.cside,'#000000',.04);pathPts([p(D0-6,A0-6),p(D1+8,A0-6),p(D1+8,A1+6),p(D0-6,A1+6)]);c.closePath();c.fill();
+ c.fillStyle=mix(P.w1,'#000000',.38);pathPts(o);c.closePath();c.fill();
+ c.fillStyle=mix(P.w1,'#000000',.58);pathPts([p(D0,A0),p(D0+11,A0),p(D0+11,A1),p(D0,A1)]);c.closePath();c.fill();
+ c.fillStyle=mix(P.ctop,'#ffffff',.12);const st=(A1-A0-10)/6;
+ for(let i=0;i<6;i++){const a0=A0+5+st*i,a1=a0+st*.6;pathPts([p(D1-4,a0),p(D1+5,a0),p(D1+5,a1),p(D1-4,a1)]);c.closePath();c.fill()}
+ if(qs>1){const sp=Math.min(1,qs/600);c.fillStyle='#ffffff';
+  for(let i=0;i<24;i++){const ph=((tm*.55+i*.21)%1),d=D0+5+ph*(D1-D0-9),a=A0+5+((i*13)%(A1-A0-10)),q=p(d,a,1.5+5*Math.abs(Math.sin(tm*4+i)));
+   c.globalAlpha=(.22+.5*sp)*(1-ph*.75);c.beginPath();c.arc(q[0],q[1],2+(i%3)*1.4,0,7);c.fill()}
+  c.globalAlpha=1;c.strokeStyle='rgba(255,255,255,.45)';c.lineWidth=1.6;
+  for(let k=0;k<3;k++){const ph=(tm*.4+k/3)%1,q=p(D0+8+ph*22,(A0+A1)/2,0);c.globalAlpha=.5*(1-ph)*sp;
+   c.beginPath();c.ellipse(q[0],q[1],10+34*ph,4+12*ph,0,0,7);c.stroke()}c.globalAlpha=1}
+ c.strokeStyle='rgba(255,255,255,.38)';c.lineWidth=1.4;pathPts(o);c.closePath();c.stroke()}
+/* ---------- bể tiêu năng dưới chân đập tràn (khung 2D, mặt cắt) ---------- */
+const PL2={x0:270,x1:316,yt:238,yb:264,z:.75};
+function dPool2(qs,fw){const K=PL2,Z=K.z,tm=S.tm,P4=(x,y)=>P3(x,y,Z),w=5,
+ ow=[P4(K.x0-w,K.yt-3),P4(K.x0-w,K.yb+w),P4(K.x1+w,K.yb+w),P4(K.x1+w,K.yt-3),P4(K.x1,K.yt-3),P4(K.x1,K.yb),P4(K.x0,K.yb),P4(K.x0,K.yt-3)];
+ c.fillStyle=P.con2;c.beginPath();ow.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill();
+ const wt=[P4(K.x0,K.yt),P4(K.x1,K.yt),P4(K.x1,K.yb),P4(K.x0,K.yb)];
+ c.fillStyle=mix(P.w1,'#000000',.34);c.beginPath();wt.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill();
+ c.save();c.beginPath();wt.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.clip();
+ c.fillStyle=mix(P.w1,'#000000',.52);c.beginPath();const b0=P4(K.x0,K.yb-7),b1=P4(K.x1,K.yb-7),b2=P4(K.x1,K.yb),b3=P4(K.x0,K.yb);
+ [b0,b1,b2,b3].forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill();
+ if(qs>1){const sp=Math.min(1,qs/600);c.fillStyle='#ffffff';
+  for(let i=0;i<16;i++){const ph=((tm*.6+i*.23)%1),q=P4(K.x0+4+ph*(K.x1-K.x0-8),K.yt+3+((i*5)%16));
+   c.globalAlpha=(.25+.5*sp)*(1-ph*.7);c.beginPath();c.arc(q[0],q[1],1.6+(i%3)*1.2,0,7);c.fill()}
+  c.globalAlpha=1;c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=1.3;
+  for(let k=0;k<3;k++){const ph=(tm*.45+k/3)%1,q=P4(K.x0+8,K.yt+5);c.globalAlpha=.55*(1-ph)*sp;
+   c.beginPath();c.ellipse(q[0]+ph*20,q[1]+ph*4,7+22*ph,3+7*ph,0,0,7);c.stroke()}c.globalAlpha=1}
+ c.restore();
+ c.fillStyle=mix(P.ctop,'#ffffff',.1);for(let i=0;i<4;i++){const x=K.x0+9+i*9,q0=P4(x,K.yb),q1=P4(x+5,K.yb-9);
+  c.beginPath();c.moveTo(q0[0],q0[1]);c.lineTo(q0[0]+2,q1[1]);c.lineTo(q1[0],q1[1]);c.lineTo(q1[0]+2,q0[1]);c.closePath();c.fill()}
+ c.strokeStyle='rgba(255,255,255,.45)';c.lineWidth=1.2;const s0=P4(K.x0,K.yt),s1=P4(K.x1,K.yt);
+ c.beginPath();c.moveTo(s0[0],s0[1]);c.lineTo(s1[0],s1[1]);c.stroke();
+ if(!LABS)return;const lp=P4((K.x0+K.x1)/2,K.yb);lab('Bể tiêu năng',lp[0]-66,lp[1]+44,lp[0]-6,lp[1]+2,{a:'center',ax:lp[0]-66,ay:lp[1]+41})}
 
-function dUpd(){$('dplay').textContent=DY.run?'❚❚ Dừng chạy theo lịch':'▶ Chạy theo lịch ngày';document.querySelectorAll('#dsc [data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s==DY.sc));document.querySelectorAll('#dcs [data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c==DY.cs))}
-$('dplay').onclick=()=>{DY.run=!DY.run;dUpd()};
+function dUpd(){$('dplay').textContent=dPlayTxt();document.querySelectorAll('#dsc [data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s==DY.sc));document.querySelectorAll('#dcs [data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c==DY.cs))}
+$('dplay').onclick=()=>{if(DY.per){dPerStop();return}if(DY.psel>0){DY.run=false;dPerStart(DY.psel);return}DY.run=!DY.run;dUpd()};
 $('dh').oninput=()=>{DY.h=+$('dh').value};
 /* ---------- điều khiển khối kinh tế ---------- */
 document.querySelectorAll('#dpp [data-p]').forEach(b=>b.onclick=()=>{const p=DPRICE[b.dataset.p];DY.pp=b.dataset.p;DY.lo=p.lo;DY.hi=p.hi;$('dlo').value=p.lo;$('dhi').value=p.hi;rvUpd()});
 const rvIn=()=>{let lo=parseFloat($('dlo').value),hi=parseFloat($('dhi').value);if(!(lo>=0)||!(hi>=0))return;if(hi<lo)hi=lo;DY.lo=lo;DY.hi=hi;DY.pp='custom';rvUpd()};
 $('dlo').oninput=rvIn;$('dhi').oninput=rvIn;$('donly').onchange=()=>{DY.only=$('donly').checked;dsKey=''};
 $('dhd').value=Math.round(calc().H);DY.hd=+$('dhd').value;
+$('dch').oninput=()=>{const v=parseFloat($('dch').value);if(v>0&&v<=24){DY.ch=v;dsKey=''}};
 $('dhd').oninput=()=>{const v=parseFloat($('dhd').value);DY.hd=v>=20?v:0;dsKey=''};
 document.querySelectorAll('#dtbs [data-t]').forEach(b=>b.onclick=()=>{DY.tab=b.dataset.t;rvUpd()});
+document.querySelectorAll('#dper [data-n]').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(DY.per)dPerStop();DY.psel=DY.psel==n?0:n;dUpd();rvUpd()});
+$('dtb').addEventListener('click',e=>{if(e.target.id=='dkcsv')dPerCsv()});
 /* công suất tùy chỉnh 2.400 – 6.000 MW */
 $('dpwr').value=DY.pw;
 $('dpwr').oninput=()=>{DY.pw=+$('dpwr').value;DY.sc='cus';dUpd();rvUpd()};
 /* ngày vận hành theo lịch */
 const dLoc=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
-DY.dt=dLoc(new Date());$('dday').value=DY.dt;dMake();
-$('dday').onchange=()=>{if($('dday').value){DY.dt=$('dday').value;DY.cs='d';dMake();dUpd();rvUpd()}};
-document.querySelectorAll('#dwx [data-wx]').forEach(b=>b.onclick=()=>{DY.wx=b.dataset.wx;DY.cs='d';dMake();dUpd();rvUpd()});
+DY.dt=dLoc(new Date());$('dday').value=DY.dt;DY.wx=dAutoWx(dDate());dMake();
+$('dday').onchange=()=>{if($('dday').value){DY.dt=$('dday').value;DY.cs='d';if(DY.wxa)DY.wx=dAutoWx(dDate());dMake();dUpd();rvUpd()}};
+document.querySelectorAll('#dwx [data-wx]').forEach(b=>b.onclick=()=>{DY.wx=b.dataset.wx;DY.wxa=false;DY.cs='d';dMake();dUpd();rvUpd()});
+$('dwxa').onclick=()=>{DY.wxa=!DY.wxa;if(DY.wxa){DY.cs='d';DY.wx=dAutoWx(dDate());dMake()}dUpd();rvUpd()};
 /* xuất báo cáo và bảng */
 $('drep').onclick=()=>{dlFile(new Blob([dRep()],{type:'text/html;charset=utf-8'}),'HydroTwin_bao_cao_ngay_'+(DY.cs=='d'?DY.dt:DY.cs=='a'?'nang_nong':'mat_cuoi_tuan')+'.html')};
-$('dcsv').onclick=()=>{const k=DY.cs,pg=dPS(),R=dRev(k,pg,DY.lo,DY.hi),W=dWat(R,dHead(),pg),E=et*eb;
+$('dcsv').onclick=()=>{const k=DY.cs,pg=dPS(),R=dRevX(k,pg,DY.lo,DY.hi),W=dWat(R,dHead(),pg),E=et*eb;
  dlCsv([['muc','gia_tri'],['loai_ngay',dKName(k)],['quy_mo_cong_suat',dSName()],['cong_suat_phat_MW',Math.round(pg[0])],['cong_suat_bom_MW',Math.round(pg[1])],['cot_nuoc_m',W.H],['ngay_gia',dPName()],['gia_thap_diem_dong_kWh',DY.lo],['gia_cao_diem_dong_kWh',DY.hi],['chi_chay_khi_co_loi',DY.only?1:0],
   ['dien_phat_MWh',(R.Eg*1000).toFixed(1)],['dien_bom_MWh',(R.Eb*1000).toFixed(1)],['gio_phat',W.hg.toFixed(2)],['gio_bom',W.hp.toFixed(2)],
   ['tien_ban_ty_dong',R.R.toFixed(3)],['tien_mua_ty_dong',R.C.toFixed(3)],['chenh_lech_ty_dong',R.net.toFixed(3)],
@@ -1282,6 +1631,7 @@ $('dcsv').onclick=()=>{const k=DY.cs,pg=dPS(),R=dRev(k,pg,DY.lo,DY.hi),W=dWat(R,
   ['nuoc_xa_qua_tua_bin_trieu_m3',(W.Vg/1e6).toFixed(3)],['nuoc_bom_len_trieu_m3',(W.Vp/1e6).toFixed(3)],['dung_tich_dieu_tiet_trieu_m3',(W.sw/1e6).toFixed(3)],['luu_luong_phat_m3_s',W.qg.toFixed(0)],['luu_luong_bom_m3_s',W.qp.toFixed(0)],['luu_luong_dinh_muc_phat_m3_s',W.Qr.toFixed(0)],['so_gio_phat_du_cong_suat_tu_dung_tich',W.full.toFixed(2)],
   [],['gio','che_do','gia_dong_kWh','dien_phat_MWh','dien_bom_MWh','tien_ban_trieu_dong','tien_mua_trieu_dong','luy_ke_ty_dong','nuoc_qua_tua_bin_m3','nuoc_bom_len_m3']]
   .concat(R.rows.map((q,i)=>[p2(Math.floor(q.i/4))+':'+p2(q.i%4*15),{pump:'bom',gen:'phat',idle:'nghi'}[q.m],q.p.toFixed(0),(q.g*1000).toFixed(2),(q.b*1000).toFixed(2),(q.r*1000).toFixed(1),(q.c*1000).toFixed(1),q.cum.toFixed(4),W.rows[i].vg.toFixed(0),W.rows[i].vp.toFixed(0)])),'hydrotwin_van_hanh_ngay.csv')};
+$('shot').onclick=shotPNG;
 rvUpd();dUpd();
 $('dminus').onclick=()=>{DY.h=Math.max(0,DY.h-1)};
 $('dplus').onclick=()=>{DY.h=Math.min(24,DY.h+1)};
@@ -1290,7 +1640,7 @@ document.querySelectorAll('#dcs [data-c]').forEach(b=>b.onclick=()=>{DY.cs=b.dat
 const dHov=e=>{const r=dcv.getBoundingClientRect(),X=(e.clientX-r.left)/r.width*dcv.width,h=(X-58)/(dcv.width-116)*24;DY.hov=h>=0&&h<=24?h:null};
 dcv.addEventListener('pointermove',dHov);dcv.addEventListener('pointerdown',e=>{dHov(e);if(DY.hov!=null)DY.h=Math.round(DY.hov*4)/4});dcv.addEventListener('pointerleave',()=>{DY.hov=null});
 function drawDay(){const x=dcx,W3=dcv.width,H3=dcv.height,X0=58,X1=W3-58,YT=34,YB=300,YM=65,px=h=>X0+(X1-X0)*h/24,py=v=>YB-(v/YM)*(YB-YT),FN='"Be Vietnam Pro","Segoe UI",sans-serif',tx=getComputedStyle(document.body).color||'#222',k=DY.cs,N=96,fT=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h-Math.floor(h))*60)%60).padStart(2,'0');
- $('dsc').style.display=$('dpwrow').style.display=S.conv?'none':'';$('ddrow').style.display=!S.conv&&DY.cs=='d'?'':'none';$('dh').value=DY.h;$('dht').textContent=fT(DY.h);
+ $('dsc').style.display=$('dpwrow').style.display='';$('ddrow').style.display=DY.cs=='d'?'':'none';$('dh').value=DY.h;$('dht').textContent=fT(DY.h);
  x.clearRect(0,0,W3,H3);x.textBaseline='alphabetic';
  const pg=dPS(),PL=dPlan(k),bin=Math.min(23,Math.floor(DY.h)),mAt=h=>S.conv?'idle':(!DY.run&&Math.floor(Math.min(23.99,h))==bin)?S.mode:PL.pl[Math.min(95,Math.floor(h*4))],isM=h=>!S.conv&&!DY.run&&Math.floor(Math.min(23.99,h))==bin,S0=[];
  for(let i=0;i<=N;i++){const h=Math.min(23.99,i*24/N);S0.push({h,...dStack(h,mAt(h),pg,k,isM(h))})}
@@ -1373,7 +1723,7 @@ const SUS=['Tôi nghĩ tôi muốn dùng mô hình này thường xuyên.','Tôi
 /* ---------- nhiệm vụ ---------- */
 const setR=(id,v)=>{const e=$(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))};
 const wxs=n=>{const b=document.querySelector('[data-w="'+n+'"]');if(b)b.click()},typ=t=>{const b=document.querySelector('#ptype [data-t="'+t+'"]');if(b)b.click()};
-const base=()=>{typ('ps');wxs(0);DY.run=false;setR('H',400);setR('Q',100);setR('QI',0);setR('QM',0);setR('S',4)};
+const base=()=>{typ('ps');wxs(0);DY.run=false;DY.per=0;S.sz=0;S.sq=0;setR('H',400);setR('Q',100);setR('QI',0);setR('QM',0);setR('S',4)};
 let f0=0,ok15=0;
 const TASKS=[
 {id:'T1',n:'Tính công suất phát điện',k:'num',setup(){base();setR('L',70);setMode('idle')},
